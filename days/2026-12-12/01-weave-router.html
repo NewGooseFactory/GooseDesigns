@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weave Router: read the route, check the receipt (concept)</title>
+<meta name="description" content="Concept landing page for weave-os/router, a proxy that picks a model for each API request.">
+<style>
+  :root{
+    --bg:#0b0c0a; --panel:#10120e; --panel2:#0d0f0b; --line:rgba(255,181,71,.24); --grid:rgba(255,181,71,.045);
+    --ink:#ece6d8; --mute:#aaa392; --amber:#ffb547; --green:#7be0a0; --down:#ff8a6b;
+    --hud:"Bahnschrift","DIN Alternate","DIN 2014","Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(0.23,1,0.32,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;color:var(--ink);font:400 16px/1.6 var(--hud)}
+  a{color:inherit;text-underline-offset:3px}
+  code{font:500 .92em/1.4 var(--mono);font-variant-ligatures:none}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--amber);color:#1a1205;padding:10px 14px;z-index:10;font:600 14px/1 var(--mono)}
+  .skip:focus{left:8px}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .lbl{font:600 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .amb{color:var(--amber)}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font:600 15px/1 var(--mono);text-decoration:none}
+  .brand i{width:8px;height:8px;background:var(--green);box-shadow:0 0 8px rgba(123,224,160,.6);display:inline-block}
+  .top ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+  .top nav a{display:block;padding:8px 12px;font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--mute);border:1px solid transparent;transition:color 150ms var(--ease),border-color 150ms var(--ease)}
+
+  .frame{position:relative;border:1px solid var(--line);background:var(--panel)}
+  .frame::before,.frame::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--amber);pointer-events:none}
+  .frame::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+  .frame::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:52px;align-items:center;padding-top:60px;padding-bottom:60px}
+  .hero .lbl{margin:0 0 20px;color:var(--amber)}
+  h1{margin:0;font:600 clamp(46px,6.2vw,84px)/.98 var(--hud);letter-spacing:-.015em}
+  h1 span{display:block;color:var(--amber)}
+  .sub{margin:24px 0 0;max-width:52ch;font-size:19px;line-height:1.55}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font:600 14px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--amber);color:var(--amber);transition:transform 140ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease)}
+  .btn.primary{background:var(--amber);color:#1a1205}
+  .btn:active{transform:scale(.97)}
+  .install{margin:22px 0 0;font:500 14px/1.6 var(--mono);color:var(--mute)}
+  .install code{color:var(--ink);white-space:nowrap}
+
+  .route{padding:24px 24px 20px}
+  .route .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+  .lamp{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .lamp i{width:8px;height:8px;background:var(--green);box-shadow:0 0 8px rgba(123,224,160,.6)}
+  .ep{display:block;margin-bottom:14px;padding:10px 12px;border:1px solid var(--line);background:var(--panel2);font:600 15px/1.3 var(--mono);color:var(--amber)}
+  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line)}
+  .fields div{padding:14px 14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .fields div:nth-child(2n){border-right:0}
+  .fields div:nth-last-child(-n+2){border-bottom:0}
+  .fields b{display:block;font:600 13px/1 var(--mono);letter-spacing:.14em;color:var(--amber)}
+  .fields span{display:block;margin-top:8px;font-size:15px;line-height:1.4;color:var(--ink)}
+  .route q{display:block;margin-top:16px;padding-left:12px;border-left:2px solid var(--amber);font-size:16px;color:var(--ink)}
+  .route small{display:block;margin-top:6px;padding-left:14px;font:500 12px/1.4 var(--mono);color:var(--mute)}
+
+  section.sec{border-top:1px solid var(--line)}
+  section.sec > .wrap{padding-top:56px;padding-bottom:56px}
+  .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+  h2{margin:10px 0 0;font:600 clamp(28px,3.2vw,42px)/1.08 var(--hud)}
+  .sh p{margin:0;color:var(--mute);max-width:54ch}
+
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .tile{padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px}
+  .tile .tt{display:flex;justify-content:space-between;align-items:baseline}
+  .tile h3{margin:0;font:600 22px/1.2 var(--hud)}
+  .tile p{margin:0;font-size:15.5px;line-height:1.5;color:var(--mute)}
+  .tile p code{color:var(--ink)}
+  .hdrs{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .hdrs li{padding:7px 0;border-bottom:1px solid var(--line);font:500 13px/1.35 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+  .meter{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;font:500 13px/1.3 var(--mono)}
+  .meter .bar{height:10px;background:rgba(255,181,71,.12);position:relative}
+  .meter .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--amber);transform-origin:left center;animation:grow 700ms var(--ease) both}
+  .meter .bar.a i{background:var(--ink)}
+  .meter b{font-weight:600;color:var(--ink);text-align:right}
+  .eq{margin:4px 0 0;padding:12px 14px;border:1px solid var(--line);background:var(--panel2);font:600 15px/1.4 var(--mono);color:var(--ink)}
+  .eq span{color:var(--green)}
+  .note{font:500 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--mute)}
+
+  .scope{padding:24px 26px 18px}
+  .scope .hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  .scope .hd b{font:600 18px/1.3 var(--hud)}
+  table.cmp{width:100%;border-collapse:collapse}
+  .cmp th,.cmp td{text-align:left;vertical-align:middle;padding:12px 10px 12px 0;border-top:1px solid var(--line)}
+  .cmp thead th{border-top:0;font:600 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:10px}
+  .cmp td.arm{font:600 16px/1.3 var(--hud);width:22%}
+  .cmp td.arm small{display:block;font:500 12px/1.35 var(--mono);color:var(--mute);letter-spacing:.02em}
+  .pair{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;gap:4px 10px;align-items:center;font:500 13px/1.2 var(--mono)}
+  .pair .k{color:var(--mute)}
+  .pair .v{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+  .pair .tr{height:8px;background:rgba(255,181,71,.10);position:relative}
+  .pair .tr i{position:absolute;left:0;top:0;bottom:0;transform-origin:left center;animation:grow 700ms var(--ease) both}
+  .pair .r i{background:var(--amber)}
+  .pair .c i{background:#8d8678}
+  .tag{display:inline-block;padding:5px 8px;border:1px solid var(--line);font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  .tag.up{color:var(--green);border-color:rgba(123,224,160,.45)}
+  .tag.dn{color:var(--down);border-color:rgba(255,138,107,.45)}
+  .tag.eq2{color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;font:500 13px/1.5 var(--mono);color:var(--mute)}
+  .legend i{display:inline-block;width:12px;height:8px;margin-right:8px;vertical-align:1px}
+
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .panel{padding:24px 26px}
+  .panel h3{margin:10px 0 10px;font:600 22px/1.25 var(--hud)}
+  .panel p{margin:0 0 12px;color:var(--mute)}
+  .panel p strong{color:var(--ink);font-weight:600}
+  pre{margin:12px 0 0;padding:16px 18px;border:1px solid var(--line);background:var(--panel2);font:500 13.5px/1.75 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;font-variant-ligatures:none}
+  pre .c{color:var(--mute)}
+  pre .p{color:var(--amber)}
+  .caution{border-color:rgba(255,181,71,.55);background:rgba(255,181,71,.06)}
+  .caution .lbl{color:var(--amber)}
+
+  footer{border-top:1px solid var(--line)}
+  footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px 40px;padding-top:24px;padding-bottom:32px;font-size:14px;color:var(--mute)}
+  footer p{margin:0}
+
+  .rv{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:70ms}.d2{animation-delay:140ms}.d3{animation-delay:210ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{color:var(--amber);border-color:var(--line)}
+    .btn:hover{background:var(--amber);color:#1a1205}
+    .btn.primary:hover{background:#ffcd7d}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,.meter .bar i,.pair .tr i{animation:none !important}.btn,.top nav a{transition:none}}
+
+  @media (max-width:1040px){
+    .hero .wrap{grid-template-columns:1fr;gap:36px}
+    .tiles{grid-template-columns:1fr}
+    .sh{grid-template-columns:1fr}
+  }
+  @media (max-width:820px){
+    .two{grid-template-columns:1fr}
+    .cmp thead{display:none}
+    .cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:100%}
+    .cmp tr{padding:14px 0;border-top:1px solid var(--line)}
+    .cmp td{border-top:0;padding:4px 0}
+    .cmp td.arm{width:100%}
+    footer .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:6px;padding-top:14px;padding-bottom:10px}
+    .top nav a{padding:8px 10px 8px 0}
+    .hero .wrap{padding-top:40px;padding-bottom:44px}
+    .sub{font-size:17px}
+    .route,.scope,.panel,.tile{padding:18px}
+    .fields{grid-template-columns:1fr}
+    .fields div{border-right:0}
+    .fields div:nth-last-child(2){border-bottom:1px solid var(--line)}
+    section.sec > .wrap{padding-top:44px;padding-bottom:44px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/weave-os/router"><i aria-hidden="true"></i>weave-os / router</a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://weaveos.com/router/quickstart">Quickstart</a></li>
+      <li><a href="https://github.com/weave-os/router/tree/main/bench">Benchmarks</a></li>
+      <li><a href="https://github.com/weave-os/router">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div>
+        <p class="lbl rv">Model router for agentic systems</p>
+        <h1 id="hero-h" class="rv d1">Read the route. <span>Check the receipt.</span></h1>
+        <p class="sub rv d2">Weave Router is a proxy that picks a model for every request, across the Anthropic, OpenAI and Gemini APIs. Ask what it would pick before you send, then read each turn&rsquo;s cost against the model you asked for.</p>
+        <div class="ctas rv d3">
+          <a class="btn primary" href="https://weaveos.com/router/quickstart">Read the quickstart</a>
+          <a class="btn" href="https://github.com/weave-os/router">View the source</a>
+        </div>
+        <p class="install rv d3">Point a harness at it: <code>npx @weave-os/router --codex</code>, or <code>--claude</code>, <code>--copilot</code>, <code>--opencode</code>, <code>--pi</code>.</p>
+      </div>
+      <div class="frame route rv d2" role="group" aria-labelledby="route-h">
+        <div class="hd"><span class="lbl" id="route-h">Route decision</span><span class="lamp"><i aria-hidden="true"></i>No upstream call</span></div>
+        <code class="ep">POST /v1/route</code>
+        <div class="fields">
+          <div><b>MODEL</b><span>The model it would pick for this turn</span></div>
+          <div><b>EFFORT</b><span>The reasoning effort it would set</span></div>
+          <div><b>PROVIDER</b><span>Where the request would go</span></div>
+          <div><b>REASON</b><span>Why it made that choice</span></div>
+        </div>
+        <q>The router makes no upstream call, and the prompt is used only to route.</q>
+        <small>From the upstream gateway docs. The policy is an HMM classifier over your enabled models.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="read-h">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="lbl">Three readouts per turn</p><h2 id="read-h">What it picked, what it cost, what you saved.</h2></div>
+        <p>Each readout is an endpoint or a header you can script against, so the savings claim becomes something you measure on your own traffic.</p>
+      </div>
+      <div class="tiles">
+        <div class="frame tile">
+          <div class="tt"><h3>Route</h3><span class="lbl amb">01</span></div>
+          <p>Send the same body to <code>/v1/route</code> and get the decision without spending a token. Chat Completions and Responses bodies have their own route paths.</p>
+          <ul class="hdrs" aria-label="Route endpoints"><li>/v1/route</li><li>/v1/route/chat/completions</li><li>/v1/route/responses</li></ul>
+        </div>
+        <div class="frame tile">
+          <div class="tt"><h3>Cost</h3><span class="lbl amb">02</span></div>
+          <p>Every routed non-stream response carries its cost in headers. Streams put it in a <code>weave_cost</code> object on the final usage event.</p>
+          <ul class="hdrs" aria-label="Cost headers"><li>x-router-cost-usd</li><li>x-router-cost-input-usd</li><li>x-router-cost-output-usd</li><li>x-router-cache-read-tokens</li><li>x-router-cache-creation-tokens</li></ul>
+        </div>
+        <div class="frame tile">
+          <div class="tt"><h3>Savings</h3><span class="lbl amb">03</span></div>
+          <p><code>GET /v1/sessions/:id/cost</code> compares what the router&rsquo;s choices cost with what your requested model would have cost.</p>
+          <div class="meter" aria-label="Example session from the docs: requested 0.57 dollars, actual 0.25 dollars">
+            <span class="note">REQUESTED</span><span class="bar a"><i style="width:100%"></i></span><b>$0.57</b>
+            <span class="note">ACTUAL</span><span class="bar"><i style="width:43.86%"></i></span><b>$0.25</b>
+          </div>
+          <p class="eq">savings = requested &minus; actual <span>&middot; may be negative</span></p>
+          <span class="note">Example response from the docs: 12 requests, $0.32 saved.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="cmp-h">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="lbl">Published comparisons</p><h2 id="cmp-h">The router&rsquo;s own benchmarks go both ways.</h2></div>
+        <p>On SWE-Atlas Codebase QnA, Codex through the router&rsquo;s <code>/beta</code> lane ran against the same Codex pointed at one pinned model or at OpenRouter&rsquo;s metarouter. The bench kit publishes every row, including the ones the router loses.</p>
+      </div>
+      <figure class="frame scope" aria-labelledby="scope-h" style="margin:0">
+        <div class="hd"><b id="scope-h">SWE-Atlas QnA &middot; router <code>/beta</code> vs control</b><span class="lbl">task-mean pass &middot; cost per arm</span></div>
+        <table class="cmp">
+          <thead><tr><th scope="col">Control</th><th scope="col">Pass rate</th><th scope="col">Cost</th><th scope="col">Reading</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="arm">GPT-5.6 Sol<small>pkg 6868da84</small></td>
+              <td><div class="pair"><span class="k">router</span><span class="tr r"><i style="width:47.6%"></i></span><span class="v">47.6%</span><span class="k">control</span><span class="tr c"><i style="width:53.2%"></i></span><span class="v">53.2%</span></div></td>
+              <td><div class="pair"><span class="k">router</span><span class="tr r"><i style="width:20.96%"></i></span><span class="v">$262</span><span class="k">control</span><span class="tr c"><i style="width:35.6%"></i></span><span class="v">$445</span></div></td>
+              <td><span class="tag dn">Lower pass</span> <span class="tag up">Cheaper</span></td>
+            </tr>
+            <tr>
+              <td class="arm">GPT-5.6 Luna<small>pkg 468b99a9</small></td>
+              <td><div class="pair"><span class="k">router</span><span class="tr r"><i style="width:60.1%"></i></span><span class="v">60.1%</span><span class="k">control</span><span class="tr c"><i style="width:46.4%"></i></span><span class="v">46.4%</span></div></td>
+              <td><div class="pair"><span class="k">router</span><span class="tr r"><i style="width:55.36%"></i></span><span class="v">$692</span><span class="k">control</span><span class="tr c"><i style="width:10.16%"></i></span><span class="v">$127</span></div></td>
+              <td><span class="tag up">Higher pass</span> <span class="tag dn">Costlier</span></td>
+            </tr>
+            <tr>
+              <td class="arm">OpenRouter auto-beta<small>max tier &middot; pkg 468b99a9</small></td>
+              <td><div class="pair"><span class="k">router</span><span class="tr r"><i style="width:60.1%"></i></span><span class="v">60.1%</span><span class="k">control</span><span class="tr c"><i style="width:60.9%"></i></span><span class="v">60.9%</span></div></td>
+              <td><div class="pair"><span class="k">router</span><span class="tr r"><i style="width:55.36%"></i></span><span class="v">$692</span><span class="k">control</span><span class="tr c"><i style="width:48.96%"></i></span><span class="v">$612</span></div></td>
+              <td><span class="tag eq2">Tie on pass</span> <span class="tag dn">Costlier</span></td>
+            </tr>
+            <tr>
+              <td class="arm">GPT-6 Astra<small>max effort &middot; pkg 17752a7d</small></td>
+              <td><div class="pair"><span class="k">router</span><span class="tr r"><i style="width:55.6%"></i></span><span class="v">55.6%</span><span class="k">control</span><span class="tr c"><i style="width:57.7%"></i></span><span class="v">57.7%</span></div></td>
+              <td><div class="pair"><span class="k">router</span><span class="tr r"><i style="width:45.84%"></i></span><span class="v">$573</span><span class="k">control</span><span class="tr c"><i style="width:100%"></i></span><span class="v">$1,250</span></div></td>
+              <td><span class="tag eq2">&minus;2.0 pp, CI spans 0</span> <span class="tag up">Under half</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="legend"><span><i style="background:var(--amber)"></i>router, billed at catalog rates</span><span><i style="background:#8d8678"></i>direct control, list price or OpenRouter-billed</span><span>Pass bars on a 0&ndash;100% scale; cost bars on $0&ndash;1,250.</span></div>
+      </figure>
+      <p class="legend" style="margin-top:14px">Each run names the HMM package it served. <code>weave-bench probe</code> prints the router build and the sha256 of its roster: a different build is a different experiment.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="self-h">
+    <div class="wrap two">
+      <div class="frame panel">
+        <span class="lbl">Run it yourself</span>
+        <h3 id="self-h">Docker, Go 1.26 and one provider key.</h3>
+        <p>Setup starts the router and Postgres and creates a router key. The router listens on port 8080 with a dashboard at <code>/ui/</code>. Your provider key stays in <code>.env.local</code>.</p>
+<pre><code><span class="p">$</span> git clone https://github.com/weave-os/router.git
+<span class="p">$</span> cd router
+<span class="c"># add your provider key and an admin password to .env.local</span>
+<span class="p">$</span> make full-setup</code></pre>
+      </div>
+      <div class="frame panel caution">
+        <span class="lbl">Read before you self-host</span>
+        <h3>The local policy is frozen.</h3>
+        <p><strong>The self-hosted HMM is a barebones, frozen version of the policy.</strong> It does not include the managed service&rsquo;s training, online learning or registry.</p>
+        <p>The local compose stack boots on a development stub that puts every turn in one routing group. <code>make up-hmm</code> swaps in the real sidecar.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. The latency and savings figures in the repository tagline are the project&rsquo;s own claims; the readouts above are how to check them. Comparisons and endpoints from the README, bench guide and docs, read December 12, 2026.</p>
+    <p>Apache-2.0 from router-v0.2.24. <a href="https://github.com/weave-os/router">github.com/weave-os/router</a></p>
+  </div>
+</footer>
+</body>
+</html>

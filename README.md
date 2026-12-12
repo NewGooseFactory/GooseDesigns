@@ -2,11 +2,11 @@
 
 ![GooseDesigns — a daily montage of hero and landing-page UI design mockups for trending GitHub repositories](assets/banner.png)
 
-![Updated daily](https://img.shields.io/badge/updated-daily-5eead4?style=flat-square) ![372 mocks](https://img.shields.io/badge/mocks-372-1f6feb?style=flat-square) ![124 days](https://img.shields.io/badge/days-124-30363d?style=flat-square) [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-2ea043?style=flat-square)](https://newgoosefactory.github.io/GooseDesigns/) ![License MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
+![Updated daily](https://img.shields.io/badge/updated-daily-5eead4?style=flat-square) ![375 mocks](https://img.shields.io/badge/mocks-375-1f6feb?style=flat-square) ![125 days](https://img.shields.io/badge/days-125-30363d?style=flat-square) [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-2ea043?style=flat-square)](https://newgoosefactory.github.io/GooseDesigns/) ![License MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
 
 **A fresh set of landing-page and hero-section design mockups every morning.** GooseDesigns is an automated design-practice gallery: each day it reads [GitHub Trending](https://github.com/trending), picks the most interesting repositories — AI, autonomous agents, developer tools, local LLMs, and PKM — and reimagines each project's **hero / landing-page UI** in a rotating visual style. Real product copy, accessible contrast, intentional motion, and no generic AI-gradient slop.
 
-Use it for **UI inspiration, web-design examples, landing-page ideas, and front-end reference** — 372 mockups across 124 days and 22 style families, updated daily. See the **[full design catalog](CATALOG.md)** or the **[live gallery](https://newgoosefactory.github.io/GooseDesigns/)**.
+Use it for **UI inspiration, web-design examples, landing-page ideas, and front-end reference** — 375 mockups across 125 days and 22 style families, updated daily. See the **[full design catalog](CATALOG.md)** or the **[live gallery](https://newgoosefactory.github.io/GooseDesigns/)**.
 
 ## Browse
 
@@ -15,20 +15,21 @@ Use it for **UI inspiration, web-design examples, landing-page ideas, and front-
 - **[Design Taste Ledger](ledger.md)** · **[Concept: Design Taste](concept.md)**
 - **[Design system & discoverability spec](DESIGN.md)** — palette, type scale, the four style families, and how this repo is built for reach
 
-## Latest — Friday, October 16
+## Latest — Saturday, December 12
 
 <table><tr>
-<td align="center" width="33%"><a href="days/2026-10-16/"><img src="days/2026-10-16/01-android-skills.png" width="320" alt="android/skills"></a><br><sub><b>android/skills</b><br>terminal-dark</sub></td>
-<td align="center" width="33%"><a href="days/2026-10-16/"><img src="days/2026-10-16/02-scientific-agent-skills.png" width="320" alt="K-Dense-AI/scientific-agent-skills"></a><br><sub><b>K-Dense-AI/scientific-agent-skills</b><br>editorial</sub></td>
-<td align="center" width="33%"><a href="days/2026-10-16/"><img src="days/2026-10-16/03-ai-job-search.png" width="320" alt="MadsLorentzen/ai-job-search"></a><br><sub><b>MadsLorentzen/ai-job-search</b><br>warm-minimal</sub></td>
+<td align="center" width="33%"><a href="days/2026-12-12/"><img src="days/2026-12-12/01-weave-router.png" width="320" alt="weave-os/router"></a><br><sub><b>weave-os/router</b><br>hud</sub></td>
+<td align="center" width="33%"><a href="days/2026-12-12/"><img src="days/2026-12-12/02-gpui.png" width="320" alt="zed-industries/gpui"></a><br><sub><b>zed-industries/gpui</b><br>storyboard</sub></td>
+<td align="center" width="33%"><a href="days/2026-12-12/"><img src="days/2026-12-12/03-context-mode.png" width="320" alt="mksglu/context-mode"></a><br><sub><b>mksglu/context-mode</b><br>brutalist</sub></td>
 </tr></table>
 
-[See the full day →](days/2026-10-16/)
+[See the full day →](days/2026-12-12/)
 
 ## All reps
 
 | Date | Day | Mocks | Styles | Page |
 |------|-----|-------|--------|------|
+| 2026-12-12 | Saturday | 3 | hud, storyboard, brutalist | [open](days/2026-12-12/) |
 | 2026-10-16 | Friday | 3 | terminal-dark, editorial, warm-minimal | [open](days/2026-10-16/) |
 | 2026-10-15 | Thursday | 3 | cell-grid, data-viz, swiss | [open](days/2026-10-15/) |
 | 2026-10-13 | Tuesday | 3 | brutalist, hud, blueprint | [open](days/2026-10-13/) |

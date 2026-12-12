@@ -1,9 +1,10 @@
 ﻿# Style — brutalist
 
-18 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+19 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-12](../days/2026-12-12/) | [mksglu/context-mode](https://github.com/mksglu/context-mode) | rule-yellow | Set the headline percentage as a Number Facts label, with the qualifying rule highlighted and the weakest category printed at the same weight as the best | A number that carries its rule on its face survives a skeptical reader | [png](../days/2026-12-12/03-context-mode.png) |
 | [2026-10-13](../days/2026-10-13/) | [vercel-labs/skills](https://github.com/vercel-labs/skills) | link-magenta | Set the README's agent table as 79 hard-bordered cells, the 24 that share .agents/skills/ filled in magenta, under a headline made of three counts | Counting the folders makes "works with every agent" concrete, and shows the work the CLI absorbs so you don't have to | [png](../days/2026-10-13/01-skills.png) |
 | [2026-10-02](../days/2026-10-02/) | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | hazard-yellow | Put the throughput savings and the session footprint on one scale with equal type, and give the accent to the cost column | Printing the cost the project discloses at the same size as the win is what makes the win believable | [png](../days/2026-10-02/01-codegraph.png) |
 | [2026-09-24](../days/2026-09-24/) | [superdesigndev/treg](https://github.com/superdesigndev/treg) | relay-red | Draw the request path as three hard boxes and let the reader watch the credential stay in the middle one | Sending a call and seeing the agent box still read no provider key is the whole security claim | [png](../days/2026-09-24/02-treg.png) |

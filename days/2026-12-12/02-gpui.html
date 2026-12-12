@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPUI: a new frame every 8 milliseconds (concept)</title>
+<meta name="description" content="Concept landing page for GPUI, the GPU-accelerated UI framework for Rust from the creators of Zed.">
+<style>
+  :root{
+    --paper:#f2f0eb; --card:#fbfaf7; --ink:#17181b; --mute:#55565c; --hair:#cfccc4; --pencil:#8a877f;
+    --win:#1c1d21; --win2:#26272c; --wink:#eeeef0;
+    --blue:#1d4fe0; --blue-soft:#e3e9fd;
+    --sans:"Segoe UI Variable Display","Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(0.23,1,0.32,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans)}
+  a{color:inherit;text-underline-offset:3px}
+  code,pre{font-variant-ligatures:none}
+  code{font:500 .9em/1.4 var(--mono)}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:10;font:600 14px/1 var(--mono)}
+  .skip:focus{left:8px}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .lbl{font:600 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+
+  .top{border-bottom:1px solid var(--ink)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px}
+  .brand{font:700 18px/1 var(--sans);letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand i{display:inline-grid;grid-template-columns:repeat(2,7px);gap:2px}
+  .brand i b{width:7px;height:7px;background:var(--ink)}
+  .brand i b:last-child{background:var(--blue)}
+  .top ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  .top nav a{font:500 15px/1 var(--sans);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color 160ms var(--ease)}
+
+  .hero .wrap{padding-top:60px;padding-bottom:48px}
+  .hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end}
+  .hero .lbl{margin:0 0 20px}
+  h1{margin:0;font:700 clamp(48px,6.6vw,92px)/.96 var(--sans);letter-spacing:-.045em}
+  h1 em{font-style:normal;color:var(--blue)}
+  .attr{margin:18px 0 0;font:500 14px/1.4 var(--mono);color:var(--mute)}
+  .sub{margin:0;font-size:19px;line-height:1.55;color:var(--ink);max-width:48ch}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);font:600 15px/1 var(--sans);text-decoration:none;color:var(--ink);background:var(--card);transition:transform 140ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn:active{transform:scale(.97)}
+
+  .ruler{margin-top:44px;position:relative;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+  .ruler span{position:relative;height:30px;border-left:1.5px solid var(--ink)}
+  .ruler span::after{content:"";position:absolute;left:50%;top:0;height:10px;border-left:1px solid var(--pencil)}
+  .ruler span.hit{background:var(--blue-soft)}
+  .ruler span.hit::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--blue);transform-origin:left center;animation:wipe 600ms var(--ease) 300ms both}
+  .rl{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font:500 13px/1.4 var(--mono);color:var(--mute)}
+  .rl b{color:var(--blue);font-weight:600}
+
+  section.s{border-top:1px solid var(--ink)}
+  section.s > .wrap{padding-top:56px;padding-bottom:56px}
+  .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:30px}
+  h2{margin:8px 0 0;font:700 clamp(30px,3.4vw,46px)/1.04 var(--sans);letter-spacing:-.03em}
+  .sh p{margin:0;color:var(--mute);max-width:54ch}
+
+  .board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:shot}
+  .shot{display:flex;flex-direction:column}
+  .shot .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .shot .hd b{font:700 13px/1 var(--mono);letter-spacing:.12em}
+  .shot.on .hd b{color:var(--blue)}
+  .pane{position:relative;aspect-ratio:4/3;border:1.5px solid var(--ink);background:var(--win);overflow:hidden}
+  .pane .bar{height:22px;background:var(--win2);display:flex;align-items:center;gap:5px;padding:0 8px}
+  .pane .bar i{width:7px;height:7px;border-radius:50%;background:#55565c}
+  .pane .stage{position:absolute;inset:22px 0 0;display:grid;place-items:center}
+  .cbtn{display:inline-block;padding:10px 16px;border-radius:6px;background:var(--wink);color:#17181b;font:600 15px/1 var(--sans);font-variant-numeric:tabular-nums}
+  .cursor{position:absolute;width:18px;height:18px;left:58%;top:60%;clip-path:polygon(0 0,0 100%,30% 72%,55% 100%,70% 92%,46% 64%,85% 64%);background:#fff;filter:drop-shadow(0 1px 0 #000)}
+  .ring{position:absolute;inset:16px;border:2px solid var(--blue);border-radius:3px;animation:pulse 1.6s var(--ease) infinite}
+  .ring + .tick{position:absolute;right:10px;bottom:8px;font:600 11px/1 var(--mono);letter-spacing:.1em;color:#9fb4ff}
+  .shot .code{margin:12px 0 0;padding:9px 11px;border:1px solid var(--hair);background:var(--card);font:600 13.5px/1.4 var(--mono);overflow-wrap:anywhere}
+  .shot.on .code{border-color:var(--blue);background:var(--blue-soft);color:#0e2a8a}
+  .shot p{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--mute)}
+  .shot p strong{color:var(--ink);font-weight:600}
+  .arrow{position:absolute;right:-18px;top:50%;width:14px;height:14px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
+  .shot{position:relative}
+
+  .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;margin-top:34px}
+  .split > *{min-width:0}
+  pre{margin:0;padding:18px 20px;border:1.5px solid var(--ink);background:var(--win);color:var(--wink);font:500 14px/1.7 var(--mono);white-space:pre;overflow-x:auto}
+  pre .k{color:#ff9ac1}
+  pre .t{color:#8fd0ff}
+  pre .s{color:#b6e39b}
+  pre .n{color:#9fb4ff;font-weight:700}
+  .cap{margin:10px 0 0;font:500 13px/1.5 var(--mono);color:var(--mute)}
+
+  .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1.5px solid var(--ink);background:var(--card)}
+  .cmp > div{padding:20px 22px}
+  .cmp > div + div{border-left:1.5px solid var(--ink)}
+  .cmp pre{border:0;padding:12px 0 0;background:transparent;color:var(--ink);white-space:pre-wrap}
+  .cmp .m{color:var(--blue);font-weight:600}
+
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+  .facts > div{padding:18px 18px 0 0}
+  .facts > div + div{padding-left:18px;border-left:1px solid var(--hair)}
+  .facts h3{margin:8px 0 8px;font:700 20px/1.2 var(--sans)}
+  .facts p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+  .facts code{color:var(--ink)}
+
+  footer{border-top:1px solid var(--ink)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;padding-top:22px;padding-bottom:32px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:80ch}
+
+  .rv{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:70ms}.d2{animation-delay:140ms}.d3{animation-delay:210ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{border-bottom-color:var(--blue)}
+    .btn:hover{background:var(--ink);color:var(--paper)}
+    .btn.primary:hover{background:var(--blue);border-color:var(--blue)}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,.ring,.ruler span.hit::before{animation:none !important}.btn,.top nav a{transition:none}}
+
+  @media (max-width:1040px){
+    .hgrid{grid-template-columns:minmax(0,1fr);gap:24px}
+    .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .shot:nth-child(2) .arrow{display:none}
+    .split{grid-template-columns:minmax(0,1fr)}
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .facts > div:nth-child(3){padding-left:0;border-left:0}
+    .facts > div:nth-child(n+3){padding-top:22px}
+  }
+  @media (max-width:760px){
+    .sh{grid-template-columns:1fr}
+    .cmp{grid-template-columns:1fr}
+    .cmp > div + div{border-left:0;border-top:1.5px solid var(--ink)}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .hero .wrap{padding-top:40px;padding-bottom:40px}
+    .sub{font-size:17px}
+    .ruler{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .ruler span:nth-child(n+7){display:none}
+    .rl{flex-direction:column;gap:4px}
+    section.s > .wrap{padding-top:44px;padding-bottom:44px}
+    .board{grid-template-columns:1fr;gap:28px}
+    .arrow{display:none}
+    pre{font-size:13px;padding:14px}
+    .facts{grid-template-columns:1fr}
+    .facts > div,.facts > div + div{padding:18px 0 0;border-left:0}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/zed-industries/gpui"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>GPUI</a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://gpui.rs/docs/">Docs</a></li>
+      <li><a href="https://github.com/zed-industries/gpui/tree/main/crates/gpui/examples">Examples</a></li>
+      <li><a href="https://github.com/zed-industries/gpui">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="lbl rv">GPU-accelerated UI for Rust &middot; from the creators of Zed and Delta</p>
+      <div class="hgrid">
+        <div>
+          <h1 id="hero-h" class="rv d1">A new frame every <em>8 milliseconds.</em></h1>
+          <p class="attr rv d2">The goal GPUI was built around, in its own words.</p>
+        </div>
+        <div class="rv d2">
+          <p class="sub">GPUI draws directly on each platform&rsquo;s graphics API &mdash; Metal, DirectX 11, wgpu and WebAssembly &mdash; and runs natively on macOS, Windows, Linux and the web, with experimental iOS.</p>
+          <div class="ctas">
+            <a class="btn primary" href="https://gpui.rs/get-started">Get started</a>
+            <a class="btn" href="https://github.com/zed-industries/gpui">View the source</a>
+          </div>
+        </div>
+      </div>
+      <div class="ruler rv d3" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="hit"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="rl rv d3"><span>Each tick is one 8 ms frame budget.</span><span><b>Highlighted:</b> the frame after <code>cx.notify()</code>, drawn below shot by shot.</span></div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="board-h">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="lbl">Storyboard &middot; one click</p><h2 id="board-h">What happens between two frames.</h2></div>
+        <p>A counter from the GPUI site, in four shots. State is a plain Rust struct; the view says when it changed, and GPUI draws the result directly on the GPU, without Virtual DOM diffing.</p>
+      </div>
+      <ol class="board">
+        <li class="shot">
+          <div class="hd"><b>01 &middot; RENDER</b><span class="lbl">frame n</span></div>
+          <div class="pane" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="stage"><span class="cbtn">Count: 0</span></div></div>
+          <code class="code">fn render(&amp;mut self, ...)</code>
+          <p><strong>Views build element trees from state,</strong> like React, without a Virtual DOM or hooks.</p>
+          <span class="arrow" aria-hidden="true"></span>
+        </li>
+        <li class="shot">
+          <div class="hd"><b>02 &middot; CLICK</b><span class="lbl">input</span></div>
+          <div class="pane" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="stage"><span class="cbtn">Count: 0</span></div><span class="cursor"></span></div>
+          <code class="code">this.count += 1;</code>
+          <p><strong>The handler lives in the same render method,</strong> and changes a plain field.</p>
+          <span class="arrow" aria-hidden="true"></span>
+        </li>
+        <li class="shot on">
+          <div class="hd"><b>03 &middot; NOTIFY</b><span class="lbl">the cue</span></div>
+          <div class="pane" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="stage"><span class="cbtn">Count: 0</span></div><span class="ring"></span><span class="tick">REBUILD</span></div>
+          <code class="code">cx.notify();</code>
+          <p><strong>GPUI rebuilds the tree only when you call it.</strong> No call, no rebuild.</p>
+          <span class="arrow" aria-hidden="true"></span>
+        </li>
+        <li class="shot">
+          <div class="hd"><b>04 &middot; NEXT FRAME</b><span class="lbl">frame n+1</span></div>
+          <div class="pane" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="stage"><span class="cbtn">Count: 1</span></div></div>
+          <code class="code">// drawn on the GPU</code>
+          <p><strong>The new tree goes straight to the graphics API,</strong> with nothing to diff.</p>
+        </li>
+      </ol>
+      <div class="split">
+        <div>
+<pre class="table-scroll" tabindex="0" aria-label="Counter example from the GPUI site"><code><span class="k">struct</span> <span class="t">Counter</span> { count: <span class="t">usize</span> }
+
+<span class="k">impl</span> <span class="t">Render</span> <span class="k">for</span> <span class="t">Counter</span> {
+    <span class="k">fn</span> render(&amp;<span class="k">mut</span> self, _window: &amp;<span class="k">mut</span> <span class="t">Window</span>,
+              cx: &amp;<span class="k">mut</span> <span class="t">Context</span>&lt;<span class="t">Self</span>&gt;) -&gt; <span class="k">impl</span> <span class="t">IntoElement</span> {
+        div()
+            .id(<span class="s">"counter"</span>)
+            .child(format!(<span class="s">"Count: {}"</span>, self.count))
+            .on_click(cx.listener(|this, _event, _window, cx| {
+                this.count += 1;
+                <span class="n">cx.notify();</span>
+            }))
+    }
+}</code></pre>
+          <p class="cap">The counter from gpui.rs, line breaks adjusted. The highlighted call is shot 03.</p>
+        </div>
+        <div class="cmp" role="group" aria-labelledby="cmp-h">
+          <div>
+            <p class="lbl" id="cmp-h">GPUI</p>
+<pre><code>div()
+  .<span class="m">flex</span>()
+  .<span class="m">gap_3</span>()
+  .<span class="m">px_3</span>()
+  .<span class="m">py_2</span>()
+  .bg(rgb(0x1e1e2e))
+  .<span class="m">rounded_md</span>()
+  .hover(|style|
+    style.bg(rgb(0x313244)))</code></pre>
+          </div>
+          <div>
+            <p class="lbl">CSS</p>
+<pre><code>.card {
+  display: flex;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #1e1e2e;
+  border-radius: 6px;
+}
+.card:hover {
+  background: #313244;
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="pre-h">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="lbl">Pre-1.0, said plainly</p><h2 id="pre-h">Proven in production. Still moving.</h2></div>
+        <p>GPUI powers Zed and Delta, and evolves alongside them. The README states the trade-offs up front.</p>
+      </div>
+      <div class="facts">
+        <div><p class="lbl">API</p><h3>Breaking changes happen</h3><p>Releases can include breaking API changes while GPUI is pre-1.0.</p></div>
+        <div><p class="lbl">Toolchain</p><h3>No MSRV</h3><p>It tracks the latest stable Rust: <code>rustup update stable</code>.</p></div>
+        <div><p class="lbl">Dependencies</p><h3>Some fixes live in forks</h3><p>Cargo ignores <code>[patch]</code> sections from dependencies, so you add the listed patches to your app&rsquo;s root <code>Cargo.toml</code>.</p></div>
+        <div><p class="lbl">Examples</p><h3>Run one in a line</h3><p><code>cargo run -p gpui --example hello_world</code></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Copy and code from the GPUI README and gpui.rs, read December 12, 2026. Storyboard panels are drawn, not screenshots. Apache-2.0.</p>
+    <p><a href="https://github.com/zed-industries/gpui">github.com/zed-industries/gpui</a></p>
+  </div>
+</footer>
+</body>
+</html>

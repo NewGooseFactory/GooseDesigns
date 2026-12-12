@@ -1,11 +1,14 @@
 ﻿# Catalog — every design rep
 
-Searchable master index. **372 mocks** across **124 days**. Newest first.
+Searchable master index. **375 mocks** across **125 days**. Newest first.
 
 Tip: press <kbd>t</kbd> in GitHub's file finder, or search e.g. `repo:NewGooseFactory/GooseDesigns blueprint` / a repo name / an idea keyword.
 
 | Date | Day | Repository | Style | Accent | Idea tested | Verdict | Preview | Page |
 |------|-----|------------|-------|--------|-------------|---------|---------|------|
+| 2026-12-12 | Saturday | [weave-os/router](https://github.com/weave-os/router) | hud | route-amber | Instrument one routed turn as three readouts, route, cost and savings, then print the project's own benchmark rows, including the ones the router loses | Publishing the losses next to the savings makes the routing claim checkable instead of promotional | [png](days/2026-12-12/01-weave-router.png) | [2026-12-12](days/2026-12-12/) |
+| 2026-12-12 | Saturday | [zed-industries/gpui](https://github.com/zed-industries/gpui) | storyboard | notify-blue | Storyboard one click as four shots between two frames and spend the accent only on cx.notify() | Drawing the frame boundary explains explicit state faster than the words "no Virtual DOM" | [png](days/2026-12-12/02-gpui.png) | [2026-12-12](days/2026-12-12/) |
+| 2026-12-12 | Saturday | [mksglu/context-mode](https://github.com/mksglu/context-mode) | brutalist | rule-yellow | Set the headline percentage as a Number Facts label, with the qualifying rule highlighted and the weakest category printed at the same weight as the best | A number that carries its rule on its face survives a skeptical reader | [png](days/2026-12-12/03-context-mode.png) | [2026-12-12](days/2026-12-12/) |
 | 2026-10-16 | Friday | [android/skills](https://github.com/android/skills) | terminal-dark | gap-green | Print the whole skill tree and mark in place the one area the README deprioritizes, basic Jetpack Compose | Showing the gap the library chose not to fill makes "eval-driven" concrete in a way a feature list cannot | [png](days/2026-10-16/01-android-skills.png) | [2026-10-16](days/2026-10-16/) |
 | 2026-10-16 | Friday | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial | caveat-crimson | Lead with the paper's distinction between working code and a defensible analysis, chart its context-cost measurements, and give its stated missing evaluation the same weight | A research page that prints its own caveat earns more trust than one that opens on counts | [png](days/2026-10-16/02-scientific-agent-skills.png) | [2026-10-16](days/2026-10-16/) |
 | 2026-10-16 | Friday | [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search) | warm-minimal | upstream-coral | Replace the fork button with the README's two doors, a private repository for your own search and a fork only to contribute, then show the author's own results | Putting the privacy advice where the fork button usually sits turns a footnote into the first decision | [png](days/2026-10-16/03-ai-job-search.png) | [2026-10-16](days/2026-10-16/) |

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Mode: the number ships with its rule (concept)</title>
+<meta name="description" content="Concept landing page for mksglu/context-mode, a local plugin that keeps tool output out of a coding agent's context window.">
+<style>
+  :root{
+    --paper:#ffffff; --ink:#000000; --mute:#3d3d3d; --soft:#f2f2f2; --hl:#ffe500;
+    --sans:"Helvetica Neue",Helvetica,"Arial Nova",Arial,system-ui,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(0.23,1,0.32,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--sans)}
+  a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
+  code,pre{font-variant-ligatures:none}
+  code{font:500 .9em/1.4 var(--mono)}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:10;font:700 14px/1 var(--mono)}
+  .skip:focus{left:8px}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 7px var(--hl)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .lbl{font:700 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  mark{background:var(--hl);color:var(--ink);padding:0 .15em}
+
+  .top{border-bottom:4px solid var(--ink)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:stretch;min-height:58px}
+  .brand{display:flex;align-items:center;gap:10px;font:700 15px/1 var(--mono);text-decoration:none}
+  .brand b{background:var(--ink);color:var(--paper);padding:5px 7px}
+  .top nav{display:flex}
+  .top ul{display:flex;list-style:none;margin:0;padding:0;height:100%}
+  .top nav li{display:flex}
+  .top nav a{display:flex;align-items:center;padding:0 16px;border-left:4px solid var(--ink);font:700 14px/1 var(--mono);text-decoration:none}
+
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;padding-top:56px;padding-bottom:56px;align-items:start}
+  .kick{margin:0 0 20px}
+  h1{margin:0;font:900 clamp(48px,6.8vw,94px)/.92 var(--sans);letter-spacing:-.045em}
+  h1 span{display:block}
+  h1 mark{display:inline-block;line-height:.84;padding:.06em .12em .1em;margin-top:.12em}
+  .sub{margin:26px 0 0;max-width:50ch;font-size:19px;line-height:1.5}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:3px solid var(--ink);font:700 15px/1 var(--sans);text-decoration:none;background:var(--paper);color:var(--ink);transition:background-color 120ms var(--ease),transform 120ms var(--ease)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn:active{transform:translate(2px,2px)}
+  .inst{margin:22px 0 0;padding:12px 14px;border:3px solid var(--ink);font:600 14px/1.6 var(--mono);overflow-wrap:break-word}
+  .inst span{display:block;color:var(--mute);font-weight:500}
+
+  .facts{border:3px solid var(--ink);padding:10px 14px 12px;background:var(--paper)}
+  .facts h2{margin:0;font:900 40px/1 var(--sans);letter-spacing:-.02em}
+  .r8{height:10px;background:var(--ink);margin:8px -2px}
+  .r4{height:5px;background:var(--ink);margin:6px -2px}
+  .r1{height:1px;background:var(--ink)}
+  .big{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:4px 0 6px}
+  .big b{font:900 64px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .big span{font:700 15px/1.3 var(--sans);text-align:left;max-width:15ch}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:5px 0;border-top:1px solid var(--ink);font-size:15px;line-height:1.35}
+  .row:first-child{border-top:0}
+  .row b{font-weight:700}
+  .row .v{font:600 14px/1.35 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+  .row.rule{background:var(--hl);margin:0 -14px;padding:7px 14px;border-top:1px solid var(--ink)}
+  .cat .row{padding:6px 0}
+  .cat .row .n{font:500 13px/1.35 var(--mono);color:var(--mute);margin-left:6px}
+  .cat .row.low{font-weight:700}
+  .foot{margin:8px 0 0;font-size:13px;line-height:1.45}
+  .foot code{font-size:12.5px}
+
+  section.s{border-top:4px solid var(--ink)}
+  section.s > .wrap{padding-top:52px;padding-bottom:52px}
+  .sh{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 24px;margin-bottom:28px}
+  .sh .n{grid-row:span 2;margin:0;align-self:start;background:var(--ink);color:var(--paper);font:700 22px/1 var(--mono);padding:14px 0;text-align:center}
+  .sh h2{margin:0 0 10px;font:900 clamp(30px,3.6vw,48px)/1.02 var(--sans);letter-spacing:-.03em}
+  .sh p{margin:0;max-width:70ch;color:var(--mute)}
+
+  table.net{width:100%;border-collapse:collapse;border:3px solid var(--ink)}
+  .net th,.net td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:2px solid var(--ink)}
+  .net thead th{background:var(--ink);color:var(--paper);font:700 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .net td:first-child{width:34%;font-weight:700}
+  .net td:last-child{width:24%;font:500 13.5px/1.45 var(--mono)}
+  .net tr:last-child td{border-bottom:0}
+  .guard{margin:16px 0 0;font-size:15px;color:var(--mute)}
+  .guard code{color:var(--ink)}
+
+  .def{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+  .def blockquote{margin:0;border:3px solid var(--ink);padding:24px 26px;background:var(--soft)}
+  .def blockquote p{margin:0;font:700 clamp(24px,2.6vw,34px)/1.2 var(--sans);letter-spacing:-.01em}
+  .def blockquote cite{display:block;margin-top:14px;font:500 13px/1.4 var(--mono);font-style:normal;color:var(--mute)}
+  .def ul{margin:0;padding:0;list-style:none;border-top:3px solid var(--ink)}
+  .def li{padding:12px 0;border-bottom:2px solid var(--ink);font-size:16px}
+  .def li b{display:block;font:700 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+
+  .tries{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:3px solid var(--ink)}
+  .tries > div{padding:16px 16px 18px;border-left:3px solid var(--ink)}
+  .tries > div:first-child{border-left:0}
+  .tries .pct{display:block;margin:8px 0 6px;font:900 34px/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .tries p{margin:0;font:500 13px/1.5 var(--mono)}
+  .tries .q{margin-top:10px;font:400 14px/1.45 var(--sans);color:var(--mute)}
+  .once{margin:12px 0 0;font-size:14px;color:var(--mute)}
+
+  footer{border-top:4px solid var(--ink)}
+  footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;padding-top:22px;padding-bottom:32px;font-size:14px;color:var(--mute)}
+  footer p{margin:0}
+
+  .rv{animation:rise 480ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (hover:hover) and (pointer:fine){
+    .btn:hover{background:var(--hl);color:var(--ink)}
+    .top nav a:hover{background:var(--ink);color:var(--paper)}
+  }
+  @media (prefers-reduced-motion:reduce){.rv{animation:none}.btn{transition:none}}
+
+  @media (max-width:1000px){
+    .hero .wrap{grid-template-columns:1fr;gap:40px}
+    .def{grid-template-columns:1fr;gap:28px}
+    .tries{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tries > div:nth-child(3){border-left:0}
+    .tries > div:nth-child(n+3){border-top:3px solid var(--ink)}
+  }
+  @media (max-width:720px){
+    .net thead{display:none}
+    .net,.net tbody,.net tr,.net td{display:block;width:100% !important}
+    .net tr{border-bottom:2px solid var(--ink);padding:12px 14px}
+    .net tr:last-child{border-bottom:0}
+    .net td{border:0;padding:3px 0}
+    footer .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .top .wrap{flex-direction:column;padding:0}
+    .brand{padding:14px 16px}
+    .top nav{display:block}
+    .top nav ul{border-top:4px solid var(--ink);width:100%}
+    .top nav li{flex:1}
+    .top nav li:first-child a{border-left:0}
+    .top nav a{flex:1;justify-content:center;padding:14px 4px}
+    .hero .wrap{padding-top:36px;padding-bottom:40px}
+    .sub{font-size:17px}
+    .big b{font-size:52px}
+    .sh{grid-template-columns:52px minmax(0,1fr);gap:0 14px}
+    .sh .n{font-size:18px;padding:10px 0}
+    section.s > .wrap{padding-top:40px;padding-bottom:40px}
+    .tries{grid-template-columns:1fr}
+    .tries > div{border-left:0;border-top:3px solid var(--ink)}
+    .tries > div:first-child{border-top:0}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/mksglu/context-mode"><b>ctx</b>mksglu / context-mode</a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://contextmode.ai/docs/engine/benchmarks">Method</a></li>
+      <li><a href="https://contextmode.ai/docs/engine/security">Security</a></li>
+      <li><a href="https://github.com/mksglu/context-mode">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div>
+        <p class="lbl kick rv">Free, local plugin for 11 coding agents</p>
+        <h1 id="hero-h" class="rv d1"><span>The number</span><span>ships with</span><span><mark>its rule.</mark></span></h1>
+        <p class="sub rv d2">Context Mode runs your agent&rsquo;s tool calls in a local sandbox, keeps the full output in a SQLite index on your machine, and hands the agent only the part it asks for. The headline figure comes with the method attached.</p>
+        <div class="ctas rv d3">
+          <a class="btn primary" href="https://github.com/mksglu/context-mode/blob/main/bench/results/2026-11-01-darwin-arm64.md">Read every bench row</a>
+          <a class="btn" href="https://github.com/mksglu/context-mode">View the source</a>
+        </div>
+        <p class="inst rv d3"><span># Claude Code</span>claude plugin marketplace add mksglu/context-mode<br>claude plugin install context-mode@context-mode</p>
+      </div>
+      <div class="facts rv d2" role="group" aria-labelledby="facts-h">
+        <h2 id="facts-h">Number Facts</h2>
+        <div class="r8"></div>
+        <div class="big"><span>Output bytes kept out of the context, median</span><b>99.4%</b></div>
+        <div class="r4"></div>
+        <div class="row rule"><b>Rule</b><span class="v">rows with &ge; 10 KB of raw output</span></div>
+        <div class="row"><b>Rows that qualify</b><span class="v">36</span></div>
+        <div class="row"><b>Runs per row</b><span class="v">5, median</span></div>
+        <div class="row"><b>Measured</b><span class="v">ctx_bytes vs raw_bytes</span></div>
+        <div class="row"><b>Unit</b><span class="v">1 KB = 1,024 B</span></div>
+        <div class="r4"></div>
+        <div class="cat" aria-label="Median saved by category">
+          <div class="row"><span>Hook redirect<span class="n">7 rows</span></span><span class="v">99.8%</span></div>
+          <div class="row"><span>Sandbox<span class="n">19 rows</span></span><span class="v">99.5%</span></div>
+          <div class="row"><span>Session total<span class="n">1 row</span></span><span class="v">98.8%</span></div>
+          <div class="row"><span>Externalize<span class="n">4 rows</span></span><span class="v">98.3%</span></div>
+          <div class="row"><span>Batch<span class="n">2 rows</span></span><span class="v">93.1%</span></div>
+          <div class="row low"><span>Retrieval<span class="n">3 rows</span></span><span class="v">77.2%</span></div>
+        </div>
+        <div class="r8"></div>
+        <p class="foot">Retrieval saves less because search replies carry the matching text. Bench on 2.0.0-next.23, commit 16a4bcc5, macOS arm64, November 1, 2026. Reproduce offline: <code>cd bench &amp;&amp; node run.mjs</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="net-h">
+    <div class="wrap">
+      <div class="sh">
+        <p class="n" aria-hidden="true">01</p>
+        <h2 id="net-h">Zero telemetry. Four network calls.</h2>
+        <p>Usage data, events and crash reports stay on your machine, one database per project in <code>~/.context-mode</code>. The plugin uses the network four ways, and you or your agent start each one.</p>
+      </div>
+      <table class="net">
+        <thead><tr><th scope="col">Call</th><th scope="col">When</th><th scope="col">File</th></tr></thead>
+        <tbody>
+          <tr><td>Fetch of a URL, for <code>ctx_index</code></td><td>Your agent asks for a page. The fetch blocks private and link-local addresses and checks again at each redirect.</td><td>fetch.ts</td></tr>
+          <tr><td>One read of the npm dist-tags</td><td>You run <code>context-mode doctor</code> to check for a new version.</td><td>doctor-env.ts</td></tr>
+          <tr><td><code>npm i -g context-mode</code> or <code>gh issue create</code></td><td>You run <code>context-mode upgrade</code>, or send the debug report.</td><td>commands.ts</td></tr>
+          <tr><td>Your agent&rsquo;s own install command</td><td>You install or update.</td><td>your agent</td></tr>
+        </tbody>
+      </table>
+      <p class="guard">The guard test <code>D-PRIVACY-NET-1</code> scans the source for HTTP clients, sockets, DNS lookups and network spawns, and flags any new call site, so this table stays true.</p>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="def-h">
+    <div class="wrap">
+      <div class="sh">
+        <p class="n" aria-hidden="true">02</p>
+        <h2 id="def-h">What &ldquo;sandbox&rdquo; means here.</h2>
+        <p>The README defines the word before anyone can assume more than it promises.</p>
+      </div>
+      <div class="def">
+        <blockquote>
+          <p>&ldquo;Here &lsquo;sandbox&rsquo; means the output stays in the sandbox and out of the context.&rdquo;</p>
+          <cite>From the README&rsquo;s security section</cite>
+        </blockquote>
+        <ul>
+          <li><b>Runs as you</b>Code from <code>ctx_execute</code> runs on your host as your user, with your files, network and environment, minus preload variables.</li>
+          <li><b>Your rules still apply</b>Your agent&rsquo;s Bash deny and ask rules also apply to <code>ctx_execute</code> and <code>ctx_batch</code>.</li>
+          <li><b>Keep prompts on</b>The README asks you to keep your agent&rsquo;s own permission prompts on.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="try-h">
+    <div class="wrap">
+      <div class="sh">
+        <p class="n" aria-hidden="true">03</p>
+        <h2 id="try-h">Four prompts, four receipts.</h2>
+        <p>Paste-in prompts from the README, each run once in Claude Code, with raw bytes against the bytes that reached the context.</p>
+      </div>
+      <div class="tries">
+        <div><span class="lbl">5,000 JSON records</span><span class="pct">99.96%</span><p>1,039,898 B &rarr; 393 B</p><p class="q">Longest photo title, and a word count across titles.</p></div>
+        <div><span class="lbl">1,999-line syslog</span><span class="pct">99.7%</span><p>216,485 B &rarr; 566 B</p><p class="q">Authentication failures and the top three hosts.</p></div>
+        <div><span class="lbl">One docs page</span><span class="pct">96.5%</span><p>601,984 B &rarr; 20,860 B</p><p class="q">One example and the dependency rules from a long page.</p></div>
+        <div><span class="lbl">A live front page</span><span class="pct">95.7%</span><p>35,087 B &rarr; 1,501 B</p><p class="q">Ten stories; the raw size changes with each run.</p></div>
+      </div>
+      <p class="once">Single runs on November 2, 2026, with Context Mode 2.0.0-next.26. The README calls the first the best case of the four; the headline figure above uses five runs per row.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>The plugin is free and source-available under ELv2. Context Mode Gateway is a separate hosted service with its own account and subscription.</p>
+    <p>Concept redesign, not affiliated. Figures from the README and bench file, read December 12, 2026. Third take; earlier ones ran September 8 and October 1. <a href="https://github.com/mksglu/context-mode">github.com/mksglu/context-mode</a></p>
+  </div>
+</footer>
+</body>
+</html>
