@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libredesk: one binary for your support inbox (concept)</title>
+<meta name="description" content="Concept landing page for Libredesk, open-source self-hosted customer support software distributed as a single binary.">
+<style>
+  :root{
+    --bg:#111213; --panel:#17181a; --ink:#f1eee8; --mute:#b3aea5; --line:#2c2d30; --or:#ff8a3d; --or-ink:#1b0e05;
+    --sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono","SF Mono",ui-monospace,Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(0.23,1,0.32,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans)}
+  a{color:inherit;text-underline-offset:3px}
+  code,pre,.cmd{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+  code{font:500 .9em/1.4 var(--mono)}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--or);color:var(--or-ink);padding:10px 14px;z-index:10;font:600 14px/1 var(--mono)}
+  .skip:focus{left:8px}
+  :focus-visible{outline:2px solid var(--or);outline-offset:3px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  .kick{font:600 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px}
+  .brand{font:600 14px/1 var(--mono);text-decoration:none;color:var(--mute)}
+  .brand b{color:var(--ink);font-weight:600}
+  .top ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  .top nav a{font:500 14px/1 var(--mono);text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+
+  .poster .wrap{padding-top:72px;padding-bottom:64px}
+  .poster .kick{margin:0 0 18px}
+  .cmd{margin:0;font:700 clamp(52px,12.4vw,164px)/.9 var(--mono);letter-spacing:-.045em;white-space:nowrap}
+  .cmd span{color:var(--or)}
+  .lede{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end;margin-top:40px;padding-top:28px;border-top:2px solid var(--ink)}
+  .lede p{margin:0}
+  .lede .big{font:500 clamp(24px,2.6vw,34px)/1.22 var(--sans);letter-spacing:-.01em}
+  .lede .side{font-size:17px;color:var(--mute)}
+  .lede .side strong{color:var(--ink);font-weight:600}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--ink);font:600 15px/1 var(--sans);text-decoration:none;color:var(--ink);background:transparent;transition:transform 140ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease)}
+  .btn.primary{background:var(--or);border-color:var(--or);color:var(--or-ink)}
+  .btn:active{transform:scale(.97)}
+
+  section.s{border-top:1px solid var(--line)}
+  section.s > .wrap{padding-top:56px;padding-bottom:56px}
+  .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:30px}
+  h2{margin:10px 0 0;font:700 clamp(30px,3.6vw,48px)/1.02 var(--sans);letter-spacing:-.025em}
+  .sh p{margin:0;color:var(--mute);max-width:54ch}
+
+  ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+  ol.steps li{padding:18px 18px 20px 0;border-right:1px solid var(--line);margin-right:18px}
+  ol.steps li:last-child{border-right:0;margin-right:0}
+  ol.steps .n{display:block;font:700 36px/1 var(--mono);color:var(--or);font-variant-numeric:tabular-nums}
+  ol.steps > li > code{display:block;margin:14px 0 8px;font-size:14.5px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+  ol.steps span.t{display:block;font-size:15px;line-height:1.45;color:var(--mute)}
+
+  .credits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+  .credits > div{padding:20px 20px 4px 0;margin-right:20px;border-right:1px solid var(--line)}
+  .credits > div:last-child{border-right:0;margin-right:0}
+  .credits h3{margin:0 0 12px;font:700 13px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .credits ul{margin:0;padding:0;list-style:none}
+  .credits li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45;color:var(--mute)}
+  .credits li b{color:var(--ink);font-weight:600}
+  .credits li:last-child{border-bottom:0}
+  .pull{margin:34px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;padding:22px 24px;border:1px solid var(--line);background:var(--panel)}
+  .pull i{width:14px;height:14px;margin-top:9px;background:var(--or);display:block}
+  .pull p{margin:0;font:500 clamp(20px,2vw,26px)/1.35 var(--sans)}
+  .pull p span{color:var(--mute)}
+
+  .stack{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+  .stack li{padding:8px 12px;border:1px solid var(--line);font:500 14px/1 var(--mono);color:var(--ink)}
+  .stack li.x{border-color:var(--or);color:var(--or)}
+
+  footer{border-top:1px solid var(--line)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;padding-top:22px;padding-bottom:34px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:80ch}
+
+  .rv{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:80ms}.d2{animation-delay:160ms}.d3{animation-delay:240ms}
+  .cmd{animation:type 700ms var(--ease) both}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes type{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{color:var(--ink);border-bottom-color:var(--or)}
+    .btn:hover{background:var(--ink);color:var(--bg)}
+    .btn.primary:hover{background:#ffa66b;border-color:#ffa66b}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,.cmd{animation:none !important}.btn,.top nav a{transition:none}}
+
+  @media (max-width:1040px){
+    ol.steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+    ol.steps li:nth-child(3){border-right:0;margin-right:0}
+    .credits{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .credits > div:nth-child(2){border-right:0;margin-right:0}
+  }
+  @media (max-width:820px){
+    .lede,.sh{grid-template-columns:minmax(0,1fr);gap:20px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .poster .wrap{padding-top:44px;padding-bottom:44px}
+    .lede{margin-top:28px}
+    section.s > .wrap{padding-top:44px;padding-bottom:44px}
+    ol.steps{grid-template-columns:minmax(0,1fr)}
+    ol.steps li{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:16px 0}
+    .credits{grid-template-columns:minmax(0,1fr)}
+    .credits > div{border-right:0;margin-right:0;padding-right:0}
+    .pull{padding:18px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/abhinavxd/libredesk">abhinavxd / <b>libredesk</b></a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://demo.libredesk.io/">Live demo</a></li>
+      <li><a href="https://docs.libredesk.io/getting-started/installation">Docs</a></li>
+      <li><a href="https://github.com/abhinavxd/libredesk">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="poster" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="kick rv">Open-source, self-hosted customer support</p>
+      <h1 id="hero-h" class="cmd" aria-label="./libredesk"><span>./</span>libredesk</h1>
+      <div class="lede">
+        <div>
+          <p class="big rv d1">Email, live chat and WhatsApp in one shared inbox. Distributed as a single binary.</p>
+          <div class="ctas rv d2">
+            <a class="btn primary" href="https://demo.libredesk.io/">Try the live demo</a>
+            <a class="btn" href="https://github.com/abhinavxd/libredesk/releases">Download a release</a>
+          </div>
+        </div>
+        <p class="side rv d2"><strong>One binary, plus the Postgres and Redis it talks to.</strong> Run it yourself, or deploy it with one click on Railway, which provisions all three.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="run-h">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="kick">From the binary</p><h2 id="run-h">Five steps to an inbox.</h2></div>
+        <p>The README&rsquo;s binary install, start to login. Docker Compose and Railway are the other two routes.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><code>libredesk</code><span class="t">Download the latest release and extract the binary.</span></li>
+        <li><span class="n">02</span><code>config.toml</code><span class="t">Edit it as needed.</span></li>
+        <li><span class="n">03</span><code>./libredesk --install</code><span class="t">Sets up the Postgres database.</span></li>
+        <li><span class="n">04</span><code>./libredesk --set-system-user-password</code><span class="t">Sets the password for the System user.</span></li>
+        <li><span class="n">05</span><code>./libredesk</code><span class="t">Then visit <code>localhost:9000</code> and log in as System.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="feat-h">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="kick">In the box</p><h2 id="feat-h">Everything a support team works in.</h2></div>
+        <p>Grouped as the README groups them.</p>
+      </div>
+      <div class="credits">
+        <div><h3>Inbox and channels</h3><ul><li><b>Shared inbox</b> for email, live chat and WhatsApp</li><li><b>Live chat</b> widget for your website</li><li><b>WhatsApp</b> through the Meta Cloud API</li><li><b>Teams, tags</b>, custom statuses, snoozing, search</li></ul></div>
+        <div><h3>Help center and AI</h3><ul><li><b>Help center:</b> a searchable, multilingual knowledge base</li><li><b>AI assistant</b> for live chat questions</li><li><b>Agent copilot</b> drafts replies and summarizes</li></ul></div>
+        <div><h3>Workflow and reporting</h3><ul><li><b>Automations</b> and macros</li><li><b>Auto assignment</b> by agent capacity</li><li><b>SLA</b> targets and at-risk alerts</li><li><b>CSAT</b> and analytics</li></ul></div>
+        <div><h3>Administration</h3><ul><li><b>Roles</b> with per-action permissions</li><li><b>SSO</b> through Google, Microsoft or any OIDC provider</li><li><b>Activity logs</b></li><li><b>API</b> and webhooks</li></ul></div>
+      </div>
+      <div class="pull"><i aria-hidden="true"></i><p>The AI assistant answers live chat from your knowledge base, <span>and hands the conversation to an agent when needed.</span></p></div>
+      <ul class="stack" aria-label="What it is built on and needs">
+        <li>Go backend</li><li>Vue.js 3 + Shadcn UI</li><li class="x">needs Postgres</li><li class="x">needs Redis</li><li>AGPL-3.0</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Features and install steps from the README and the sample Compose and config files, read December 13, 2026. Latest release v2.10.0.</p>
+    <p><a href="https://github.com/abhinavxd/libredesk">github.com/abhinavxd/libredesk</a></p>
+  </div>
+</footer>
+</body>
+</html>

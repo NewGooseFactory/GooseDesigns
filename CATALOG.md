@@ -1,11 +1,14 @@
 ﻿# Catalog — every design rep
 
-Searchable master index. **375 mocks** across **125 days**. Newest first.
+Searchable master index. **378 mocks** across **126 days**. Newest first.
 
 Tip: press <kbd>t</kbd> in GitHub's file finder, or search e.g. `repo:NewGooseFactory/GooseDesigns blueprint` / a repo name / an idea keyword.
 
 | Date | Day | Repository | Style | Accent | Idea tested | Verdict | Preview | Page |
 |------|-----|------------|-------|--------|-------------|---------|---------|------|
+| 2026-12-13 | Sunday | [MervinPraison/PraisonAI](https://github.com/MervinPraison/PraisonAI) | bauhaus | nest-red | Draw the five-layer agent stack as nested squares labelled with each layer's question, so the hero diagram doubles as the debugging map | When the diagram is also the debugging procedure, the hero stops being decoration | [png](days/2026-12-13/01-praisonai.png) | [2026-12-13](days/2026-12-13/) |
+| 2026-12-13 | Sunday | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | redline | pencil-blue | Sell an auditor on the part most tools leave out, the section that keeps every finding the second check refuted, with the reason | Leading with the tool's limits, half per run and rejects kept, reads as more trustworthy than any coverage claim | [png](days/2026-12-13/02-security-audit-skill.png) | [2026-12-13](days/2026-12-13/) |
+| 2026-12-13 | Sunday | [abhinavxd/libredesk](https://github.com/abhinavxd/libredesk) | poster | binary-orange | Make the distribution model the headline by setting ./libredesk at poster scale, because one binary is the product's main argument | A command as the headline says "self-hosted, one binary" faster than a sentence, provided the dependencies sit right beside it | [png](days/2026-12-13/03-libredesk.png) | [2026-12-13](days/2026-12-13/) |
 | 2026-12-12 | Saturday | [weave-os/router](https://github.com/weave-os/router) | hud | route-amber | Instrument one routed turn as three readouts, route, cost and savings, then print the project's own benchmark rows, including the ones the router loses | Publishing the losses next to the savings makes the routing claim checkable instead of promotional | [png](days/2026-12-12/01-weave-router.png) | [2026-12-12](days/2026-12-12/) |
 | 2026-12-12 | Saturday | [zed-industries/gpui](https://github.com/zed-industries/gpui) | storyboard | notify-blue | Storyboard one click as four shots between two frames and spend the accent only on cx.notify() | Drawing the frame boundary explains explicit state faster than the words "no Virtual DOM" | [png](days/2026-12-12/02-gpui.png) | [2026-12-12](days/2026-12-12/) |
 | 2026-12-12 | Saturday | [mksglu/context-mode](https://github.com/mksglu/context-mode) | brutalist | rule-yellow | Set the headline percentage as a Number Facts label, with the qualifying rule highlighted and the weakest category printed at the same weight as the best | A number that carries its rule on its face survives a skeptical reader | [png](days/2026-12-12/03-context-mode.png) | [2026-12-12](days/2026-12-12/) |

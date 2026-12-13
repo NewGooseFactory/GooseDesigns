@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PraisonAI: five layers, one place to look (concept)</title>
+<meta name="description" content="Concept landing page for PraisonAI, an open-source Python agent framework that runs fully offline.">
+<style>
+  :root{
+    --paper:#f3eee3; --paper2:#fbf8f1; --ink:#141414; --mute:#4a463f; --rule:#141414;
+    --red:#c8302a; --blue:#1f4fa8; --yellow:#f2c230;
+    --geo:"Futura","Century Gothic","Avenir Next","Segoe UI",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(0.23,1,0.32,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans)}
+  a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
+  code,pre{font-variant-ligatures:none}
+  code{font:500 .88em/1.4 var(--mono)}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:10;font:700 14px/1 var(--mono)}
+  .skip:focus{left:8px}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .kick{font:700 12px/1.3 var(--geo);letter-spacing:.16em;text-transform:uppercase}
+
+  .top{border-bottom:3px solid var(--rule)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font:700 17px/1 var(--geo);letter-spacing:.02em;text-decoration:none}
+  .brand i{display:inline-grid;grid-template-columns:repeat(3,8px);gap:0}
+  .brand i b{width:8px;height:16px}
+  .brand i b:nth-child(1){background:var(--red)}.brand i b:nth-child(2){background:var(--yellow)}.brand i b:nth-child(3){background:var(--blue)}
+  .top ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+  .top nav a{font:600 15px/1 var(--geo);text-decoration:none;padding:6px 0;border-bottom:3px solid transparent;transition:border-color 160ms var(--ease)}
+
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:56px;align-items:center;padding-top:56px;padding-bottom:64px}
+  .hero .kick{margin:0 0 20px;color:var(--red)}
+  h1{margin:0;font:700 clamp(48px,6.4vw,88px)/.95 var(--geo);letter-spacing:-.03em}
+  h1 span{display:block}
+  .sub{margin:26px 0 0;max-width:46ch;font-size:19px;line-height:1.55}
+  .sub strong{font-weight:700}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:3px solid var(--ink);font:700 15px/1 var(--geo);letter-spacing:.02em;text-decoration:none;background:var(--paper2);color:var(--ink);transition:transform 140ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn:active{transform:scale(.97)}
+  .pip{margin:22px 0 0;display:inline-block;padding:10px 14px;background:var(--paper2);border-left:6px solid var(--red);font:600 15px/1.4 var(--mono)}
+
+  .nest{--u:16px;width:100%;max-width:520px;margin:0;justify-self:end}
+  .sq{position:relative;aspect-ratio:1/1;padding:calc(var(--u)*3) calc(var(--u)*2) var(--u);animation:sett 620ms var(--ease) both}
+  .sq > .sq{width:100%}
+  .lb{position:absolute;left:calc(var(--u)*2);right:var(--u);top:calc(var(--u)*.5);font:700 13px/1.2 var(--geo);letter-spacing:.02em}
+  .lb b{display:inline-block;min-width:1.4em}
+  .lb i{display:block;margin-top:2px;font:400 12.5px/1.25 var(--sans);font-style:normal}
+  .l0{border:3px dashed var(--ink)}
+  .l5{background:var(--ink);color:var(--paper);animation-delay:60ms}
+  .l4{background:var(--blue);color:#fff;animation-delay:120ms}
+  .l3{background:var(--red);color:#fff;animation-delay:180ms}
+  .l2{background:var(--yellow);color:var(--ink);animation-delay:240ms}
+  .l1{background:var(--paper2);color:var(--ink);animation-delay:300ms}
+  .nest figcaption{margin-top:12px;font:500 14px/1.45 var(--sans);color:var(--mute)}
+
+  section.s{border-top:3px solid var(--rule)}
+  section.s > .wrap{padding-top:56px;padding-bottom:56px}
+  .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:30px}
+  h2{margin:10px 0 0;font:700 clamp(30px,3.5vw,46px)/1.02 var(--geo);letter-spacing:-.02em}
+  .sh p{margin:0;color:var(--mute);max-width:54ch}
+
+  table.layers{width:100%;border-collapse:collapse;border-top:3px solid var(--ink)}
+  .layers th,.layers td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--ink)}
+  .layers thead th{font:700 12px/1.3 var(--geo);letter-spacing:.14em;text-transform:uppercase;padding-top:12px;padding-bottom:12px}
+  .layers td.n{width:210px;font:700 17px/1.3 var(--geo)}
+  .layers td.n span{display:inline-block;width:18px;height:18px;margin-right:12px;vertical-align:-3px}
+  .layers td.q{width:300px;font-size:16.5px}
+  .layers td.p code{display:inline-block;margin:0 6px 6px 0;padding:3px 7px;background:var(--paper2);border:1px solid #d6cfbf;font-size:13.5px}
+  .sw0{border:2px dashed var(--ink)}.sw5{background:var(--ink)}.sw4{background:var(--blue)}.sw3{background:var(--red)}.sw2{background:var(--yellow)}.sw1{background:var(--paper2);border:2px solid var(--ink)}
+
+  .stops{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:3px solid var(--ink);background:var(--paper2)}
+  .stop{padding:18px 14px 20px;border-left:3px solid var(--ink);min-height:132px;display:flex;flex-direction:column;gap:12px}
+  .stop:first-child{border-left:0}
+  .stop i{display:block;width:22px;height:22px;background:var(--ink)}
+  .stop:nth-child(1) i{border-radius:50%}
+  .stop:nth-child(2) i,.stop:nth-child(3) i,.stop:nth-child(4) i,.stop:nth-child(6) i{background:transparent;border:3px solid var(--ink)}
+  .stop code{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+  .stop.hot{background:var(--red);color:#fff}
+  .stop.hot i{background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .stop.err{background:var(--blue);color:#fff}
+  .stop.err i{background:#fff}
+  .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:24px}
+  .notes p{margin:0;font-size:16px}
+  .notes strong{font-weight:700}
+  pre{margin:14px 0 0;padding:16px 18px;background:var(--ink);color:#f3eee3;font:500 14px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+  pre .c{color:#bdb6a6}
+  pre .k{color:var(--yellow)}
+
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+  .card{border:3px solid var(--ink);background:var(--paper2);padding:26px 26px 24px}
+  .card h3{margin:10px 0 10px;font:700 26px/1.1 var(--geo);letter-spacing:-.01em}
+  .card p{margin:0 0 12px;color:var(--mute)}
+  .card .kick{color:var(--blue)}
+  .tag{display:inline-block;margin-left:8px;padding:3px 7px;background:var(--yellow);color:var(--ink);font:700 11px/1 var(--geo);letter-spacing:.12em;text-transform:uppercase;vertical-align:3px}
+  ol.hand{list-style:none;margin:16px 0 0;padding:0;border-top:3px solid var(--ink)}
+  ol.hand li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--ink)}
+  ol.hand b{display:grid;place-items:center;width:34px;height:34px;background:var(--ink);color:var(--paper);font:700 15px/1 var(--geo)}
+  ol.hand li:nth-child(4) b{background:var(--red);color:#fff}
+  ol.hand span{font-size:16px}
+  ol.hand span strong{font-family:var(--geo)}
+
+  footer{border-top:3px solid var(--rule)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;padding-top:22px;padding-bottom:32px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:78ch}
+
+  .rv{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:70ms}.d2{animation-delay:140ms}.d3{animation-delay:210ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes sett{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{border-bottom-color:var(--red)}
+    .btn:hover{background:var(--ink);color:var(--paper)}
+    .btn.primary:hover{background:var(--red);border-color:var(--red);color:#fff}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,.sq{animation:none !important}.btn,.top nav a{transition:none}}
+
+  @media (max-width:1060px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+    .nest{justify-self:start}
+    .stops{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .stop:nth-child(5){border-left:0}
+    .stop:nth-child(n+5){border-top:3px solid var(--ink)}
+  }
+  @media (max-width:820px){
+    .sh,.notes,.two{grid-template-columns:minmax(0,1fr)}
+    .layers thead{display:none}
+    .layers,.layers tbody,.layers tr,.layers td{display:block;width:100% !important}
+    .layers tr{padding:14px 0;border-bottom:1px solid var(--ink)}
+    .layers td{border:0;padding:3px 0}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .hero .wrap{padding-top:40px;padding-bottom:44px}
+    .sub{font-size:17px}
+    .nest{--u:10px}
+    .lb{font-size:12px;top:calc(var(--u)*.7)}
+    .lb i{display:none}
+    section.s > .wrap{padding-top:44px;padding-bottom:44px}
+    .stops{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stop{min-height:0;border-left:3px solid var(--ink);border-top:3px solid var(--ink)}
+    .stop:nth-child(odd){border-left:0}
+    .stop:nth-child(-n+2){border-top:0}
+    .stop:nth-child(5){border-left:0}
+    .stop:last-child{grid-column:1 / -1;border-left:0}
+    .card{padding:20px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/MervinPraison/PraisonAI"><i aria-hidden="true"><b></b><b></b><b></b></i>PraisonAI</a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://praison.ai/docs/">Docs</a></li>
+      <li><a href="https://praison.ai/enterprise/">Private AI</a></li>
+      <li><a href="https://github.com/MervinPraison/PraisonAI">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div>
+        <p class="kick rv">Open-source agents that run on your own computers</p>
+        <h1 id="hero-h" class="rv d1"><span>Five layers.</span><span>One place</span><span>to look.</span></h1>
+        <p class="sub rv d2">Each layer of an agent wraps the one inside it. <strong>When an agent misbehaves, the layer tells you where to look.</strong> PraisonAI covers all five, plus the outer layer that decides where your agent actually runs.</p>
+        <div class="ctas rv d3">
+          <a class="btn primary" href="https://praison.ai/docs/">Read the docs</a>
+          <a class="btn" href="https://github.com/MervinPraison/PraisonAI">View the source</a>
+        </div>
+        <p class="pip rv d3">pip install praisonai</p>
+      </div>
+      <figure class="nest rv d2" aria-labelledby="nest-cap">
+        <div class="sq l0">
+          <span class="lb"><b>&mdash;</b>Managed<i>Where does it actually run?</i></span>
+          <div class="sq l5">
+            <span class="lb"><b>5</b>Graph<i>Who runs when, and who checks whom?</i></span>
+            <div class="sq l4">
+              <span class="lb"><b>4</b>Loop<i>When do we stop?</i></span>
+              <div class="sq l3">
+                <span class="lb"><b>3</b>Harness<i>Can it act, and be checked?</i></span>
+                <div class="sq l2">
+                  <span class="lb"><b>2</b>Context<i>Is the right thing in the window?</i></span>
+                  <div class="sq l1">
+                    <span class="lb"><b>1</b>Prompt<i>Did I say it clearly?</i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption id="nest-cap">The five-layer agent stack, after the README. The dashed square sits outside the stack.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="layers-h">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="kick">Debug by layer</p><h2 id="layers-h">Each layer answers one question.</h2></div>
+        <p>Find the question your agent is getting wrong, and you have found the layer to change. These are the parameters PraisonAI gives you at each one.</p>
+      </div>
+      <table class="layers">
+        <thead><tr><th scope="col">Layer</th><th scope="col">The question it answers</th><th scope="col">In PraisonAI</th></tr></thead>
+        <tbody>
+          <tr><td class="n"><span class="sw1" aria-hidden="true"></span>1 &middot; Prompt</td><td class="q">Did I say it clearly?</td><td class="p"><code>instructions=</code><code>role / goal / backstory</code><code>output=</code><code>templates=</code></td></tr>
+          <tr><td class="n"><span class="sw2" aria-hidden="true"></span>2 &middot; Context</td><td class="q">Is the right thing in the window?</td><td class="p"><code>memory=</code><code>knowledge=</code><code>context=</code><code>ContextPolicy</code></td></tr>
+          <tr><td class="n"><span class="sw3" aria-hidden="true"></span>3 &middot; Harness</td><td class="q">Can it act, and be checked?</td><td class="p"><code>tools=</code><code>MCP()</code><code>guardrails=</code><code>approval=</code><code>hooks=</code><code>sandbox=</code></td></tr>
+          <tr><td class="n"><span class="sw4" aria-hidden="true"></span>4 &middot; Loop</td><td class="q">When do we stop?</td><td class="p"><code>execution=ExecutionConfig(...)</code><code>reflection=</code><code>autonomy=</code></td></tr>
+          <tr><td class="n"><span class="sw5" aria-hidden="true"></span>5 &middot; Graph</td><td class="q">Who runs when, and who checks whom?</td><td class="p"><code>AgentFlow</code><code>route()</code><code>parallel()</code><code>loop()</code><code>repeat()</code></td></tr>
+          <tr><td class="n"><span class="sw0" aria-hidden="true"></span>Managed</td><td class="q">Where does it actually run?</td><td class="p"><code>tools_run_on="docker"</code><code>run_on="anthropic"</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="stop-h">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="kick">Layer 4 &middot; the loop</p><h2 id="stop-h">Every stop has a name.</h2></div>
+        <p>An autonomous run reports why it stopped. Iteration caps, budget ceilings and no-progress detection are all explicit settings.</p>
+      </div>
+      <div class="stops" role="list" aria-label="Completion reasons">
+        <div class="stop" role="listitem"><i aria-hidden="true"></i><code>goal</code></div>
+        <div class="stop" role="listitem"><i aria-hidden="true"></i><code>no_tool_calls</code></div>
+        <div class="stop" role="listitem"><i aria-hidden="true"></i><code>max_iterations</code></div>
+        <div class="stop" role="listitem"><i aria-hidden="true"></i><code>timeout</code></div>
+        <div class="stop hot" role="listitem"><i aria-hidden="true"></i><code>doom_loop</code></div>
+        <div class="stop" role="listitem"><i aria-hidden="true"></i><code>needs_help</code></div>
+        <div class="stop err" role="listitem"><i aria-hidden="true"></i><code>error</code></div>
+      </div>
+      <div class="notes">
+        <div>
+          <p><strong>Doom-loop detection is on by default.</strong> Repeated identical tool calls and A&rarr;B&rarr;A&rarr;B oscillation get caught, while a poller whose output keeps changing does not.</p>
+        </div>
+        <div>
+          <p><strong>A budget cap stops the run.</strong> With <code>on_budget_exceeded="stop"</code>, hitting the cap raises <code>BudgetExceededError</code>, reported as <code>error</code>.</p>
+<pre><code>execution=ExecutionConfig(<span class="k">max_iter</span>=30, <span class="k">max_budget</span>=0.50,
+                          on_budget_exceeded=<span class="k">"stop"</span>)</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="off-h">
+    <div class="wrap two">
+      <div class="card">
+        <p class="kick">Run fully offline</p>
+        <h3 id="off-h">No API key. No network.</h3>
+        <p>Pull a model while you still have internet. After that the agent runs with no network at all, and your prompts and answers stay on the machine.</p>
+<pre><code><span class="c"># start Ollama first, then:</span>
+ollama pull llama3.2
+export DO_NOT_TRACK=true
+
+agent = Agent(instructions=<span class="k">"You are a helpful assistant."</span>,
+              model=<span class="k">"ollama/llama3.2"</span>)</code></pre>
+        <p style="margin-top:12px">vLLM and LM Studio work the same way. PraisonAI sends no telemetry unless you turn it on.</p>
+      </div>
+      <div class="card">
+        <p class="kick">Private AI <span class="tag">Early access</span></p>
+        <h3>A task moves to your own AI only when it passes.</h3>
+        <p>For banks, insurers and hospitals that can&rsquo;t send customer data to outside models. &ldquo;Your own AI&rdquo; is an open model running on your own computers.</p>
+        <ol class="hand">
+          <li><b>1</b><span><strong>Watch.</strong> Record how each task is done today.</span></li>
+          <li><b>2</b><span><strong>Test.</strong> Your AI takes an exam made from real past work it never studied.</span></li>
+          <li><b>3</b><span><strong>Hand over</strong> only when it passes.</span></li>
+          <li><b>4</b><span><strong>Roll back</strong> automatically if quality drops.</span></li>
+          <li><b>5</b><span><strong>Record</strong> every handover for your regulator to check.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Layers, parameters, completion reasons and the handover steps come from the PraisonAI README, read December 13, 2026. Latest release v4.9.0. MIT.</p>
+    <p><a href="https://github.com/MervinPraison/PraisonAI">github.com/MervinPraison/PraisonAI</a></p>
+  </div>
+</footer>
+</body>
+</html>
