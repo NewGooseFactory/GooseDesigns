@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperFrames: the timeline is in the markup (concept)</title>
+<meta name="description" content="Concept landing page for HyperFrames, the open-source framework that renders HTML, CSS and seekable animation into deterministic MP4 video.">
+<style>
+  :root{
+    --bg:#0c2b4e; --bg2:#0f3460; --ink:#eef5fd; --mute:#a9c1dd; --faint:#7f9cc0;
+    --line:rgba(214,231,250,.26); --line2:rgba(214,231,250,.14); --grid:rgba(214,231,250,.055);
+    --red:#ff6b57;
+    --draft:"Bahnschrift","DIN Alternate","D-DIN","Barlow","Segoe UI",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+  .brand{font:600 16px/1 var(--draft);letter-spacing:.02em;text-decoration:none}
+  .brand span{color:var(--mute);font-weight:400}
+  .top nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+  .top nav a{font:500 14px/1 var(--draft);letter-spacing:.04em;text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6.4fr);gap:56px;align-items:start;padding-top:64px;padding-bottom:72px}
+  .kick{margin:0 0 18px;font:500 13px/1.3 var(--draft);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  h1{margin:0;font:600 clamp(44px,5.2vw,66px)/1.02 var(--draft);letter-spacing:-.01em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:30em;font-size:19px;line-height:1.55;color:var(--mute)}
+  .sub strong{color:var(--ink);font-weight:600}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--ink);font:600 15px/1 var(--draft);letter-spacing:.03em;text-decoration:none;white-space:nowrap;transition:transform 140ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease)}
+  .btn.p{background:var(--ink);color:var(--bg)}
+  .btn.s{color:var(--ink)}
+  .btn:active{transform:scale(.97)}
+  .sheet{margin:0;border:1px solid var(--line);background:rgba(12,43,78,.72)}
+  .tb{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);font:500 13px/1.3 var(--mono);color:var(--mute)}
+  .tb b{color:var(--ink);font-weight:600}
+  ol.attrs{margin:0;padding:12px 16px 10px;list-style:none;border-bottom:1px solid var(--line2)}
+  ol.attrs li{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:baseline;gap:8px;padding:4px 0}
+  .no{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--ink);font:600 12px/1 var(--draft);color:var(--ink)}
+  ol.attrs code{font-size:12.5px;line-height:1.5;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+  ol.attrs code i{font-style:normal;color:var(--mute)}
+  .tl{position:relative;padding:12px 16px 14px}
+  .tl-grid{display:grid;grid-template-columns:64px minmax(0,1fr);row-gap:8px}
+  .lab{font:500 12px/28px var(--draft);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .ruler{position:relative;height:44px;border-bottom:1px solid var(--line)}
+  .ruler span{position:absolute;bottom:0;transform:translateX(-50%);font:500 12px/1 var(--mono);color:var(--mute);padding-bottom:10px;white-space:nowrap}
+  .ruler span::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:6px;background:var(--line)}
+  .ruler span:first-child{transform:none}
+  .ruler span:first-child::after{left:0}
+  .ruler span:last-child{transform:translateX(-100%)}
+  .ruler span:last-child::after{left:auto;right:0}
+  .lane{position:relative;height:40px;background-image:linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:calc(100% / 6) 100%}
+  .bar{position:absolute;top:6px;bottom:6px;display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--ink);background:var(--bg2);font:500 12.5px/1 var(--draft);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform-origin:left center;animation:draw 700ms var(--ease) both}
+  .bar .no{width:18px;height:18px;flex:none;font-size:11px}
+  .bar.v{left:0;width:100%}
+  .bar.h{left:calc(100% / 6);width:calc(400% / 6);padding-left:calc(20% + 10px);animation-delay:120ms}
+  .tw .no{position:absolute;left:5px;top:50%;width:18px;height:18px;margin-top:-9px;font-size:11px;background:var(--bg2)}
+  .bar.a{left:0;width:100%;animation-delay:240ms;background-image:repeating-linear-gradient(90deg,transparent 0 5px,rgba(214,231,250,.12) 5px 6px)}
+  .tw{position:absolute;top:6px;bottom:6px;left:calc(100% / 6);width:calc(80% / 6);border:1px solid var(--ink);border-right-style:dashed;background:repeating-linear-gradient(135deg,rgba(238,245,253,.34) 0 2px,transparent 2px 6px);animation:draw 500ms var(--ease) 420ms both}
+  .tw-l{position:absolute;top:-1px;left:calc(100% / 6);transform:translate(-50%,-100%);}
+  .ph-zone{position:absolute;top:12px;bottom:14px;left:calc(16px + 64px);right:16px;overflow:hidden;pointer-events:none}
+  .ph{position:absolute;top:0;bottom:0;left:23.3333%;width:0;animation:seek 1300ms var(--ease) 500ms both}
+  .ph::before{content:"";position:absolute;left:0;top:42px;bottom:0;width:2px;margin-left:-1px;background:var(--red)}
+  .ph::after{content:"";position:absolute;left:-6px;top:32px;width:12px;height:10px;background:var(--red);clip-path:polygon(0 0,100% 0,50% 100%)}
+  .ph-t{position:absolute;left:-6px;top:0;font:600 12px/1 var(--mono);color:var(--red);white-space:nowrap}
+  figcaption{padding:10px 16px 12px;border-top:1px solid var(--line2);font-size:13.5px;line-height:1.5;color:var(--mute)}
+  section.s{border-top:1px solid var(--line)}
+  section.s>.wrap{padding-top:72px;padding-bottom:72px}
+  h2{margin:0;max-width:22em;font:600 clamp(30px,3.4vw,42px)/1.1 var(--draft);letter-spacing:-.005em;text-wrap:balance}
+  .lede{margin:16px 0 0;max-width:40em;color:var(--mute)}
+  .lede strong{color:var(--ink);font-weight:600}
+  .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:40px 0 0;padding:0;list-style:none;border:1px solid var(--line)}
+  .flow li{position:relative;padding:22px 22px 24px;border-left:1px solid var(--line)}
+  .flow li:first-child{border-left:0}
+  .flow li:not(:last-child)::after{content:"";position:absolute;right:-7px;top:30px;width:12px;height:12px;background:var(--bg);border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:rotate(45deg);z-index:1}
+  .flow b{display:block;font:600 22px/1.15 var(--draft);letter-spacing:.01em}
+  .flow b code{font-size:19px;font-weight:600}
+  .flow span{display:block;margin-top:10px;font-size:15.5px;line-height:1.5;color:var(--mute)}
+  .proof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-top:22px;padding:18px 20px;border:1px dashed var(--line)}
+  .proof .lbl{font:600 12px/1.6 var(--draft);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:2px 8px;border:1px solid var(--ink)}
+  .proof p{margin:0;font-size:16px;color:var(--mute)}
+  .proof code{color:var(--ink);font-size:14.5px}
+  .ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--ink)}
+  .way{padding:22px 22px 4px 0;margin-right:22px;border-right:1px solid var(--line2)}
+  .way:last-child{border-right:0;margin-right:0}
+  .way h3{margin:0;font:600 21px/1.2 var(--draft)}
+  .way p{margin:10px 0 0;font-size:15.5px;line-height:1.55;color:var(--mute)}
+  .way code{display:inline-block;margin-top:12px;font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+  .beta{display:inline-block;margin-left:6px;padding:1px 6px;border:1px solid var(--mute);font:500 11px/1.5 var(--draft);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);vertical-align:3px}
+  .hand{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;margin-top:36px;align-items:start}
+  pre.cli{margin:0;padding:22px 24px;border:1px solid var(--line);background:rgba(8,30,56,.8);font-size:15px;line-height:1.85;color:var(--ink);overflow-x:auto}
+  pre.cli .c{color:var(--faint)}
+  pre.cli .p{color:var(--mute);user-select:none}
+  ul.notes{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  ul.notes li{padding:14px 0 15px;border-bottom:1px solid var(--line2);font-size:16px;line-height:1.5;color:var(--mute)}
+  ul.notes li:last-child{border-bottom:0}
+  ul.notes strong{color:var(--ink);font-weight:600}
+  ul.notes code{color:var(--ink);font-size:14.5px}
+  .vs{width:100%;margin-top:36px;border-collapse:collapse;border-top:1px solid var(--ink)}
+  .vs th,.vs td{padding:14px 18px 14px 0;text-align:left;vertical-align:baseline;border-bottom:1px solid var(--line2)}
+  .vs thead th{font:600 13px/1.3 var(--draft);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .vs tbody th{width:24%;font:600 17px/1.3 var(--draft);letter-spacing:.01em}
+  .vs td{width:38%;font-size:16px;color:var(--mute)}
+  .vs td.us{color:var(--ink)}
+  .vs code{font-size:14.5px;color:var(--ink)}
+  footer{border-top:1px solid var(--line)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;padding-bottom:36px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:62em}
+  .rv{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes draw{from{transform:scaleX(0)}to{transform:none}}
+  @keyframes seek{from{left:0}to{left:23.3333%}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+    .btn.p:hover{background:#ffffff}
+    .btn.s:hover{background:rgba(238,245,253,.1)}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,.bar,.tw,.ph{animation:none !important}.btn,.top nav a{transition:none}}
+  @media (max-width:1060px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+    .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .way:nth-child(2){border-right:0;margin-right:0}
+    .way:nth-child(n+3){border-top:1px solid var(--line2);padding-top:22px;margin-top:18px}
+    .hand{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:6px;padding-top:14px;padding-bottom:12px}
+    .top nav ul{gap:20px}
+    .hero .wrap{padding-top:40px;padding-bottom:48px}
+    .sub{font-size:17.5px}
+    section.s>.wrap{padding-top:52px;padding-bottom:52px}
+    .flow{grid-template-columns:minmax(0,1fr)}
+    .flow li{border-left:0;border-top:1px solid var(--line)}
+    .flow li:first-child{border-top:0}
+    .flow li:not(:last-child)::after{right:auto;left:28px;top:auto;bottom:-7px;transform:rotate(135deg)}
+    .proof{grid-template-columns:minmax(0,1fr)}
+    .proof .lbl{justify-self:start}
+    .ways{grid-template-columns:minmax(0,1fr)}
+    .way{border-right:0;margin-right:0;padding-right:0}
+    .way:nth-child(n+2){border-top:1px solid var(--line2);padding-top:20px;margin-top:16px}
+    .tl-grid{grid-template-columns:44px minmax(0,1fr)}
+    .ph-zone{left:calc(16px + 44px)}
+    .tw .no{display:none}
+    .lab{font-size:11px}
+    .bar{font-size:12px;padding:0 8px}
+    .tb{flex-direction:column;gap:2px}
+    pre.cli{font-size:13.5px;padding:18px}
+    .vs thead{display:none}
+    .vs,.vs tbody,.vs tr,.vs th,.vs td{display:block;width:100% !important}
+    .vs tr{padding:12px 0;border-bottom:1px solid var(--line2)}
+    .vs th,.vs td{border:0;padding:3px 0}
+    .vs td::before{content:attr(data-k);display:block;font:600 12px/1.6 var(--draft);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/heygen-com/hyperframes"><span>heygen-com /</span> hyperframes</a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://hyperframes.heygen.com/quickstart">Quickstart</a></li>
+      <li><a href="https://hyperframes.heygen.com/introduction">Docs</a></li>
+      <li><a href="https://github.com/heygen-com/hyperframes">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="h">
+    <div class="wrap">
+      <div>
+        <p class="kick rv">Open-source video framework by HeyGen</p>
+        <h1 id="h" class="rv d1">The timeline is in the markup.</h1>
+        <p class="sub rv d2">HyperFrames renders HTML, CSS and seekable animation into <strong>deterministic MP4</strong>. You, or your coding agent, write the edit.</p>
+        <div class="ctas rv d3">
+          <a class="btn p" href="https://hyperframes.heygen.com/quickstart">Read the quickstart</a>
+          <a class="btn s" href="https://github.com/heygen-com/hyperframes">View the source</a>
+        </div>
+      </div>
+      <figure class="sheet rv d2" aria-labelledby="sheet-cap">
+        <div class="tb"><span><b>launch.html</b> &middot; data-composition-id="launch"</span><span>1920 &times; 1080</span></div>
+        <ol class="attrs">
+          <li><span class="no" aria-hidden="true">1</span><code>&lt;video data-start="0" data-duration="6" data-track-index="0"&gt;</code></li>
+          <li><span class="no" aria-hidden="true">2</span><code>&lt;h1 data-start="1" data-duration="4" data-track-index="1"&gt;</code></li>
+          <li><span class="no" aria-hidden="true">3</span><code>&lt;audio data-start="0" data-duration="6" data-track-index="2"&gt;</code></li>
+          <li><span class="no" aria-hidden="true">4</span><code>tl.from("#title", { opacity: 0, y: 40, duration: 0.8 }, 1)</code></li>
+        </ol>
+        <div class="tl" aria-hidden="true">
+          <div class="tl-grid">
+            <span class="lab" style="align-self:end">Time</span>
+            <div class="ruler"><span>0 s</span><span style="left:calc(100% / 6)">1</span><span style="left:calc(200% / 6)">2</span><span style="left:50%">3</span><span style="left:calc(400% / 6)">4</span><span style="left:calc(500% / 6)">5</span><span style="left:100%">6 s</span></div>
+            <span class="lab">Trk 0</span>
+            <div class="lane"><div class="bar v"><span class="no">1</span>intro.mp4</div></div>
+            <span class="lab">Trk 1</span>
+            <div class="lane"><div class="bar h"><span class="no">2</span>Launch day</div><div class="tw"><span class="no">4</span></div></div>
+            <span class="lab">Trk 2</span>
+            <div class="lane"><div class="bar a"><span class="no">3</span>music.wav</div></div>
+          </div>
+          <div class="ph-zone"><div class="ph"><span class="ph-t">t = 1.4 s</span></div></div>
+        </div>
+        <figcaption id="sheet-cap">The README's example composition, drawn as the timeline it describes. Each clip's start, duration and track are attributes; the hatched span is tween 4. Attributes trimmed to timing.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="det-h">
+    <div class="wrap">
+      <h2 id="det-h">Same input, same frames, same output.</h2>
+      <p class="lede">The renderer seeks each frame in headless Chrome and encodes the result with FFmpeg. Because time is set, not played, <strong>a render can be tested like code</strong>: in CI, in regression tests, in automated pipelines.</p>
+      <ol class="flow">
+        <li><b><code>index.html</code></b><span>A composition is an HTML file with data attributes. It plays as-is, with no build step.</span></li>
+        <li><b>Seek</b><span>Headless Chrome moves the page to each frame's time, through GSAP, CSS, Lottie, Three.js, Anime.js, WAAPI or your own adapter.</span></li>
+        <li><b>Encode</b><span>FFmpeg encodes the captured frames and the audio is mixed in.</span></li>
+        <li><b>MP4</b><span>The same input produces the same video, every time it renders.</span></li>
+      </ol>
+      <div class="proof">
+        <span class="lbl">Checked</span>
+        <p>The repository keeps golden <code>output.mp4</code> baselines for its regression tests, about 240 MB of them, stored with Git LFS.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="ways-h">
+    <div class="wrap">
+      <h2 id="ways-h">Four ways to make the same video.</h2>
+      <p class="lede">The framework underneath is the same. What changes is who writes the HTML.</p>
+      <div class="ways">
+        <div class="way"><h3>In the browser</h3><p>HyperFrames Studio, nothing to install. Describe a video or drop in your footage, and the built-in agent makes and edits it. Sign in with a free HeyGen account.</p></div>
+        <div class="way"><h3>On your computer</h3><p>The Studio app for Mac, Windows and Linux. Edit by typing or pointing, with the built-in agent or your own Claude Code or Codex.</p></div>
+        <div class="way"><h3>In your coding agent</h3><p>Claude Code, Codex, Cursor, Gemini CLI and others learn the production loop from the skills: plan, write, lint, preview, render.</p><code>npx skills add <span style="white-space:nowrap">heygen-com/hyperframes</span></code></div>
+        <div class="way"><h3>In a chat <span class="beta">Beta</span></h3><p>Claude, ChatGPT or Grok, through the HyperFrames by HeyGen connector. ChatGPT needs a Business, Enterprise or Edu workspace.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="hand-h">
+    <div class="wrap">
+      <h2 id="hand-h">Or write it by hand.</h2>
+      <div class="hand">
+        <pre class="cli" aria-label="Command line"><code><span class="p">$ </span>npx hyperframes init my-video
+<span class="p">$ </span>cd my-video
+<span class="c"># live preview in the browser</span>
+<span class="p">$ </span>npx hyperframes preview
+<span class="c"># render to MP4</span>
+<span class="p">$ </span>npx hyperframes render</code></pre>
+        <ul class="notes">
+          <li><strong>Needs Node.js 22.19+ and FFmpeg.</strong> No React, no bundler.</li>
+          <li><strong>Renders where you want:</strong> locally, in Docker, with <code>hyperframes cloud render</code>, or on your own AWS Lambda.</li>
+          <li><strong>The CLI is non-interactive by default,</strong> so an agent can drive it without a human at the prompt.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="vs-h">
+    <div class="wrap">
+      <h2 id="vs-h">Why plain HTML.</h2>
+      <p class="lede">HyperFrames is inspired by Remotion, and both render with headless Chrome and FFmpeg. The difference is the authoring model: Remotion bets on React components, HyperFrames on HTML that people and agents both write easily.</p>
+      <table class="vs">
+        <thead><tr><th scope="col">&nbsp;</th><th scope="col">HyperFrames</th><th scope="col">Remotion</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Authoring</th><td class="us" data-k="HyperFrames">HTML, CSS and seekable animation</td><td data-k="Remotion">React components</td></tr>
+          <tr><th scope="row">Build step</th><td class="us" data-k="HyperFrames">None; <code>index.html</code> plays as-is</td><td data-k="Remotion">Bundler required</td></tr>
+          <tr><th scope="row">Agent handoff</th><td class="us" data-k="HyperFrames">Plain HTML files</td><td data-k="Remotion">JSX and a React project</td></tr>
+          <tr><th scope="row">Cloud rendering</th><td class="us" data-k="HyperFrames">Local and AWS Lambda render paths</td><td data-k="Remotion">Remotion Lambda, a mature cloud renderer</td></tr>
+          <tr><th scope="row">License</th><td class="us" data-k="HyperFrames">Apache 2.0, no per-render fees</td><td data-k="Remotion">Source-available Remotion License</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Composition, pipeline, commands and comparison from the HyperFrames README, read December 14, 2026. The timeline drawing and playhead position are illustrative. Apache-2.0. Second take; the first ran September 8.</p>
+    <p><a href="https://github.com/heygen-com/hyperframes">github.com/heygen-com/hyperframes</a></p>
+  </div>
+</footer>
+</body>
+</html>

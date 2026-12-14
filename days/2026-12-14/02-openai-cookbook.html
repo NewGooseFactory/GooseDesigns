@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI Cookbook: recipes that tell you their age (concept)</title>
+<meta name="description" content="Concept landing page for the OpenAI Cookbook: example code and guides for the OpenAI API, with each recipe's date and archive status up front.">
+<style>
+  :root{
+    --paper:#f7f4ee; --paper2:#efeae0; --ink:#1a1815; --mute:#57534c; --rule:#d8d1c4; --rule2:#e6e0d5;
+    --green:#1d6b47; --green-soft:#dfeadf; --arch:#857f73;
+    --serif:"Sitka Display","Sitka Heading","Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --serif-t:"Sitka Text","Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--green);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--ink)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:66px}
+  .brand{font:600 22px/1 var(--serif);letter-spacing:-.01em;text-decoration:none}
+  .top nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+  .top nav a{font:500 15px/1 var(--sans);text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start;padding-top:72px;padding-bottom:80px}
+  h1{margin:0;font:500 clamp(46px,5.4vw,70px)/1.02 var(--serif);letter-spacing:-.022em;text-wrap:balance}
+  .sub{margin:24px 0 0;max-width:27em;font:400 20px/1.55 var(--serif-t);color:var(--mute)}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--ink);font:600 15px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform 140ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease)}
+  .btn.p{background:var(--ink);color:var(--paper)}
+  .btn.s{background:transparent;color:var(--ink)}
+  .btn:active{transform:scale(.97)}
+  .shelf{margin:6px 0 0;padding:0}
+  .shelf h2{margin:0 0 6px;font:600 13px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .yr{display:grid;grid-template-columns:52px minmax(0,1fr) 104px;gap:16px;align-items:start;padding:14px 0;border-top:1px solid var(--rule)}
+  .yr:last-of-type{border-bottom:1px solid var(--ink)}
+  .y{font:500 20px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;padding-top:1px}
+  .dots{display:flex;flex-wrap:wrap;gap:3px;padding-top:3px}
+  .dots i{display:block;width:8px;height:8px;animation:pop 360ms var(--ease) both}
+  .dots i.l{background:var(--green)}
+  .dots i.a{border:1.25px solid var(--arch)}
+  .ct{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.3;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+  .ct b{font-weight:600;color:var(--green)}
+  .ct b.zero{color:var(--ink)}
+  .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
+  .key span{display:inline-flex;align-items:center;gap:8px}
+  .key i{display:block;width:10px;height:10px}
+  .key i.l{background:var(--green)}
+  .key i.a{border:1.5px solid var(--arch)}
+  .finding{margin:18px 0 0;padding:16px 18px;background:var(--green-soft);border-left:3px solid var(--green);font:400 18px/1.45 var(--serif-t)}
+  .finding strong{font-weight:600}
+  section.s{border-top:1px solid var(--ink)}
+  section.s>.wrap{padding-top:72px;padding-bottom:76px}
+  h2.h{margin:0;font:500 clamp(32px,3.6vw,46px)/1.08 var(--serif);letter-spacing:-.015em}
+  .lede{margin:14px 0 0;max-width:40em;color:var(--mute)}
+  .latest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin:40px 0 0;padding:0;list-style:none}
+  .latest li{padding:22px 0 26px;border-top:1px solid var(--rule)}
+  .latest li:nth-child(-n+3){border-top:1px solid var(--ink)}
+  .when{display:block;font:600 13px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-variant-numeric:tabular-nums}
+  .latest h3{margin:10px 0 0;font:500 23px/1.2 var(--serif);letter-spacing:-.01em}
+  .latest h3 a{text-decoration:none;background-image:linear-gradient(var(--ink),var(--ink));background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size 220ms var(--ease)}
+  .latest p{margin:10px 0 0;font-size:15.5px;line-height:1.55;color:var(--mute)}
+  .by{display:block;margin-top:12px;font-size:14px;color:var(--ink)}
+  .index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin:36px 0 0;padding:0;list-style:none}
+  .index li{display:flex;align-items:baseline;gap:10px;padding:9px 0;font:400 19px/1.3 var(--serif-t)}
+  .index li .lead{flex:1;border-bottom:1.5px dotted var(--rule);transform:translateY(-4px)}
+  .index li b{font:600 16px/1 var(--sans);font-variant-numeric:tabular-nums}
+  .index li.big b{color:var(--green)}
+  .note{margin:18px 0 0;font-size:14.5px;color:var(--mute)}
+  .run{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start;margin-top:32px}
+  .run ol{margin:0;padding:0;list-style:none;counter-reset:s}
+  .run ol li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--rule);font-size:17px}
+  .run ol li::before{content:counter(s);font:500 24px/1 var(--serif);color:var(--green);font-variant-numeric:lining-nums}
+  .run ol li code{font-size:15px;background:var(--paper2);padding:1px 6px}
+  pre.env{margin:0;padding:22px 24px;background:var(--ink);color:#f3efe7;font-size:15px;line-height:1.8;overflow-x:auto}
+  pre.env .c{color:#b8b2a6}
+  footer{border-top:1px solid var(--ink)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;padding-bottom:36px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:62em}
+  .rv{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+    .btn.p:hover{background:#000}
+    .btn.s:hover{background:var(--paper2)}
+    .latest h3 a:hover{background-size:100% 1px}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,.dots i{animation:none !important}.btn,.top nav a,.latest h3 a{transition:none}}
+  @media (max-width:1060px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px}
+    .latest{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .latest li:nth-child(3){border-top:1px solid var(--rule)}
+    .index{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .run{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .top nav ul{gap:20px}
+    .hero .wrap{padding-top:40px;padding-bottom:52px}
+    .sub{font-size:18px}
+    .yr{grid-template-columns:44px minmax(0,1fr);gap:10px 12px}
+    .ct{grid-column:2;flex-direction:row;gap:12px;text-align:left}
+    .dots i{width:7px;height:7px}
+    section.s>.wrap{padding-top:52px;padding-bottom:56px}
+    .latest{grid-template-columns:minmax(0,1fr)}
+    .latest li:nth-child(2),.latest li:nth-child(3){border-top:1px solid var(--rule)}
+    .index{grid-template-columns:minmax(0,1fr)}
+    pre.env{font-size:13.5px;padding:18px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://cookbook.openai.com/">OpenAI Cookbook</a>
+    <nav aria-label="Cookbook"><ul>
+      <li><a href="https://cookbook.openai.com/">Recipes</a></li>
+      <li><a href="https://cookbook.openai.com/archive">Archive</a></li>
+      <li><a href="https://github.com/openai/openai-cookbook">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="h">
+    <div class="wrap">
+      <div>
+        <h1 id="h" class="rv">Recipes that tell you their age.</h1>
+        <p class="sub rv d1">Example code and guides for the OpenAI API. Every recipe is dated, and archived ones sit on a separate shelf.</p>
+        <div class="ctas rv d2">
+          <a class="btn p" href="https://cookbook.openai.com/">Browse the recipes</a>
+          <a class="btn s" href="https://github.com/openai/openai-cookbook">Open the repository</a>
+        </div>
+      </div>
+      <figure class="shelf rv d1" aria-labelledby="shelf-cap">
+        <h2>The registry, by year</h2>
+        <div role="img" aria-label="Recipes by year. 2026: 51 live, 5 archived. 2025: 13 live, 73 archived. 2024: none live, 63 archived. 2023: 37 live, 60 archived. 2022: 24 live, 3 archived.">
+          <div class="yr"><span class="y">2026</span><span class="dots"><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></span><span class="ct"><b>51 live</b><span>5 archived</span></span></div>
+          <div class="yr"><span class="y">2025</span><span class="dots"><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></span><span class="ct"><b>13 live</b><span>73 archived</span></span></div>
+          <div class="yr"><span class="y">2024</span><span class="dots"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></span><span class="ct"><b class="zero">0 live</b><span>63 archived</span></span></div>
+          <div class="yr"><span class="y">2023</span><span class="dots"><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></span><span class="ct"><b>37 live</b><span>60 archived</span></span></div>
+          <div class="yr"><span class="y">2022</span><span class="dots"><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="a"></i><i class="a"></i><i class="a"></i></span><span class="ct"><b>24 live</b><span>3 archived</span></span></div>
+        </div>
+        <div class="key" aria-hidden="true"><span><i class="l"></i>Live</span><span><i class="a"></i>Archived</span><span>One square per recipe</span></div>
+        <p class="finding">Age alone doesn't decide it. <strong>24 of the 27 recipes from 2022 are live; none of the 63 from 2024 are.</strong></p>
+        <figcaption id="shelf-cap" class="note">Counted from <a href="https://github.com/openai/openai-cookbook/blob/main/registry.yaml">registry.yaml</a>, the file that builds the site, on December 14, 2026: 329 recipes, 125 live and 204 archived, by the year of each recipe's date.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="new-h">
+    <div class="wrap">
+      <h2 class="h" id="new-h">New on the shelf.</h2>
+      <p class="lede">The six most recent live recipes, newest first. Voice, agents in sandboxes and evaluation lead the season.</p>
+      <ol class="latest">
+        <li><span class="when">Dec 11, 2026</span><h3><a href="https://github.com/openai/openai-cookbook/blob/main/examples/audio/diarization/audio_understanding_diarization.ipynb">Audio Understanding Diarization Cookbook</a></h3><p>Replay unclear speech, compare voices, and check changes to speaker labels, timing, and words against an annotated meeting transcript.</p><span class="by">Chandra</span></li>
+        <li><span class="when">Dec 11, 2026</span><h3><a href="https://github.com/openai/openai-cookbook/blob/main/examples/audio/audio_understanding_voice_tuning.ipynb">Evaluating and tuning GPT-Live voices with Audio Understanding</a></h3><p>Replay recordings in Hindi, Spanish, and Arabic, inspect evaluation scores, and compare changes to GPT-Live voices and prompts.</p><span class="by">Marlene Spangenberg, Duygu Ider-Schuetz, Anchit Nishant</span></li>
+        <li><span class="when">Nov 18, 2026</span><h3><a href="https://github.com/openai/openai-cookbook/blob/main/examples/decisions/product_content_review/product_content_review.ipynb">Catch product and campaign mistakes with the Decisions API</a></h3><p>Listing and campaign reviews with catalog JSON, approved reference images, and named Decisions API checks.</p><span class="by">Nitin Eusebius</span></li>
+        <li><span class="when">Nov 3, 2026</span><h3><a href="https://github.com/openai/openai-cookbook/blob/main/articles/sop_to_voice_agent_builder.md">Build a voice agent that follows an SOP</a></h3><p>Turn a written SOP into prompts, tools, and application checks that keep a voice agent on the right procedure when a caller changes their request or corrects an answer.</p><span class="by">Erika Kettleson</span></li>
+        <li><span class="when">Oct 23, 2026</span><h3><a href="https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/sandboxes/databricks/README.md">Run OpenAI agents on a Databricks Sandbox</a></h3><p>Run agent tools in a Databricks serverless sandbox with application-managed provisioning.</p><span class="by">Hsing-chih Tang</span></li>
+        <li><span class="when">Sep 29, 2026</span><h3><a href="https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/sandboxes/aws/README.md">Run Agents API sandboxes on AWS Lambda MicroVMs</a></h3><p>Run agent tools in Lambda MicroVMs with application- or webhook-managed provisioning, file transfers, and suspend and resume.</p><span class="by">OpenAI</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="idx-h">
+    <div class="wrap">
+      <h2 class="h" id="idx-h">What the live shelf covers.</h2>
+      <p class="lede">The twelve most common tags across the 125 live recipes. Embeddings is still the largest, and every one of its 51 live recipes dates from 2022 or 2023.</p>
+      <ul class="index">
+        <li class="big">embeddings<span class="lead" aria-hidden="true"></span><b>51</b></li>
+        <li>agents<span class="lead" aria-hidden="true"></span><b>29</b></li>
+        <li>completions<span class="lead" aria-hidden="true"></span><b>25</b></li>
+        <li>evals<span class="lead" aria-hidden="true"></span><b>18</b></li>
+        <li>agents-sdk<span class="lead" aria-hidden="true"></span><b>15</b></li>
+        <li>security<span class="lead" aria-hidden="true"></span><b>10</b></li>
+        <li>codex<span class="lead" aria-hidden="true"></span><b>9</b></li>
+        <li>audio<span class="lead" aria-hidden="true"></span><b>9</b></li>
+        <li>open-models<span class="lead" aria-hidden="true"></span><b>8</b></li>
+        <li>partners<span class="lead" aria-hidden="true"></span><b>8</b></li>
+        <li>gpt-oss<span class="lead" aria-hidden="true"></span><b>8</b></li>
+        <li>responses<span class="lead" aria-hidden="true"></span><b>8</b></li>
+      </ul>
+      <p class="note">A recipe can carry several tags, so the counts overlap.</p>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="run-h">
+    <div class="wrap">
+      <h2 class="h" id="run-h">Run one.</h2>
+      <div class="run">
+        <ol>
+          <li><span>Create an OpenAI account and an API key.</span></li>
+          <li><span>Set an environment variable called <code>OPENAI_API_KEY</code>, or put it in a <code>.env</code> file at the root of the repository, where the notebooks pick it up.</span></li>
+          <li><span>Open a recipe. Most are written in Python, and the concepts carry to any language.</span></li>
+        </ol>
+        <pre class="env" aria-label="Contents of a .env file"><code><span class="c"># .env at the repository root</span>
+OPENAI_API_KEY=&lt;your API key&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Counts, dates, titles, descriptions and authors from registry.yaml and authors.yaml; setup from the README; read December 14, 2026. MIT.</p>
+    <p><a href="https://github.com/openai/openai-cookbook">github.com/openai/openai-cookbook</a></p>
+  </div>
+</footer>
+</body>
+</html>

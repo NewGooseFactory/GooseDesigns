@@ -1,9 +1,10 @@
 ﻿# Style — swiss
 
-22 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+23 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-14](../days/2026-12-14/) | [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | mirror-red | Let the name's subtraction carry the argument by setting "screen copy" at poster scale with the dropped letters in grey, then spec the app by what it leaves out | Greying the letters the name drops states the product's philosophy before a single feature is listed | [png](../days/2026-12-14/03-scrcpy.png) |
 | [2026-10-15](../days/2026-10-15/) | [lightseekorg/tokenspeed](https://github.com/lightseekorg/tokenspeed) | neutral-red | Split the hero and the grid along the engine's own seam, C++ control plane against Python execution plane, with red reserved for the control side | Letting the architecture set the grid explains the engine before any benchmark appears | [png](../days/2026-10-15/03-tokenspeed.png) |
 | [2026-10-09](../days/2026-10-09/) | [BerriAI/litellm](https://github.com/BerriAI/litellm) | prefix-red | Set every routing decision in red, the provider prefix on a model string and the litellm_proxy prefix on an agent model and an MCP server | When the only red on the page is the prefix, routing reads as a one-string decision rather than a migration | [png](../days/2026-10-09/01-litellm.png) |
 | [2026-10-02](../days/2026-10-02/) | [google/skills](https://github.com/google/skills) | index-red | Make the twelve-shelf index the hero, and give the only accent to the skill that finds the other skills | When the catalog is the product, the index is the interface, and the finder is the one row worth colouring | [png](../days/2026-10-02/03-google-skills.png) |

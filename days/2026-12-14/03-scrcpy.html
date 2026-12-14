@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scrcpy: screen copy for Android (concept)</title>
+<meta name="description" content="Concept landing page for scrcpy, which mirrors an Android device on your computer and lets you control it with keyboard and mouse.">
+<style>
+  :root{
+    --paper:#ffffff; --paper2:#f2f2ef; --ink:#111111; --mute:#4f4f4f; --ghost:#8a8a8a; --rule:#d6d6d2;
+    --red:#e2261b;
+    --grot:"Helvetica Neue",Helvetica,"Arial Nova",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--grot);-webkit-font-smoothing:antialiased}
+  code,pre,kbd{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .top{border-bottom:2px solid var(--ink)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+  .brand{font:700 16px/1 var(--grot);letter-spacing:-.01em;text-decoration:none}
+  .brand span{font-weight:400;color:var(--mute)}
+  .top nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+  .top nav a{font:700 15px/1 var(--grot);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;transition:border-color 160ms var(--ease)}
+  .hero{padding-top:34px}
+  h1{margin:0;font:700 clamp(48px,14.2vw,176px)/.9 var(--grot);letter-spacing:-.055em}
+  h1 .w{white-space:nowrap}
+  h1 .g{color:var(--ghost);animation:drop 520ms var(--ease) 700ms both}
+  .hrow{align-items:end;margin-top:30px;padding-bottom:36px;border-bottom:2px solid var(--ink)}
+  .say{grid-column:1 / span 3;margin:0;font-size:15px;line-height:1.4;color:var(--mute)}
+  .say b{color:var(--ink)}
+  .sub{grid-column:4 / span 5;margin:0;font:700 23px/1.3 var(--grot);letter-spacing:-.015em}
+  .ctas{grid-column:9 / span 4;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);font:700 15px/1 var(--grot);text-decoration:none;white-space:nowrap;transition:transform 140ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease)}
+  .btn.p{background:var(--ink);color:var(--paper)}
+  .btn.s{color:var(--ink)}
+  .btn:active{transform:scale(.97)}
+  .spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px;margin:0;padding:0;list-style:none}
+  .spec li{padding:20px 0 26px;border-bottom:1px solid var(--rule)}
+  .spec .k{display:block;font:700 13px/1.3 var(--grot);letter-spacing:.06em;text-transform:uppercase}
+  .spec .v{display:block;margin-top:14px;font:700 clamp(34px,4vw,52px)/.95 var(--grot);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .spec .v small{font-size:.46em;letter-spacing:-.01em;margin-left:4px}
+  .spec .v.w{font-size:clamp(28px,2.9vw,38px);letter-spacing:-.03em}
+  .spec .n{display:block;margin-top:10px;font-size:15px;line-height:1.4;color:var(--mute)}
+  .spec .n a{color:var(--mute)}
+  .spec li.hot .v{color:var(--red)}
+  section.s>.wrap{padding-top:76px;padding-bottom:76px}
+  section.s{border-top:2px solid var(--ink)}
+  h2{grid-column:1 / span 7;margin:0;font:700 clamp(34px,4.2vw,56px)/.98 var(--grot);letter-spacing:-.04em}
+  .lede{grid-column:1 / span 7;margin:18px 0 0;font-size:18px;color:var(--mute)}
+  .cmd{margin:44px 0 0;font:500 clamp(18px,2.05vw,26px)/1.9 var(--mono);letter-spacing:-.01em;word-spacing:.15em}
+  .cmd .bin{font-weight:700}
+  .cmd .f{white-space:nowrap;border-bottom:3px solid var(--ink);padding-bottom:2px}
+  .cmd sup{font:700 12px/1 var(--grot);display:inline-grid;place-items:center;width:20px;height:20px;margin-left:4px;background:var(--ink);color:var(--paper);vertical-align:10px}
+  .legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:24px;margin:32px 0 0;padding:0;list-style:none;counter-reset:f}
+  .legend li{counter-increment:f;padding-top:12px;border-top:2px solid var(--ink);font-size:15.5px;line-height:1.45}
+  .legend li::before{content:counter(f);display:block;font:700 28px/1 var(--grot);letter-spacing:-.03em;margin-bottom:8px}
+  .short{margin:30px 0 0;padding:14px 18px;background:var(--paper2);font-size:15px;color:var(--mute)}
+  .short code{color:var(--ink);font-size:15px;overflow-wrap:anywhere}
+  .jobs{margin-top:44px;border-top:2px solid var(--ink)}
+  .job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);column-gap:24px;align-items:baseline;padding:18px 0 20px;border-bottom:1px solid var(--rule)}
+  .job h3{margin:0;font:700 20px/1.2 var(--grot);letter-spacing:-.015em}
+  .job code{font-size:14.5px;line-height:1.55}
+  .job code span,.job p code{white-space:nowrap}
+  .job p{margin:0;font-size:15px;line-height:1.45;color:var(--mute)}
+  .first{margin-top:44px;align-items:start}
+  .first > div{grid-column:span 6}
+  .first h3{margin:0 0 6px;font:700 13px/1.3 var(--grot);letter-spacing:.06em;text-transform:uppercase}
+  .first dl{margin:0}
+  .first .r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--rule)}
+  .first dt{font-weight:700}
+  .first dd{margin:0;color:var(--mute);font-size:16px}
+  kbd{display:inline-block;min-width:26px;padding:2px 7px;border:1.5px solid var(--ink);border-bottom-width:3px;font-size:14px;font-weight:600;line-height:1.3;text-align:center;background:var(--paper)}
+  .first code{font-size:15px}
+  .first > .notice{grid-column:1 / -1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;margin-top:48px;padding:22px 24px;border:2px solid var(--ink)}
+  .notice i{display:block;width:22px;height:22px;background:var(--red);margin-top:4px}
+  .notice p{margin:0;font-size:17px}
+  .notice strong{font-weight:700}
+  footer{border-top:2px solid var(--ink)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:22px;padding-bottom:36px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:62em}
+  .rv{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:80ms}.d2{animation-delay:160ms}.d3{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes drop{from{color:var(--ink)}to{color:var(--ghost)}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{border-bottom-color:var(--ink)}
+    .btn.p:hover{background:#333}
+    .btn.s:hover{background:var(--paper2)}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,h1 .g{animation:none !important}.btn,.top nav a{transition:none}}
+  @media (max-width:1060px){
+    .say{grid-column:1 / -1;margin-bottom:16px}
+    .sub{grid-column:1 / span 8}
+    .ctas{grid-column:1 / -1;justify-content:flex-start;margin-top:22px}
+    .spec{grid-template-columns:repeat(2,minmax(0,1fr))}
+    h2,.lede{grid-column:1 / -1}
+    .legend{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
+    .job{grid-template-columns:minmax(0,1fr);row-gap:6px}
+    .first > div{grid-column:1 / -1}
+    .first > div + div{margin-top:32px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .top nav ul{gap:20px}
+    .hero{padding-top:24px}
+    h1{font-size:25vw;line-height:.88}
+    .sub{grid-column:1 / -1;font-size:20px}
+    .spec .v{font-size:36px}
+    .spec .v.w{font-size:27px}
+    section.s>.wrap{padding-top:52px;padding-bottom:56px}
+    .cmd{font-size:17px;word-spacing:0}
+    .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .first .r{grid-template-columns:minmax(0,1fr);gap:4px}
+    .notice{grid-template-columns:minmax(0,1fr);gap:12px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/Genymobile/scrcpy"><span>Genymobile /</span> scrcpy</a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://github.com/Genymobile/scrcpy#get-the-app">Get the app</a></li>
+      <li><a href="https://github.com/Genymobile/scrcpy/tree/master/doc">Docs</a></li>
+      <li><a href="https://github.com/Genymobile/scrcpy">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="h">
+    <div class="wrap">
+      <h1 id="h"><span class="vh">scrcpy, pronounced screen copy</span><span aria-hidden="true"><span class="w">scr<span class="g">een</span></span> <span class="w">c<span class="g">o</span>py</span></span></h1>
+      <div class="g12 hrow">
+        <p class="say rv">Pronounced <b>screen copy</b>. The name keeps only what it needs; so does the app.</p>
+        <p class="sub rv d1">Mirror and control an Android device from your computer, over USB or TCP/IP. No root, no app on the device.</p>
+        <div class="ctas rv d2">
+          <a class="btn p" href="https://github.com/Genymobile/scrcpy#get-the-app">Get scrcpy</a>
+          <a class="btn s" href="https://github.com/Genymobile/scrcpy/tree/master/doc">Read the docs</a>
+        </div>
+      </div>
+      <ul class="spec" aria-label="What scrcpy focuses on">
+        <li class="rv d1"><span class="k">Performance</span><span class="v">30&ndash;120<small>fps</small></span><span class="n">Depending on the device.</span></li>
+        <li class="hot rv d2"><span class="k">Latency</span><span class="v">35&ndash;70<small>ms</small></span><span class="n">See <a href="https://github.com/Genymobile/scrcpy/pull/646">pull request 646</a>.</span></li>
+        <li class="rv d2"><span class="k">Quality</span><span class="v">1920&times;1080</span><span class="n">Or above.</span></li>
+        <li class="rv d3"><span class="k">Startup</span><span class="v">~1<small>s</small></span><span class="n">To display the first image.</span></li>
+        <li><span class="k">Lightness</span><span class="v w">Native</span><span class="n">Displays only the device screen.</span></li>
+        <li><span class="k">Non-intrusive</span><span class="v w">Nothing left</span><span class="n">Installed on the Android device.</span></li>
+        <li><span class="k">For the user</span><span class="v w">No account</span><span class="n">No ads, no internet required.</span></li>
+        <li><span class="k">Freedom</span><span class="v w">Open source</span><span class="n">Free software, Apache 2.0.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="cmd-h">
+    <div class="wrap">
+      <div class="g12">
+        <h2 id="cmd-h">One line, five decisions.</h2>
+        <p class="lede">Options are flags, so a setup you like is a line you can keep. This one is the README's first example.</p>
+      </div>
+      <p class="cmd"><span class="bin">scrcpy</span> <span class="f">--video-codec=h265<sup>1</sup></span> <span class="f">--max-size=1920<sup>2</sup></span> <span class="f">--max-fps=60<sup>3</sup></span> <span class="f">--no-audio<sup>4</sup></span> <span class="f">--keyboard=uhid<sup>5</sup></span></p>
+      <ol class="legend">
+        <li>Capture the screen in H.265, for better quality.</li>
+        <li>Limit the size to 1920.</li>
+        <li>Limit the frame rate to 60 fps.</li>
+        <li>Disable audio.</li>
+        <li>Control the device by simulating a physical keyboard.</li>
+      </ol>
+      <p class="short">Short version: <code>scrcpy --video-codec=h265 -m1920 --max-fps=60 --no-audio -K</code></p>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="jobs-h">
+    <div class="wrap">
+      <div class="g12">
+        <h2 id="jobs-h">Same binary, other jobs.</h2>
+      </div>
+      <div class="jobs">
+        <div class="job"><h3>A second screen</h3><code><span>scrcpy</span> <span>--new-display=1920x1080</span> <span>--start-app=org.videolan.vlc</span></code><p>Start VLC in a new virtual display, separate from the device display.</p></div>
+        <div class="job"><h3>Record the camera</h3><code><span>scrcpy</span> <span>--video-source=camera</span> <span>--video-codec=h265</span> <span>--camera-size=1920x1080</span> <span>--record=file.mp4</span></code><p>The device camera in H.265 at 1920x1080, with the microphone, to an MP4 file.</p></div>
+        <div class="job"><h3>A webcam, on Linux</h3><code><span>scrcpy</span> <span>--video-source=camera</span> <span>--camera-size=1920x1080</span> <span>--camera-facing=front</span> <span>--v4l2-sink=/dev/video2</span> <span>--no-playback</span></code><p>Expose the front camera as a webcam on the computer.</p></div>
+        <div class="job"><h3>Control, no mirror</h3><code><span>scrcpy</span> <span>--otg</span></code><p>Simulate a physical keyboard and mouse. USB debugging is not required.</p></div>
+        <div class="job"><h3>Gamepads</h3><code><span>scrcpy</span> <span>--gamepad=uhid</span></code><p>Control the device with gamepads plugged into the computer. Short form: <code>-G</code>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="first-h">
+    <div class="wrap">
+      <div class="g12">
+        <h2 id="first-h">Know these first.</h2>
+      </div>
+      <div class="g12 first">
+        <div>
+          <h3>Four tips</h3>
+          <dl>
+            <div class="r"><dt>Right-click</dt><dd>Triggers <code>BACK</code>.</dd></div>
+            <div class="r"><dt>Middle-click</dt><dd>Triggers <code>HOME</code>.</dd></div>
+            <div class="r"><dt><kbd>Alt</kbd> + <kbd>f</kbd></dt><dd>Toggles fullscreen. There are many other <a href="https://github.com/Genymobile/scrcpy/blob/master/doc/shortcuts.md">shortcuts</a>.</dd></div>
+            <div class="r"><dt><code>-m1024</code></dt><dd>Reducing resolution may greatly improve performance.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Before you start</h3>
+          <dl>
+            <div class="r"><dt>Android 5.0</dt><dd>API 21 or later is required.</dd></div>
+            <div class="r"><dt>Android 11</dt><dd>API 30 or later, for audio forwarding.</dd></div>
+            <div class="r"><dt>USB debugging</dt><dd>Enable it on the device. Not needed in OTG mode.</dd></div>
+            <div class="r"><dt>Some devices</dt><dd>Especially Xiaomi: to control it, also enable USB debugging (Security Settings), then reboot once.</dd></div>
+          </dl>
+        </div>
+        <div class="notice">
+          <i aria-hidden="true"></i>
+          <p><strong>Download it from one place.</strong> This GitHub repository is the only official source. Do not download releases from random websites, even if their name contains scrcpy. You can <a href="https://github.com/Genymobile/scrcpy/blob/master/doc/verify-release.md">verify release signatures</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Figures, flags, tips and requirements from the scrcpy README, read December 14, 2026. Apache-2.0. Copyright Genymobile and Romain Vimont.</p>
+    <p><a href="https://github.com/Genymobile/scrcpy">github.com/Genymobile/scrcpy</a></p>
+  </div>
+</footer>
+</body>
+</html>
