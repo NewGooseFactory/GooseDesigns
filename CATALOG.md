@@ -1,11 +1,14 @@
 ﻿# Catalog — every design rep
 
-Searchable master index. **381 mocks** across **127 days**. Newest first.
+Searchable master index. **384 mocks** across **128 days**. Newest first.
 
 Tip: press <kbd>t</kbd> in GitHub's file finder, or search e.g. `repo:NewGooseFactory/GooseDesigns blueprint` / a repo name / an idea keyword.
 
 | Date | Day | Repository | Style | Accent | Idea tested | Verdict | Preview | Page |
 |------|-----|------------|-------|--------|-------------|---------|---------|------|
+| 2026-12-15 | Tuesday | [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) | glass | send-amber | Spend the page's one frosted panel on the agent boundary, an MCP settings card that says what agents may read and propose and that only you send | Drawing the line between propose and send says more about trust than any "AI-powered" label | [png](days/2026-12-15/01-rusty-teams.png) | [2026-12-15](days/2026-12-15/) |
+| 2026-12-15 | Tuesday | [openai/plugins](https://github.com/openai/plugins) | specimen | manifest-cobalt | Pin the one plugin that carries every surface as a specimen plate, and count how many of the 65 plugins ship each part | The census makes "optional" concrete, only the manifest is universal and hooks appear exactly once | [png](days/2026-12-15/02-openai-plugins.png) | [2026-12-15](days/2026-12-15/) |
+| 2026-12-15 | Tuesday | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | mono-zine | loop-green | Draw the learning loop as an ASCII cycle of the five mechanisms the README names, so "grows with you" becomes something you can inspect | Naming each mechanism turns a self-improvement claim into a checklist a builder can verify | [png](days/2026-12-15/03-hermes-agent.png) | [2026-12-15](days/2026-12-15/) |
 | 2026-12-14 | Monday | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | blueprint | playhead-red | Draw the README's example composition as the timeline it describes, numbering each clip's attributes against its bar, so the markup reads as the edit | Numbering attributes against bars makes "the HTML is the edit" something a reader can check at a glance | [png](days/2026-12-14/01-hyperframes.png) | [2026-12-14](days/2026-12-14/) |
 | 2026-12-14 | Monday | [openai/openai-cookbook](https://github.com/openai/openai-cookbook) | editorial | shelf-green | Make currency the first thing a recipe shows by drawing the whole registry as a shelf of live and archived squares by year, with the date on every entry | Status beside the date beats a newest-first feed, because the registry shows that age alone doesn't say what's current | [png](days/2026-12-14/02-openai-cookbook.png) | [2026-12-14](days/2026-12-14/) |
 | 2026-12-14 | Monday | [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | swiss | mirror-red | Let the name's subtraction carry the argument by setting "screen copy" at poster scale with the dropped letters in grey, then spec the app by what it leaves out | Greying the letters the name drops states the product's philosophy before a single feature is listed | [png](days/2026-12-14/03-scrcpy.png) | [2026-12-14](days/2026-12-14/) |

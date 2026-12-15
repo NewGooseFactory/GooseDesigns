@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rusty Teams: Microsoft Teams, native (concept)</title>
+<meta name="description" content="Concept landing page for Rusty Teams, an unofficial native Microsoft Teams client written in Rust for Windows, Linux and macOS.">
+<style>
+  :root{
+    --bg:#0e1014; --bg2:#15181e; --ink:#eceef2; --mute:#a7aeb9; --faint:#878f9b;
+    --line:rgba(236,238,242,.13); --line2:rgba(236,238,242,.07);
+    --amber:#ffb547; --amber-ink:#1d1405;
+    --sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --text:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+  .brand{font:600 16px/1 var(--sans);letter-spacing:-.005em;text-decoration:none}
+  .brand span{color:var(--mute);font-weight:400}
+  .top nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+  .top nav a{font:500 14.5px/1 var(--text);text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:60px;align-items:center;padding-top:72px;padding-bottom:88px}
+  .kick{margin:0 0 18px;font:500 14.5px/1.4 var(--text);color:var(--mute)}
+  h1{margin:0;font:600 clamp(48px,5.6vw,76px)/1 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+  .sub{margin:24px 0 0;max-width:28em;font-size:19px;line-height:1.55;color:var(--mute)}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 15px/1 var(--text);text-decoration:none;white-space:nowrap;transition:transform 140ms var(--ease),background-color 160ms var(--ease),border-color 160ms var(--ease)}
+  .btn.p{background:var(--amber);color:var(--amber-ink)}
+  .btn.s{border:1px solid var(--line);color:var(--ink)}
+  .btn:active{transform:scale(.97)}
+  .stage{position:relative;margin:0;padding:44px 0 0 56px}
+  .skel{position:absolute;top:0;left:0;right:64px;bottom:96px;display:grid;grid-template-columns:32% minmax(0,1fr);gap:16px;padding:18px;border:1px solid var(--line2);border-radius:18px;background:var(--bg2);overflow:hidden}
+  .skel .side{display:flex;flex-direction:column;gap:10px}
+  .skel .side i{display:block;height:30px;border-radius:8px;background:rgba(236,238,242,.06)}
+  .skel .side i:nth-child(2){background:rgba(236,238,242,.12)}
+  .skel .conv{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+  .skel .m{display:block;height:34px;width:62%;border-radius:10px;background:rgba(236,238,242,.07)}
+  .skel .m.r{align-self:flex-end;width:48%;background:rgba(236,238,242,.11)}
+  .skel .m.l{width:74%}
+  .glass{position:relative;padding:22px 24px 20px;border:1px solid rgba(255,255,255,.15);border-radius:18px;background:rgba(30,34,42,.55);-webkit-backdrop-filter:blur(18px) saturate(125%);backdrop-filter:blur(18px) saturate(125%);box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07);animation:lift 700ms var(--ease) 120ms both}
+  .gh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .path{font:600 15px/1.3 var(--sans)}
+  .path span{color:var(--faint);padding:0 4px}
+  .state{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--text);color:var(--mute);white-space:nowrap}
+  .state i{position:relative;display:block;width:34px;height:20px;border-radius:10px;border:1px solid var(--line);background:rgba(236,238,242,.05)}
+  .state i::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--faint)}
+  dl.perm{margin:0;padding:6px 0 4px}
+  dl.perm div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line2)}
+  dl.perm dt{font:600 15px/1.4 var(--sans)}
+  dl.perm dd{margin:0;font-size:15.5px;line-height:1.45;color:var(--mute)}
+  dl.perm div.you{position:relative;border-bottom:0}
+  dl.perm div.you::before{content:"";position:absolute;left:-13px;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--amber)}
+  dl.perm div.you dd strong{color:var(--ink);font-weight:600}
+  .setup{padding-top:14px;border-top:1px solid var(--line)}
+  .setup .lbl{display:block;font:500 13px/1.3 var(--text);color:var(--faint);margin-bottom:10px}
+  .setup ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .setup li{padding:6px 10px;border:1px solid var(--line);border-radius:8px;font:500 13.5px/1.2 var(--text);color:var(--ink)}
+  figcaption{margin-top:16px;font-size:14px;line-height:1.5;color:var(--faint)}
+  section.s{border-top:1px solid var(--line)}
+  section.s>.wrap{padding-top:80px;padding-bottom:84px}
+  h2{margin:0;max-width:20em;font:600 clamp(32px,3.6vw,46px)/1.06 var(--sans);letter-spacing:-.025em;text-wrap:balance}
+  .lede{margin:16px 0 0;max-width:38em;color:var(--mute);font-size:18px}
+  ol.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:44px 0 0;padding:0;list-style:none;counter-reset:f}
+  ol.flow li{counter-increment:f;padding-top:16px;border-top:1px solid var(--line)}
+  ol.flow li:first-child{border-top-color:var(--ink)}
+  ol.flow b{display:block;font:600 21px/1.2 var(--sans);letter-spacing:-.01em}
+  ol.flow b::before{content:"0" counter(f);display:block;margin-bottom:10px;font:500 13px/1 var(--mono);color:var(--faint)}
+  ol.flow span{display:block;margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--mute)}
+  .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:44px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .feat > div{padding:26px 26px 28px;border-left:1px solid var(--line)}
+  .feat > div:first-child{border-left:0}
+  .feat h3{margin:0 0 14px;font:600 19px/1.25 var(--sans)}
+  .feat ul{margin:0;padding:0;list-style:none}
+  .feat li{padding:9px 0;border-top:1px solid var(--line2);font-size:15.5px;line-height:1.45;color:var(--mute)}
+  .feat li:first-child{border-top:0;padding-top:0}
+  kbd{font:600 13px/1 var(--mono);padding:2px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;color:var(--ink)}
+  .also{margin:18px 0 0;font-size:15.5px;color:var(--mute)}
+  .how{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;margin-top:44px;align-items:start}
+  .tier{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .tier h3{margin:0;font:600 17px/1.3 var(--sans)}
+  .tier p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+  .tier.native{background:var(--bg2)}
+  .crates{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+  .crates li{padding:4px 8px;border:1px solid var(--line);border-radius:6px;font:500 13px/1.3 var(--mono);color:var(--ink)}
+  .tier.page{border-style:dashed}
+  .link{position:relative;margin:0;padding:14px 0 14px 34px;font:500 13.5px/1.3 var(--mono);color:var(--mute)}
+  .link::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:1px;background:var(--line)}
+  .link::after{content:"";position:absolute;left:12px;bottom:2px;width:7px;height:7px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute);transform:rotate(45deg)}
+  .apis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+  .apis li{padding:12px 10px;border:1px solid var(--line);border-radius:10px;text-align:center;font:500 14px/1.3 var(--text);color:var(--ink)}
+  ul.notes{margin:0;padding:0;list-style:none}
+  ul.notes li{padding:16px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5;color:var(--mute)}
+  ul.notes li:first-child{border-top:0;padding-top:0}
+  ul.notes strong{color:var(--ink);font-weight:600}
+  .get{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;margin-top:40px;align-items:start}
+  table.plat{width:100%;border-collapse:collapse}
+  .plat th,.plat td{padding:14px 16px 14px 0;text-align:left;vertical-align:baseline;border-bottom:1px solid var(--line2)}
+  .plat thead th{font:500 13px/1.3 var(--text);color:var(--faint);border-bottom:1px solid var(--line)}
+  .plat tbody th{font:600 16px/1.3 var(--sans)}
+  .plat td{font-size:15px;line-height:1.45;color:var(--mute)}
+  .plat code{font-size:13.5px;color:var(--ink)}
+  pre.src{margin:0;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);font-size:14.5px;line-height:1.9;color:var(--ink);overflow-x:auto}
+  pre.src .c{color:var(--faint)}
+  .src-note{margin:12px 0 0;font-size:14.5px;color:var(--mute)}
+  footer{border-top:1px solid var(--line)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;padding-bottom:36px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:64em}
+  .rv{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes lift{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{color:var(--ink);border-bottom-color:var(--amber)}
+    .btn.p:hover{background:#ffc366}
+    .btn.s:hover{border-color:rgba(236,238,242,.32)}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,.glass{animation:none !important}.btn,.top nav a{transition:none}}
+  @media (max-width:1060px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px}
+    ol.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+    .feat{grid-template-columns:minmax(0,1fr)}
+    .feat > div{border-left:0;border-top:1px solid var(--line)}
+    .feat > div:first-child{border-top:0}
+    .how,.get{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .top nav ul{gap:20px}
+    .hero .wrap{padding-top:40px;padding-bottom:56px}
+    .sub{font-size:17.5px}
+    .stage{padding:28px 0 0 18px}
+    .skel{right:18px;bottom:120px}
+    .glass{padding:18px 16px 16px}
+    .gh{flex-direction:column;align-items:flex-start}
+    dl.perm div{grid-template-columns:minmax(0,1fr);gap:2px}
+    section.s>.wrap{padding-top:56px;padding-bottom:60px}
+    ol.flow{grid-template-columns:minmax(0,1fr)}
+    .apis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .plat thead{display:none}
+    .plat,.plat tbody,.plat tr,.plat th,.plat td{display:block;width:100%}
+    .plat tr{padding:12px 0;border-bottom:1px solid var(--line)}
+    .plat th,.plat td{border:0;padding:3px 0}
+    .plat td::before{content:attr(data-k);display:block;font:500 12.5px/1.6 var(--text);color:var(--faint)}
+    pre.src{font-size:13px;padding:16px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/danieldaeschle/rusty-teams"><span>danieldaeschle /</span> rusty-teams</a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://danieldaeschle.github.io/rusty-teams/">Website</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="https://github.com/danieldaeschle/rusty-teams">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="h">
+    <div class="wrap">
+      <div>
+        <p class="kick rv">An unofficial client, written in Rust</p>
+        <h1 id="h" class="rv d1">Microsoft Teams, native.</h1>
+        <p class="sub rv d2">For Windows, Linux and macOS. It opens from a local cache, syncs live, and gives your agents a draft box, not a send button.</p>
+        <div class="ctas rv d3">
+          <a class="btn p" href="https://github.com/danieldaeschle/rusty-teams/releases">Download a release</a>
+          <a class="btn s" href="#how">How it works</a>
+        </div>
+      </div>
+      <figure class="stage" aria-labelledby="stage-cap">
+        <div class="skel" aria-hidden="true">
+          <div class="side"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="conv"><i class="m"></i><i class="m r"></i><i class="m l"></i><i class="m r"></i><i class="m"></i></div>
+        </div>
+        <div class="glass">
+          <div class="gh"><span class="path">Settings<span aria-hidden="true">&rsaquo;</span>MCP</span><span class="state"><i aria-hidden="true"></i>Off by default</span></div>
+          <dl class="perm">
+            <div><dt>Local MCP server</dt><dd>Runs on your machine, once you turn it on.</dd></div>
+            <div><dt>Agents read</dt><dd>The chats you allow.</dd></div>
+            <div><dt>Agents propose</dt><dd>Replies and reactions.</dd></div>
+            <div class="you"><dt>Agents send</dt><dd>Never. <strong>You send them.</strong></dd></div>
+          </dl>
+          <div class="setup"><span class="lbl">One-click setup</span><ul><li>Claude Code</li><li>Codex CLI</li><li>Copilot CLI</li><li>VS Code</li><li>Cursor</li></ul></div>
+        </div>
+        <figcaption id="stage-cap">The agent rules as the README states them, drawn as a settings card. Not a screenshot; the window behind it is an outline.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="sync-h">
+    <div class="wrap">
+      <h2 id="sync-h">Opens from cache. Then it syncs.</h2>
+      <p class="lede">The window draws from a local SQLite cache before the network answers, then stays current over the Teams realtime socket.</p>
+      <ol class="flow">
+        <li><b>Start</b><span>The UI renders from the SQLite cache right away.</span></li>
+        <li><b>Sync</b><span>Chats and channels come from Graph with delta queries; pins and folders from the chat service.</span></li>
+        <li><b>Live</b><span>A realtime socket stays open. An event only says something changed; the content is then fetched fresh.</span></li>
+        <li><b>Write</b><span>Sends, edits and reactions go out through Graph or the chat service, then the cache updates.</span></li>
+        <li><b>Search</b><span>A local full-text index over cached messages, so search works offline.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="feat-h">
+    <div class="wrap">
+      <h2 id="feat-h">What you open Teams for.</h2>
+      <div class="feat">
+        <div><h3>Chats and channels</h3><ul><li>Channel posts as cards, with latest replies and inline reply</li><li>Read receipts, typing, presence and your status message</li><li>Offline full-text search and a <kbd>Ctrl</kbd>+<kbd>K</kbd> switcher</li></ul></div>
+        <div><h3>Messages</h3><ul><li>Edit, react, quote-reply, forward, save and pin</li><li>Files, link previews, GIFs and Adaptive Cards</li><li>Scheduled send, and drafts that survive a restart</li></ul></div>
+        <div><h3>Calls and meetings</h3><ul><li>1:1 and group calls, with missed calls in Activity</li><li>Join meetings from their chat: lobby, roster, speaking indicator</li><li>Video, screen sharing, background blur and live captions</li></ul></div>
+      </div>
+      <p class="also">Also: your Outlook calendar, optionally merged with Google Calendar; guest tenants with unread counts; a tray icon; automatic updates on Windows.</p>
+    </div>
+  </section>
+
+  <section class="s" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">Native on top. The web app underneath.</h2>
+      <p class="lede">Rusty Teams signs you in through a hidden Teams web page and borrows that page's tokens for its own API calls.</p>
+      <div class="how">
+        <div>
+          <div class="tier native">
+            <h3>Rusty Teams, in Rust</h3>
+            <p>Window, sync engine, cache, calls and the MCP server.</p>
+            <ul class="crates" aria-label="Crates"><li>app</li><li>app-state</li><li>core</li><li>store</li><li>calling</li><li>graph</li><li>chatsvc</li><li>session</li><li>mcp</li></ul>
+          </div>
+          <p class="link">DevTools protocol (CDP)</p>
+          <div class="tier page">
+            <h3>A hidden browser page on teams.cloud.microsoft</h3>
+            <p>With its own profile. WebView2 on Windows, or Chrome with a debug port.</p>
+          </div>
+          <p class="link">HTTPS, with the page's own MSAL tokens</p>
+          <ul class="apis" aria-label="Services"><li>Graph</li><li>Chat service</li><li>Presence</li><li>Trouter socket</li></ul>
+        </div>
+        <ul class="notes">
+          <li><strong>It never sees your password.</strong> The Microsoft session stays in the sign-in browser profile.</li>
+          <li><strong>Access tokens stay in memory</strong> and are never logged.</li>
+          <li><strong>Unofficial, and not affiliated with Microsoft.</strong> It uses the same web APIs as the Teams web app, which can change at any time.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="get-h">
+    <div class="wrap">
+      <h2 id="get-h">Download it, then just sign in.</h2>
+      <p class="lede">It works in company tenants with your work account. There is nothing to register.</p>
+      <div class="get">
+        <table class="plat">
+          <thead><tr><th scope="col">Platform</th><th scope="col">Download</th><th scope="col">Sign-in</th><th scope="col">Updates</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Windows</th><td data-k="Download"><code>.exe</code> for x64 and ARM64</td><td data-k="Sign-in">Embedded WebView2</td><td data-k="Updates">In the background; restarts when idle</td></tr>
+            <tr><th scope="row">Linux</th><td data-k="Download">AppImage, deb, rpm, Arch, Flatpak or <code>.tar.gz</code></td><td data-k="Sign-in">Your browser, headless</td><td data-k="Updates">Asks, when installed under <code>~/.local</code></td></tr>
+            <tr><th scope="row">macOS</th><td data-k="Download"><code>.app</code> for Apple Silicon, macOS 14+</td><td data-k="Sign-in">Your browser, headless</td><td data-k="Updates">Opens the release page</td></tr>
+          </tbody>
+        </table>
+        <div>
+          <pre class="src" aria-label="Build from source"><code><span class="c"># build and run</span>
+cargo run --release -p app
+<span class="c"># demo data, no account</span>
+cargo run -p app -- --demo</code></pre>
+          <p class="src-note">Built with GPUI, the GPU-accelerated UI framework from Zed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated with the project or with Microsoft. Features, data flow and architecture from the Rusty Teams README, read December 15, 2026. Latest release v0.9.0. MIT.</p>
+    <p><a href="https://github.com/danieldaeschle/rusty-teams">github.com/danieldaeschle/rusty-teams</a></p>
+  </div>
+</footer>
+</body>
+</html>

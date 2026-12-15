@@ -1,9 +1,10 @@
 ﻿# Style — glass
 
-17 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+18 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-15](../days/2026-12-15/) | [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) | send-amber | Spend the page's one frosted panel on the agent boundary, an MCP settings card that says what agents may read and propose and that only you send | Drawing the line between propose and send says more about trust than any "AI-powered" label | [png](../days/2026-12-15/01-rusty-teams.png) |
 | [2026-10-12](../days/2026-10-12/) | [CopilotKit/OpenIntelligentUI](https://github.com/CopilotKit/OpenIntelligentUI) | router-violet | Show one conversation answered in three shapes inside a single frosted panel, then print the order a generated answer streams in | Three shapes in one thread explain "the agent picks the interface" faster than any diagram, and the streaming order gives builders something they can check | [png](../days/2026-10-12/03-open-intelligent-ui.png) |
 | [2026-10-04](../days/2026-10-04/) | [meituan-longcat/LongCat-Video](https://github.com/meituan-longcat/LongCat-Video) | reel-gold | Run a filmstrip of continuations behind one frosted pane, and light only the entry point the model was pretrained on | Lighting continuation rather than text-to-video is what makes the minutes-long claim plausible at a glance | [png](../days/2026-10-04/03-longcat-video.png) |
 | [2026-09-26](../days/2026-09-26/) | [dream-num/univer](https://github.com/dream-num/univer) | runtime-teal | Make the shared runtime the only solid object on the page and draw both callers as views into it | One frosted pane with two lanes reading through it argues isomorphic better than the adjective does | [png](../days/2026-09-26/01-univer.png) |

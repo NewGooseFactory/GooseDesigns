@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI Plugins: one file is required (concept)</title>
+<meta name="description" content="Concept landing page for openai/plugins, the curated collection of Codex plugin examples: one required manifest and optional surfaces.">
+<style>
+  :root{
+    --paper:#f3eee2; --plate:#ebe4d3; --ink:#1d1a15; --mute:#57514a; --faint:#6b6457; --rule:#d2c8b3; --rule2:#e2dacb;
+    --cobalt:#2443b0; --cobalt-soft:#dde3f4;
+    --display:"Century Schoolbook","New Century Schoolbook","Century Schoolbook L",Georgia,serif;
+    --sans:"Corbel","Gill Sans","Gill Sans MT","Segoe UI",system-ui,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--ink)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+  .brand{font:700 17px/1 var(--display);text-decoration:none}
+  .brand span{font-weight:400;color:var(--mute)}
+  .top nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+  .top nav a{font:600 15.5px/1 var(--sans);text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,6fr);gap:56px;align-items:start;padding-top:64px;padding-bottom:80px}
+  h1{margin:0;font:700 clamp(46px,5.2vw,70px)/1.02 var(--display);letter-spacing:-.02em;text-wrap:balance}
+  .sub{margin:24px 0 0;max-width:26em;font-size:20px;line-height:1.5;color:var(--mute)}
+  .sub code{font-size:16px;color:var(--ink)}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);font:700 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform 140ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease)}
+  .btn.p{background:var(--ink);color:var(--paper)}
+  .btn.s{color:var(--ink)}
+  .btn:active{transform:scale(.97)}
+  .plate{margin:0;padding:22px 24px 18px;background:var(--plate);border:1px solid var(--rule)}
+  .plate-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+  .plate-h b{font:700 15px/1.3 var(--display);letter-spacing:.04em;text-transform:uppercase}
+  .plate-h span{font:600 14px/1.3 var(--sans);color:var(--faint)}
+  .plate-b{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding-top:16px}
+  ol.tree{margin:0;padding:0;list-style:none;font:500 14.5px/2.05 var(--mono);white-space:nowrap}
+  ol.tree .br{color:var(--faint)}
+  ol.tree .root{font-weight:700}
+  ol.tree li.req{font-weight:700}
+  .pin{display:inline-grid;place-items:center;width:19px;height:19px;margin-left:6px;border-radius:50%;background:var(--cobalt);color:#fff;font:700 11px/1 var(--sans);vertical-align:1px;animation:pin 420ms var(--ease) both}
+  ol.tree li:nth-child(3) .pin{animation-delay:200ms}
+  ol.key{margin:0;padding:0;list-style:none}
+  ol.key li{display:grid;grid-template-columns:22px minmax(0,1fr) 40px;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--rule2)}
+  ol.key li:last-child{border-bottom:0}
+  ol.key .pin{margin:0}
+  ol.key b{display:block;font:700 14px/1.3 var(--mono)}
+  ol.key span.d{display:block;font-size:15px;line-height:1.35;color:var(--mute)}
+  ol.key em{font:700 22px/1 var(--display);font-style:normal;font-variant-numeric:lining-nums tabular-nums;text-align:right}
+  ol.key li.req em{color:var(--cobalt)}
+  .key-h{display:grid;grid-template-columns:22px minmax(0,1fr) 92px;gap:10px;padding-bottom:6px;font:600 13px/1.3 var(--sans);color:var(--faint)}
+  .key-h span:last-child{text-align:right}
+  .plate figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:15px;line-height:1.45;color:var(--mute)}
+  .plate figcaption i{font-family:var(--display)}
+  section.s{border-top:1px solid var(--ink)}
+  section.s>.wrap{padding-top:76px;padding-bottom:80px}
+  h2{margin:0;font:700 clamp(32px,3.6vw,46px)/1.08 var(--display);letter-spacing:-.015em}
+  .lede{margin:14px 0 0;max-width:38em;color:var(--mute)}
+  .man{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px;margin-top:40px;align-items:start}
+  .viewport{overflow-x:auto;border:1px solid var(--rule);background:#fbf8f1}
+  pre.json{margin:0;padding:22px 24px;font-size:14.5px;line-height:1.75;color:var(--ink)}
+  pre.json .k{color:var(--cobalt);font-weight:600}
+  pre.json .n{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:8px;border:1.5px solid var(--cobalt);border-radius:50%;color:var(--cobalt);font:700 11px/1 var(--sans);vertical-align:1px}
+  ol.rules{margin:0;padding:0;list-style:none}
+  ol.rules li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px solid var(--rule);font-size:17px;line-height:1.45}
+  ol.rules li:first-child{border-top:1px solid var(--ink)}
+  ol.rules .n{display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--cobalt);border-radius:50%;color:var(--cobalt);font:700 12px/1 var(--sans);margin-top:3px}
+  ol.rules code{font-size:15px}
+  .shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+  .shelf{padding:24px 26px;border:1px solid var(--ink);background:#fbf8f1}
+  .shelf code{font-size:14px;color:var(--mute)}
+  .shelf .big{display:block;margin-top:16px;font:700 64px/1 var(--display);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
+  .shelf .big small{font:600 18px/1 var(--sans);letter-spacing:0;margin-left:8px;color:var(--mute)}
+  .shelf h3{margin:6px 0 0;font:700 21px/1.25 var(--display)}
+  .shelf p{margin:12px 0 0;font-size:16.5px;color:var(--mute)}
+  .policy{margin:22px 0 0;padding:16px 20px;background:var(--cobalt-soft);border-left:3px solid var(--cobalt);font-size:17px}
+  .drawer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:40px 0 0;padding:0;list-style:none;border-top:1px solid var(--ink);border-left:1px solid var(--rule)}
+  .drawer li{padding:20px 20px 22px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .drawer a{display:inline-block;font:700 15px/1.3 var(--mono);text-decoration-thickness:1px;text-underline-offset:3px}
+  .drawer p{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--mute)}
+  .drawer li.make{background:var(--plate)}
+  footer{border-top:1px solid var(--ink)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;padding-bottom:36px;font-size:15px;color:var(--mute)}
+  footer p{margin:0;max-width:64em}
+  .rv{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes pin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{color:var(--ink);border-bottom-color:var(--cobalt)}
+    .btn.p:hover{background:#000}
+    .btn.s:hover{background:var(--plate)}
+    .drawer a:hover{color:var(--cobalt)}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,.pin{animation:none !important}.btn,.top nav a{transition:none}}
+  @media (max-width:1060px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:44px}
+    .man{grid-template-columns:minmax(0,1fr)}
+    .drawer{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .top nav ul{gap:20px}
+    .hero .wrap{padding-top:40px;padding-bottom:52px}
+    .sub{font-size:18px}
+    .plate{padding:18px 16px 14px}
+    .plate-h{flex-direction:column;gap:4px}
+    .plate-b{grid-template-columns:minmax(0,1fr);gap:18px}
+    section.s>.wrap{padding-top:56px;padding-bottom:60px}
+    pre.json{font-size:13px;padding:16px}
+    .shelves{grid-template-columns:minmax(0,1fr)}
+    .drawer{grid-template-columns:minmax(0,1fr)}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/openai/plugins"><span>openai /</span> plugins</a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://github.com/openai/plugins/tree/main/plugins">Plugins</a></li>
+      <li><a href="https://github.com/openai/plugins/tree/main/.agents/plugins">Marketplaces</a></li>
+      <li><a href="https://github.com/openai/plugins">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="h">
+    <div class="wrap">
+      <div>
+        <h1 id="h" class="rv">One file is required.</h1>
+        <p class="sub rv d1">A Codex plugin is a folder with a <code>plugin.json</code> manifest. Skills, MCP servers and the rest are optional surfaces. This repository holds 65 examples.</p>
+        <div class="ctas rv d2">
+          <a class="btn p" href="https://github.com/openai/plugins/tree/main/plugins">Browse the plugins</a>
+          <a class="btn s" href="https://github.com/openai/plugins/tree/main/.agents/skills/plugin-creator">Make your own</a>
+        </div>
+      </div>
+      <figure class="plate rv d1" aria-labelledby="plate-cap">
+        <div class="plate-h"><b>Plate 1</b><span>plugins/figma</span></div>
+        <div class="plate-b">
+          <ol class="tree" aria-label="Folder layout of plugins/figma">
+            <li class="root">plugins/figma/</li>
+            <li><span class="br" aria-hidden="true">&#9500;&#9472; </span>.codex-plugin/</li>
+            <li class="req"><span class="br" aria-hidden="true">&#9474;  &#9492;&#9472; </span>plugin.json<span class="pin">1</span></li>
+            <li><span class="br" aria-hidden="true">&#9500;&#9472; </span>skills/<span class="pin">2</span></li>
+            <li><span class="br" aria-hidden="true">&#9500;&#9472; </span>.app.json<span class="pin">3</span></li>
+            <li><span class="br" aria-hidden="true">&#9500;&#9472; </span>.mcp.json<span class="pin">4</span></li>
+            <li><span class="br" aria-hidden="true">&#9500;&#9472; </span>agents/<span class="pin">5</span></li>
+            <li><span class="br" aria-hidden="true">&#9500;&#9472; </span>commands/<span class="pin">6</span></li>
+            <li><span class="br" aria-hidden="true">&#9500;&#9472; </span>hooks.json<span class="pin">7</span></li>
+            <li><span class="br" aria-hidden="true">&#9492;&#9472; </span>assets/<span class="pin">8</span></li>
+          </ol>
+          <div>
+            <div class="key-h" aria-hidden="true"><span></span><span>Surface</span><span>Plugins with it</span></div>
+            <ol class="key">
+              <li class="req"><span class="pin">1</span><div><b>plugin.json</b><span class="d">The manifest. Required.</span></div><em>65</em></li>
+              <li><span class="pin">2</span><div><b>skills/</b><span class="d">Skills the agent can load</span></div><em>49</em></li>
+              <li><span class="pin">3</span><div><b>.app.json</b><span class="d">An app for the integration</span></div><em>36</em></li>
+              <li><span class="pin">4</span><div><b>.mcp.json</b><span class="d">MCP server config</span></div><em>34</em></li>
+              <li><span class="pin">5</span><div><b>agents/</b><span class="d">Plugin-level agents</span></div><em>12</em></li>
+              <li><span class="pin">6</span><div><b>commands/</b><span class="d">Commands</span></div><em>6</em></li>
+              <li><span class="pin">7</span><div><b>hooks.json</b><span class="d">Hook config</span></div><em>1</em></li>
+              <li><span class="pin">8</span><div><b>assets/</b><span class="d">Icon, logo, screenshots</span></div><em>61</em></li>
+            </ol>
+          </div>
+        </div>
+        <figcaption id="plate-cap">The Figma plugin is the only one of the 65 that carries every surface. Counts are plugins that ship each one, from the repository tree on December 15, 2026. <i>Also in the folder: a README, a license, a lock file, scripts and UI.</i></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="man-h">
+    <div class="wrap">
+      <h2 id="man-h">Read the manifest.</h2>
+      <p class="lede">Figma's <code>plugin.json</code>, trimmed. The rules in the margin come from the plugin-creator spec that ships with the repository.</p>
+      <div class="man">
+        <div class="viewport"><pre class="json" aria-label="Excerpt of plugins/figma/.codex-plugin/plugin.json"><code>{
+  <span class="k">"name"</span>: "figma",
+  <span class="k">"version"</span>: "2.0.20",
+  <span class="k">"skills"</span>: "./skills/",<span class="n" aria-hidden="true">a</span><span class="n" aria-hidden="true">b</span>
+  <span class="k">"apps"</span>: "./.app.json",
+  <span class="k">"interface"</span>: {
+    <span class="k">"displayName"</span>: "Figma",
+    <span class="k">"category"</span>: "Creativity",
+    <span class="k">"capabilities"</span>: ["Interactive", "Read", "Write"],
+    <span class="k">"defaultPrompt"</span>: [<span class="n" aria-hidden="true">c</span>
+      "Inspect a Figma design and implement it in code",<span class="n" aria-hidden="true">d</span>
+      "Create Code Connect templates for my components",
+      "Build or update a screen in Figma"
+    ],
+    <span class="k">"brandColor"</span>: "#1ABCFE"
+  }
+}</code></pre></div>
+        <ol class="rules">
+          <li><span class="n" aria-hidden="true">a</span><span>Paths are relative and begin with <code>./</code></span></li>
+          <li><span class="n" aria-hidden="true">b</span><span>Naming <code>skills</code>, <code>hooks</code> or <code>mcpServers</code> adds to default discovery. It doesn't replace it.</span></li>
+          <li><span class="n" aria-hidden="true">c</span><span>Three starter prompts at most. Entries after the third are ignored.</span></li>
+          <li><span class="n" aria-hidden="true">d</span><span>Each prompt is capped at 128 characters, and around 50 scans best.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="shelf-h">
+    <div class="wrap">
+      <h2 id="shelf-h">Two shelves, one folder.</h2>
+      <p class="lede">The default list points at the standard <code>plugins/</code> directory. Users who sign in with an API key get a separate list. A few entries on each are fetched from other repositories.</p>
+      <div class="shelves">
+        <div class="shelf"><code>.agents/plugins/marketplace.json</code><span class="big">65<small>plugins</small></span><h3>The default marketplace</h3><p>Fifteen plugins appear only here, among them Gmail, Outlook, Google Drive, SharePoint, Teams and Zoom.</p></div>
+        <div class="shelf"><code>.agents/plugins/api_marketplace.json</code><span class="big">54<small>plugins</small></span><h3>For API key login</h3><p>The list for users who sign in with an API key. Four plugins appear only on this one.</p></div>
+      </div>
+      <p class="policy">On the default shelf every entry is marked <code>AVAILABLE</code>. 58 ask you to authenticate on install, and 7 on first use.</p>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="ex-h">
+    <div class="wrap">
+      <h2 id="ex-h">Start from a rich example.</h2>
+      <ul class="drawer">
+        <li><a href="https://github.com/openai/plugins/tree/main/plugins/figma">figma</a><p>use_figma, Code to Canvas, Code Connect and design system rules.</p></li>
+        <li><a href="https://github.com/openai/plugins/tree/main/plugins/notion">notion</a><p>Planning, research, meetings and knowledge capture.</p></li>
+        <li><a href="https://github.com/openai/plugins/tree/main/plugins/build-ios-apps">build-ios-apps</a><p>SwiftUI implementation, refactors, performance and debugging.</p></li>
+        <li><a href="https://github.com/openai/plugins/tree/main/plugins/build-macos-apps">build-macos-apps</a><p>SwiftUI and AppKit workflows, build, run and debug loops, packaging.</p></li>
+        <li><a href="https://github.com/openai/plugins/tree/main/plugins/build-web-apps">build-web-apps</a><p>Deployment, UI, payments and database workflows.</p></li>
+        <li><a href="https://github.com/openai/plugins/tree/main/plugins/expo">expo</a><p>Expo and React Native apps, SDK upgrades, EAS workflows.</p></li>
+        <li><a href="https://github.com/openai/plugins/tree/main/plugins/remotion">remotion</a><p>A public skill- and MCP-backed plugin bundle.</p></li>
+        <li class="make"><a href="https://github.com/openai/plugins/tree/main/.agents/skills/plugin-creator">plugin-creator</a><p>The repository's own skill: a scaffold script and the manifest spec.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Structure from the README and the plugin-creator spec; counts from the repository tree and both marketplace files, read December 15, 2026. The older openai/skills repository now points here for current Codex examples. No repository-wide license file.</p>
+    <p><a href="https://github.com/openai/plugins">github.com/openai/plugins</a></p>
+  </div>
+</footer>
+</body>
+</html>
