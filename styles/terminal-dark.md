@@ -2,10 +2,11 @@
 
 Near-black dev-tool aesthetic (Linear / Vercel / Raycast). One electric accent per mock, mono details.
 
-33 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+34 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-16](../days/2026-12-16/) | [Zaneris/passenger](https://github.com/Zaneris/passenger) | rewind-cyan | Draw a debug stop the way the README describes it, with the calls that led there and their values, the stop line in cyan and the code ahead grayed because it won't run | Showing the past and the impossible future around one stop sells time-travel debugging faster than any feature list | [png](../days/2026-12-16/02-passenger.png) |
 | [2026-10-16](../days/2026-10-16/) | [android/skills](https://github.com/android/skills) | gap-green | Print the whole skill tree and mark in place the one area the README deprioritizes, basic Jetpack Compose | Showing the gap the library chose not to fill makes "eval-driven" concrete in a way a feature list cannot | [png](../days/2026-10-16/01-android-skills.png) |
 | [2026-10-03](../days/2026-10-03/) | [cloudflare/cloudflare-os](https://github.com/cloudflare/cloudflare-os) | workers-orange | Run the same task through synchronous approval and a Gatekeeper side by side, so the stall and the queue share one screen | A stalled lane beside a queued one explains deferred approval faster than the paragraph that describes it | [png](../days/2026-10-03/01-cloudflare-os.png) |
 | [2026-09-25](../days/2026-09-25/) | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | sky | Make the review gate the interactive element, since the gate is where a human still matters | Approving one item and watching a blocked task unblock says more than any org-chart diagram | [png](../days/2026-09-25/01-paperclip.png) |

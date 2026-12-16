@@ -1,9 +1,10 @@
 ﻿# Style — strata
 
-7 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+8 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-16](../days/2026-12-16/) | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | pin-indigo | Stack the README's prerequisites as geological beds, each carrying its exact version pin, with the plugin as the one highlighted layer | A cross-section with pins answers "will it run on my stack?" before the reader opens the docs | [png](../days/2026-12-16/03-vllm-ascend.png) |
 | [2026-10-12](../days/2026-10-12/) | [bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view) | floor-amber | Draw the README's cost section as strata, each band as thick as the number of sources it holds, so the free floor is visibly the thickest layer | Sizing each band by its source count proves "mostly free" at a glance, and stating the ceiling beside it keeps the claim honest | [png](../days/2026-10-12/02-gods-eye-view.png) |
 | [2026-10-04](../days/2026-10-04/) | [jamwithai/production-agentic-rag-course](https://github.com/jamwithai/production-agentic-rag-course) | bedrock-teal | Stack the seven weekly releases as strata and mark the seam where vectors are laid on top of keyword search | Drawing search beneath vectors makes the course argument physical, because you can see what the newer layer rests on | [png](../days/2026-10-04/02-agentic-rag-course.png) |
 | [2026-09-28](../days/2026-09-28/) | [mvschwarz/openrig](https://github.com/mvschwarz/openrig) | rig-copper | Draw the project own sentence as literal nested strata, and let the innermost band be the layer it does not manage | Nesting the model innermost makes the pitch structural, because the page argues by containment rather than by adjective | [png](../days/2026-09-28/01-openrig.png) |

@@ -1,9 +1,10 @@
 ﻿# Style — data-viz
 
-25 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+26 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-16](../days/2026-12-16/) | [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) | loop-coral | Align the twelve workflows the README lists on their first sub-loop, so its claim that every workflow converges on one pattern becomes something you can see | Aligning on the loop proves the convergence claim and shows the two exceptions in the same glance | [png](../days/2026-12-16/01-claude-code-best-practice.png) |
 | [2026-10-15](../days/2026-10-15/) | [xerj-org/xerj](https://github.com/xerj-org/xerj) | passage-yellow | Hold the solve rate fixed and compare tokens only between runs that solved the same tasks, with the off-scale memory run marked as not comparable | Gating the comparison on equal outcomes makes 2.7x believable, and printing where it doesn't help makes it trustworthy | [png](../days/2026-10-15/02-xerj.png) |
 | [2026-10-08](../days/2026-10-08/) | [boykopovar/AnyPS5](https://github.com/boykopovar/AnyPS5) | denominator-orange | Set the two progress bars side by side and draw their denominators differently, an open dashed end for the library total that grows and a hard wall for the fixed shader list | Two percentages that look alike read honestly only when the page shows what each one is divided by | [png](../days/2026-10-08/01-anyps5.png) |
 | [2026-09-30](../days/2026-09-30/) | [rakyll/hey](https://github.com/rakyll/hey) | percentile-blue | Build the whole page around a latency chart, then leave every result cell empty because the numbers are not mine to fill in | An empty result cell is the most honest thing a benchmarking tool landing page can show | [png](../days/2026-09-30/02-hey.png) |

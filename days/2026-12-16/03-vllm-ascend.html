@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vLLM Ascend: every layer, pinned (concept)</title>
+<meta name="description" content="Concept landing page for vLLM Ascend, the community-maintained hardware plugin that runs vLLM on Huawei Ascend NPUs.">
+<style>
+  :root{
+    --paper:#f5f2ea; --ink:#1b1c1f; --mute:#565a63; --faint:#6a6e77; --rule:#d8d2c4;
+    --b1:#efe9dc; --b2:#e6dfcf; --b3:#dcd4c1; --b4:#d1c8b3; --b5:#c6bca5; --b6:#2b2d33;
+    --indigo:#3b3fa0; --indigo-soft:#e2e3f4;
+    --sans:"Aptos Display","Aptos","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+    --text:"Aptos","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17.5px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+  code{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--ink)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:62px}
+  .brand{font:700 16px/1 var(--sans);text-decoration:none}
+  .brand span{font-weight:400;color:var(--mute)}
+  .top nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+  .top nav a{font:600 15px/1 var(--text);text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,6.4fr);gap:56px;align-items:center;padding-top:60px;padding-bottom:76px}
+  .kick{margin:0 0 18px;font:600 14px/1.4 var(--text);color:var(--mute)}
+  h1{margin:0;font:700 clamp(48px,5.8vw,78px)/.98 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:27em;font-size:19.5px;line-height:1.5;color:var(--mute)}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;border:1.5px solid var(--ink);font:700 15.5px/1 var(--text);text-decoration:none;white-space:nowrap;transition:transform 140ms var(--ease),background-color 160ms var(--ease)}
+  .btn.p{background:var(--ink);color:var(--paper)}
+  .btn.s{color:var(--ink)}
+  .btn:active{transform:scale(.97)}
+  .section{margin:0}
+  .beds{margin:0;padding:0;list-style:none;border:1px solid var(--ink)}
+  .bed{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 18px;border-top:1px solid rgba(27,28,31,.18);animation:lay 560ms var(--ease) both}
+  .bed:first-child{border-top:0}
+  .bed:nth-child(1){background:var(--b1);animation-delay:500ms}
+  .bed:nth-child(2){background:var(--b2);animation-delay:400ms}
+  .bed:nth-child(3){background:var(--indigo-soft);box-shadow:inset 4px 0 0 var(--indigo);animation-delay:300ms}
+  .bed:nth-child(4){background:var(--b3);animation-delay:200ms}
+  .bed:nth-child(5){background:var(--b4);animation-delay:100ms}
+  .bed:nth-child(6){background:var(--b6);color:#f3f1ec;animation-delay:0ms}
+  .bed h3{margin:0;font:700 18px/1.25 var(--sans)}
+  .bed p{margin:3px 0 0;font-size:14.5px;line-height:1.4;color:#45484f}
+  .bed:nth-child(6) p{color:#c9c6bd}
+  .pin{font:600 13.5px/1.3 var(--mono);padding:5px 9px;border:1px solid rgba(27,28,31,.35);border-radius:4px;background:rgba(255,255,255,.55);white-space:nowrap}
+  .bed:nth-child(3) .pin{border-color:var(--indigo);color:var(--indigo);background:#fff}
+  .bed:nth-child(6) .pin{border-color:rgba(243,241,236,.45);background:transparent;color:#f3f1ec}
+  .section figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--faint)}
+  .section figcaption code{font-size:13px;color:var(--ink)}
+  section.s{border-top:1px solid var(--ink)}
+  section.s>.wrap{padding-top:72px;padding-bottom:76px}
+  h2{margin:0;max-width:22em;font:700 clamp(32px,3.6vw,46px)/1.06 var(--sans);letter-spacing:-.025em}
+  .lede{margin:14px 0 0;max-width:40em;color:var(--mute)}
+  .lede code{font-size:15px;color:var(--ink)}
+  table.br{width:100%;margin-top:36px;border-collapse:collapse;border-top:2px solid var(--ink)}
+  .br th,.br td{padding:14px 18px 14px 0;text-align:left;vertical-align:baseline;border-bottom:1px solid var(--rule)}
+  .br thead th{font:700 13px/1.3 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .br tbody th{width:26%;font:600 15px/1.35 var(--mono)}
+  .br td{font-size:16px;color:var(--mute)}
+  .br td.st{width:16%;color:var(--ink);font-weight:600}
+  .br tr.main th{color:var(--indigo)}
+  ol.rec{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:40px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+  ol.rec li{position:relative;padding:18px 12px 0 0}
+  ol.rec li::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+  ol.rec li.now::before{background:var(--indigo);border-color:var(--indigo)}
+  ol.rec time{display:block;font:600 13px/1.3 var(--mono);color:var(--faint)}
+  ol.rec b{display:block;margin-top:6px;font:700 18px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+  ol.rec span{display:block;margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--mute)}
+  .start{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:44px;margin-top:36px;align-items:start}
+  table.ver{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+  .ver th,.ver td{padding:13px 16px 13px 0;text-align:left;border-bottom:1px solid var(--rule)}
+  .ver thead th{font:700 13px/1.3 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .ver tbody th{font:600 15.5px/1.3 var(--mono)}
+  .ver td{font-size:15.5px;color:var(--mute)}
+  .ver td a{color:var(--ink);font-weight:600}
+  .ver tr.latest th{color:var(--indigo)}
+  .aside{padding:20px 22px;border:1px solid var(--ink);background:#fbf9f4}
+  .aside h3{margin:0;font:700 18px/1.3 var(--sans)}
+  .aside p{margin:8px 0 0;font-size:15.5px;color:var(--mute)}
+  .aside p + h3{margin-top:18px}
+  footer{border-top:1px solid var(--ink)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;padding-bottom:36px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:66em}
+  .rv{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes lay{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{color:var(--ink);border-bottom-color:var(--indigo)}
+    .btn.p:hover{background:#000}
+    .btn.s:hover{background:var(--b2)}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,.bed{animation:none !important}.btn,.top nav a{transition:none}}
+  @media (max-width:1060px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:44px}
+    ol.rec{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:30px;border-top:0}
+    ol.rec li{border-top:2px solid var(--ink)}
+    .start{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .top nav ul{gap:20px}
+    .hero .wrap{padding-top:40px;padding-bottom:52px}
+    .sub{font-size:18px}
+    .bed{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 14px}
+    .pin{justify-self:start;white-space:normal}
+    section.s>.wrap{padding-top:52px;padding-bottom:56px}
+    .br thead{display:none}
+    .br,.br tbody,.br tr,.br th,.br td{display:block;width:100% !important}
+    .br tr{padding:12px 0;border-bottom:1px solid var(--rule)}
+    .br th,.br td{border:0;padding:2px 0}
+    ol.rec{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ver td,.ver th{padding-right:10px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/vllm-project/vllm-ascend"><span>vllm-project /</span> vllm-ascend</a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://docs.vllm.ai/projects/ascend/en/latest/">Docs</a></li>
+      <li><a href="https://docs.vllm.ai/projects/ascend/en/latest/user_guide/support_matrix/">Support matrix</a></li>
+      <li><a href="https://github.com/vllm-project/vllm-ascend">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="h">
+    <div class="wrap">
+      <div>
+        <p class="kick rv">Community-maintained hardware plugin for vLLM</p>
+        <h1 id="h" class="rv d1">Every layer, pinned.</h1>
+        <p class="sub rv d2">vLLM Ascend runs vLLM on Huawei Ascend NPUs through vLLM's hardware-pluggable interface, on a stack where every version is pinned.</p>
+        <div class="ctas rv d3">
+          <a class="btn p" href="https://docs.vllm.ai/projects/ascend/en/v0.30.0/quick_start.html">Read the quick start</a>
+          <a class="btn s" href="https://docs.vllm.ai/projects/ascend/en/latest/user_guide/support_matrix/">See the support matrix</a>
+        </div>
+      </div>
+      <figure class="section rv d1" aria-labelledby="sec-cap">
+        <ol class="beds">
+          <li class="bed"><div><h3>Models</h3><p>Transformer-like, Mixture-of-Experts, embedding and multi-modal LLMs</p></div><span class="pin">support matrix</span></li>
+          <li class="bed"><div><h3>vLLM</h3><p>The serving engine, at the same version as the plugin</p></div><span class="pin">== vllm-ascend</span></li>
+          <li class="bed"><div><h3>vllm-ascend</h3><p>The hardware plugin that decouples Ascend from vLLM</p></div><span class="pin">v0.30.0.post2</span></li>
+          <li class="bed"><div><h3>PyTorch and TorchNPU</h3><p>The framework and its Ascend adapter</p></div><span class="pin">2.13.0 / 2.13.0.post1</span></li>
+          <li class="bed"><div><h3>CANN</h3><p>Huawei's compute architecture for Ascend</p></div><span class="pin">== 9.2.1</span></li>
+          <li class="bed"><div><h3>Ascend NPU</h3><p>Atlas 800I A2 and A3, Atlas 300I Duo, 950PR and 950DT</p></div><span class="pin">hardware</span></li>
+        </ol>
+        <figcaption id="sec-cap">The README's prerequisites, stacked in the order they build on each other. On Linux, with <code>Python == 3.12</code>, <code>CANN == 9.2.1</code>, <code>PyTorch == 2.13.0</code>, <code>TorchNPU == 2.13.0.post1</code>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="br-h">
+    <div class="wrap">
+      <h2 id="br-h">One branch for each vLLM release.</h2>
+      <p class="lede"><code>main</code> follows vLLM's main branch under Ascend CI. Each <code>releases/vX.Y.Z</code> branch is cut alongside the vLLM release it matches.</p>
+      <table class="br">
+        <thead><tr><th scope="col">Branch</th><th scope="col">Status</th><th scope="col">Note</th></tr></thead>
+        <tbody>
+          <tr class="main"><th scope="row">main</th><td class="st">Maintained</td><td>CI commitment for vLLM main and the vLLM v0.35.0 tag</td></tr>
+          <tr><th scope="row">releases/v0.30.0</th><td class="st">Maintained</td><td>CI commitment for vLLM v0.30.0</td></tr>
+          <tr><th scope="row">releases/v0.23.0</th><td class="st">Maintained</td><td>CI commitment for vLLM v0.23.0</td></tr>
+          <tr><th scope="row">releases/v0.18.0</th><td class="st">Maintained</td><td>CI commitment for vLLM v0.18.0</td></tr>
+          <tr><th scope="row">releases/v0.13.0</th><td class="st">Maintained</td><td>Bug fixes only, and no new release tags</td></tr>
+          <tr><th scope="row">rfc/&lt;feature-name&gt;</th><td class="st">Maintained</td><td>Feature branches for collaboration</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="rec-h">
+    <div class="wrap">
+      <h2 id="rec-h">Release by release, in step with vLLM.</h2>
+      <p class="lede">From the hardware-pluggable RFC in December 2024 to the latest post release, as the README's news lists them.</p>
+      <ol class="rec">
+        <li><time>2025/05</time><b>v0.7.3</b><span>First official version</span></li>
+        <li><time>2025/09</time><b>v0.9.1</b><span>Large-scale Expert Parallelism</span></li>
+        <li><time>2025/12</time><b>v0.11.0</b><span>Official version</span></li>
+        <li><time>2026/02</time><b>v0.13.0</b><span>Official version</span></li>
+        <li><time>2026/05</time><b>v0.18.0</b><span>Official version</span></li>
+        <li><time>2026/08</time><b>v0.23.0</b><span>Official version</span></li>
+        <li><time>2026/10</time><b>v0.30.0</b><span>Official version</span></li>
+        <li class="now"><time>2026/12</time><b>v0.30.0.post2</b><span>Latest stable</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="start-h">
+    <div class="wrap">
+      <h2 id="start-h">Start on a stable version.</h2>
+      <div class="start">
+        <table class="ver">
+          <thead><tr><th scope="col">Version</th><th scope="col">Release type</th><th scope="col">Docs</th></tr></thead>
+          <tbody>
+            <tr class="latest"><th scope="row">v0.30.0.post2</th><td>Latest stable</td><td><a href="https://docs.vllm.ai/projects/ascend/en/v0.30.0/quick_start.html">Quick start</a></td></tr>
+            <tr><th scope="row">v0.30.0</th><td>Stable</td><td><a href="https://docs.vllm.ai/projects/ascend/en/v0.30.0/installation.html">Installation</a></td></tr>
+            <tr><th scope="row">v0.23.0</th><td>Stable</td><td><a href="https://docs.vllm.ai/projects/ascend/en/v0.23.0/quick_start.html">Quick start</a></td></tr>
+          </tbody>
+        </table>
+        <div class="aside">
+          <h3>No NPU on hand?</h3>
+          <p>Apply for Ascend computing resources on HiDevLab's online development platform.</p>
+          <h3>Weekly meeting</h3>
+          <p>Wednesdays, 15:00 to 16:00 UTC+8.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Prerequisites, branches, releases and versions from the vLLM Ascend README, read December 16, 2026. Apache-2.0.</p>
+    <p><a href="https://github.com/vllm-project/vllm-ascend">github.com/vllm-project/vllm-ascend</a></p>
+  </div>
+</footer>
+</body>
+</html>

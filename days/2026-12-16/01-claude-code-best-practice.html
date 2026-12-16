@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Best Practice: twelve workflows, one shape (concept)</title>
+<meta name="description" content="Concept landing page for claude-code-best-practice: the twelve agentic workflows it collects, aligned on where each one loops.">
+<style>
+  :root{
+    --paper:#fbfaf8; --paper2:#f3f2ef; --ink:#16181d; --mute:#555b68; --faint:#6b7180; --rule:#e1e2e6; --rule2:#eceef1;
+    --coral:#c93f22; --coral-soft:#fde8e1; --coral-line:#f2b5a6;
+    --sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --text:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+  code{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:62px}
+  .brand{font:600 15.5px/1 var(--sans);text-decoration:none}
+  .brand span{color:var(--mute);font-weight:400}
+  .top nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+  .top nav a{font:500 14.5px/1 var(--text);text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+  .hero .wrap{padding-top:56px;padding-bottom:72px}
+  .lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:end}
+  h1{margin:0;font:650 clamp(44px,5.4vw,72px)/1 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+  .sub{margin:20px 0 0;max-width:31em;font-size:19px;line-height:1.5;color:var(--mute)}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);font:600 15px/1 var(--text);text-decoration:none;white-space:nowrap;transition:transform 140ms var(--ease),background-color 160ms var(--ease)}
+  .btn.p{background:var(--ink);color:var(--paper)}
+  .btn.s{color:var(--ink)}
+  .btn:active{transform:scale(.97)}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+  .stat{padding:14px 16px 4px 0}
+  .stat b{display:block;font:650 52px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .stat.hot b{color:var(--coral)}
+  .stat span{display:block;margin-top:8px;font-size:14.5px;line-height:1.4;color:var(--mute)}
+  .claim{grid-column:1 / -1;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--mute)}
+  .claim code{font-size:13.5px;color:var(--ink)}
+  .chart{margin-top:44px;border-top:1px solid var(--ink)}
+  .r,.h{display:grid;grid-template-columns:172px minmax(0,1.05fr) minmax(0,1.05fr) minmax(0,.8fr) 96px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule2)}
+  .h{padding:10px 0;border-bottom:1px solid var(--rule);font:600 12.5px/1.3 var(--text);color:var(--faint)}
+  .h .bfh{text-align:right}
+  .h .lph{color:var(--coral)}
+  .h .acsh,.acs{display:grid;grid-template-columns:repeat(3,1fr);text-align:right}
+  .nm a{font:600 14.5px/1.3 var(--sans);text-decoration:none}
+  .bf{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+  .af{display:flex;flex-wrap:wrap;gap:5px}
+  .lp{display:flex;flex-wrap:wrap;gap:5px;padding:6px;border:1px solid var(--coral-line);border-radius:8px;background:var(--coral-soft);animation:fill 520ms var(--ease) both}
+  .lp.none{background:transparent;border-style:dashed;border-color:var(--rule);animation:none}
+  .nl{font:500 12.5px/1.6 var(--text);color:var(--faint);padding:0 4px}
+  .c{display:inline-block;padding:3px 7px;border:1px solid var(--rule);border-radius:5px;background:#fff;font:500 12.5px/1.35 var(--mono);color:var(--ink);white-space:nowrap}
+  .c.l{border-color:var(--coral-line);background:#fff;color:#8a2a14}
+  .acs span{font:600 14px/1 var(--text);font-variant-numeric:tabular-nums}
+  .key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14px;color:var(--mute)}
+  .key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:8px;border:1px solid var(--coral-line);background:var(--coral-soft)}
+  section.s{border-top:1px solid var(--rule)}
+  section.s>.wrap{padding-top:72px;padding-bottom:76px}
+  h2{margin:0;max-width:22em;font:650 clamp(30px,3.4vw,44px)/1.08 var(--sans);letter-spacing:-.025em}
+  .lede{margin:14px 0 0;max-width:40em;color:var(--mute)}
+  dl.where{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:36px 0 0}
+  dl.where div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--rule)}
+  dl.where dt{font:600 15.5px/1.35 var(--sans)}
+  dl.where dd{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
+  dl.where code{font-size:13.5px;color:var(--ink);background:var(--paper2);padding:1px 5px;border-radius:4px}
+  .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+  .three div{padding:20px 22px 22px;border:1px solid var(--rule);border-radius:12px;background:#fff}
+  .three h3{margin:0;font:650 20px/1.2 var(--sans)}
+  .three p{margin:10px 0 0;font-size:15.5px;line-height:1.5;color:var(--mute)}
+  .three code{font-size:13.5px;color:var(--ink)}
+  ol.how{margin:36px 0 0;padding:0;list-style:none;counter-reset:h;max-width:52em}
+  ol.how li{counter-increment:h;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:16px 0;border-top:1px solid var(--rule);font-size:18px;line-height:1.5}
+  ol.how li::before{content:counter(h);font:650 22px/1.3 var(--sans);color:var(--coral);font-variant-numeric:tabular-nums}
+  ol.how li span{color:var(--mute)}
+  ol.how code{font-size:15px}
+  footer{border-top:1px solid var(--rule)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;padding-bottom:36px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:66em}
+  .rv{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes fill{from{background-color:transparent}to{background-color:var(--coral-soft)}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{color:var(--ink);border-bottom-color:var(--coral)}
+    .btn.p:hover{background:#000}
+    .btn.s:hover{background:var(--paper2)}
+    .nm a:hover{color:var(--coral)}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,.lp{animation:none !important}.btn,.top nav a{transition:none}}
+  @media (max-width:1060px){
+    .lead{grid-template-columns:minmax(0,1fr);gap:36px}
+    .r,.h{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr)}
+    .acs,.h .acsh{display:none}
+    dl.where{grid-template-columns:minmax(0,1fr)}
+    .three{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .top nav ul{gap:20px}
+    .hero .wrap{padding-top:36px;padding-bottom:52px}
+    .sub{font-size:17.5px}
+    .stat b{font-size:40px}
+    .h{display:none}
+    .r{grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 0}
+    .bf{justify-content:flex-start}
+    .c{white-space:normal;overflow-wrap:anywhere}
+    section.s>.wrap{padding-top:52px;padding-bottom:56px}
+    dl.where div{grid-template-columns:minmax(0,1fr);gap:4px}
+    ol.how li{font-size:16.5px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/shanraisshan/claude-code-best-practice"><span>shanraisshan /</span> claude-code-best-practice</a>
+    <nav aria-label="Project"><ul>
+      <li><a href="#workflows">Workflows</a></li>
+      <li><a href="#how">How to use it</a></li>
+      <li><a href="https://github.com/shanraisshan/claude-code-best-practice">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" id="workflows" aria-labelledby="h">
+    <div class="wrap">
+      <div class="lead">
+        <div>
+          <h1 id="h" class="rv">Twelve workflows, one&nbsp;shape.</h1>
+          <p class="sub rv d1">A course in agentic engineering with Claude Code. Line up the twelve workflows it collects, and ten of them loop in the same place.</p>
+          <div class="ctas rv d2">
+            <a class="btn p" href="https://github.com/shanraisshan/claude-code-best-practice">Read the course</a>
+            <a class="btn s" href="#how">How to use it</a>
+          </div>
+        </div>
+        <div class="stats rv d2">
+          <div class="stat"><b>12</b><span>workflows in the README's table</span></div>
+          <div class="stat hot"><b>10</b><span>repeat steps in a sub-loop</span></div>
+          <div class="stat"><b>2</b><span>run straight through</span></div>
+          <p class="claim">The README's reading: every major workflow converges on <code>Research &rarr; Plan &rarr; Execute &rarr; Review &rarr; Ship</code>.</p>
+        </div>
+      </div>
+      <div class="chart" role="table" aria-label="Each workflow's steps, aligned on its first sub-loop">
+        <div class="h" role="row"><span role="columnheader">Workflow</span><span class="bfh" role="columnheader">Before the loop</span><span class="lph" role="columnheader">Sub-loop</span><span role="columnheader">After</span><span class="acsh" role="columnheader"><span>A</span><span>C</span><span>S</span></span></div>
+          <div class="r" role="row"><div class="nm" role="rowheader"><a href="https://github.com/mattpocock/skills">Matt Pocock Skills</a></div><div class="bf" role="cell"><span class="c">grill-me</span><span class="c">grill-with-docs</span><span class="c">to-spec</span><span class="c">to-tickets</span></div><div class="lp" role="cell"><span class="c l">tdd</span><span class="c l">implement</span><span class="c l">code-review</span></div><div class="af" role="cell"><span class="c">pr</span><span class="c">improve-codebase-architecture</span></div><div class="acs" role="cell"><span>0</span><span>0</span><span>40</span></div></div>
+          <div class="r" role="row"><div class="nm" role="rowheader"><a href="https://github.com/obra/superpowers">Superpowers</a></div><div class="bf" role="cell"><span class="c">brainstorming</span><span class="c">writing-plans</span><span class="c">using-git-worktrees</span><span class="c">subagent-driven-development</span></div><div class="lp" role="cell"><span class="c l">test-driven-development</span><span class="c l">requesting-code-review</span><span class="c l">receiving-code-review</span></div><div class="af" role="cell"><span class="c">finishing-a-development-branch</span></div><div class="acs" role="cell"><span>0</span><span>0</span><span>15</span></div></div>
+          <div class="r" role="row"><div class="nm" role="rowheader"><a href="https://github.com/affaan-m/everything-claude-code">Everything Claude Code</a></div><div class="bf" role="cell"><span class="c">plan</span></div><div class="lp" role="cell"><span class="c l">test</span><span class="c l">implement</span><span class="c l">review</span><span class="c l">verify</span><span class="c l">remember</span></div><div class="af" role="cell"><span class="c">improve</span></div><div class="acs" role="cell"><span>75</span><span>99</span><span>328</span></div></div>
+          <div class="r" role="row"><div class="nm" role="rowheader"><a href="https://github.com/github/spec-kit">Spec Kit</a></div><div class="bf" role="cell"><span class="c">/speckit.constitution</span><span class="c">/speckit.specify</span><span class="c">/speckit.plan</span><span class="c">/speckit.tasks</span></div><div class="lp" role="cell"><span class="c l">/speckit.implement</span><span class="c l">/speckit.converge</span></div><div class="af" role="cell"></div><div class="acs" role="cell"><span>0</span><span>9</span><span>0</span></div></div>
+          <div class="r flat" role="row"><div class="nm" role="rowheader"><a href="https://github.com/garrytan/gstack">gstack</a></div><div class="bf" role="cell"><span class="c">/office-hours</span><span class="c">/autoplan</span><span class="c">/review</span><span class="c">/qa</span><span class="c">/gstack-ship</span><span class="c">/land-and-deploy</span><span class="c">/retro</span></div><div class="lp none" role="cell"><span class="nl">no sub-loop</span></div><div class="af" role="cell"></div><div class="acs" role="cell"><span>0</span><span>0</span><span>67</span></div></div>
+          <div class="r flat" role="row"><div class="nm" role="rowheader"><a href="https://github.com/addyosmani/agent-skills">agent-skills</a></div><div class="bf" role="cell"><span class="c">/spec</span><span class="c">/plan</span><span class="c">/build</span><span class="c">/test</span><span class="c">/review</span><span class="c">/ship</span></div><div class="lp none" role="cell"><span class="nl">no sub-loop</span></div><div class="af" role="cell"></div><div class="acs" role="cell"><span>3</span><span>7</span><span>21</span></div></div>
+          <div class="r" role="row"><div class="nm" role="rowheader"><a href="https://github.com/Fission-AI/OpenSpec">OpenSpec</a></div><div class="bf" role="cell"><span class="c">openspec-explore</span><span class="c">openspec-propose</span><span class="c">openspec-apply-change</span></div><div class="lp" role="cell"><span class="c l">openspec-verify-change</span></div><div class="af" role="cell"><span class="c">openspec-archive-change</span></div><div class="acs" role="cell"><span>0</span><span>0</span><span>17</span></div></div>
+          <div class="r" role="row"><div class="nm" role="rowheader"><a href="https://github.com/gsd-build/get-shit-done">Get Shit Done</a></div><div class="bf" role="cell"><span class="c">/gsd-new-project</span><span class="c">/gsd-new-milestone</span><span class="c">/gsd-spec-phase</span><span class="c">/gsd-plan-phase</span></div><div class="lp" role="cell"><span class="c l">/gsd-execute-phase</span><span class="c l">/gsd-verify-work</span></div><div class="af" role="cell"><span class="c">/gsd-complete-milestone</span><span class="c">/gsd-ship</span></div><div class="acs" role="cell"><span>33</span><span>85</span><span>0</span></div></div>
+          <div class="r" role="row"><div class="nm" role="rowheader"><a href="https://github.com/bmad-code-org/BMAD-METHOD">BMAD-METHOD</a></div><div class="bf" role="cell"><span class="c">bmad-brainstorming</span><span class="c">bmad-facilitate</span><span class="c">bmad-build</span></div><div class="lp" role="cell"><span class="c l">bmad-code-review</span><span class="c l">bmad-qa-generate-e2e-tests</span></div><div class="af" role="cell"><span class="c">bmad-retrospective</span></div><div class="acs" role="cell"><span>11</span><span>0</span><span>32</span></div></div>
+          <div class="r" role="row"><div class="nm" role="rowheader"><a href="https://github.com/Yeachan-Heo/oh-my-claudecode">oh-my-claudecode</a></div><div class="bf" role="cell"><span class="c">omc-setup</span><span class="c">ralplan</span><span class="c">team-exec</span></div><div class="lp" role="cell"><span class="c l">executor</span><span class="c l">critic</span><span class="c l">code-reviewer</span></div><div class="af" role="cell"><span class="c">team-verify</span><span class="c l">team-fix</span><span class="c">autopilot</span></div><div class="acs" role="cell"><span>19</span><span>21</span><span>85</span></div></div>
+          <div class="r" role="row"><div class="nm" role="rowheader"><a href="https://github.com/EveryInc/compound-engineering-plugin">Compound Engineering</a></div><div class="bf" role="cell"><span class="c">/ce-brainstorm</span><span class="c">/ce-plan</span><span class="c">/ce-work</span></div><div class="lp" role="cell"><span class="c l">/ce-simplify-code</span><span class="c l">/ce-code-review</span><span class="c l">/ce-commit</span></div><div class="af" role="cell"><span class="c">/ce-compound</span></div><div class="acs" role="cell"><span>0</span><span>1</span><span>40</span></div></div>
+          <div class="r" role="row"><div class="nm" role="rowheader"><a href="https://github.com/humanlayer/humanlayer">HumanLayer</a></div><div class="bf" role="cell"><span class="c">grind-research</span><span class="c">grind-design-discussion</span><span class="c">codebase-design</span></div><div class="lp" role="cell"><span class="c l">subagent-orchestrator</span><span class="c l">test-it-locally</span></div><div class="af" role="cell"><span class="c">bump-version</span></div><div class="acs" role="cell"><span>0</span><span>0</span><span>29</span></div></div>
+        </div>
+      <div class="key" aria-hidden="true"><span><i></i>Steps the README tags as a sub-loop: they repeat per task, per story, or until a check passes</span><span>A, C, S: agents, commands and skills each workflow ships</span></div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="where-h">
+    <div class="wrap">
+      <h2 id="where-h">Learn the primitives, then assemble your own.</h2>
+      <p class="lede">The course starts from where Claude Code keeps each piece.</p>
+      <dl class="where">
+        <div><dt>Subagents</dt><dd><code>.claude/agents/&lt;name&gt;.md</code></dd></div>
+        <div><dt>Commands</dt><dd><code>.claude/commands/&lt;name&gt;.md</code></dd></div>
+        <div><dt>Skills</dt><dd><code>.claude/skills/&lt;name&gt;/SKILL.md</code></dd></div>
+        <div><dt>Hooks</dt><dd><code>.claude/hooks/</code></dd></div>
+        <div><dt>MCP servers</dt><dd><code>.claude/settings.json</code>, <code>.mcp.json</code></dd></div>
+        <div><dt>Memory</dt><dd><code>CLAUDE.md</code>, <code>.claude/rules/</code>, <code>~/.claude/rules/</code></dd></div>
+        <div><dt>Sessions</dt><dd><code>--resume</code>, <code>--continue</code>, <code>/resume</code>, <code>/branch</code></dd></div>
+        <div><dt>Context window</dt><dd><code>/compact</code>, <code>/clear</code>, <code>/context</code></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="cross-h">
+    <div class="wrap">
+      <h2 id="cross-h">Three ways to bring another model in.</h2>
+      <p class="lede">Codex, Gemini, GPT, Kimi, DeepSeek or a local model, working alongside Claude Code.</p>
+      <div class="three">
+        <div><h3>Plugin</h3><p>Another model's CLI runs inside Claude Code, with slash commands like <code>/codex:review</code>.</p></div>
+        <div><h3>MCP</h3><p>Claude Code calls another model as a tool, through the Model Context Protocol.</p></div>
+        <div><h3>Router</h3><p>Claude Code's API endpoint is swapped to a different provider.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">Read it as a course.</h2>
+      <ol class="how">
+        <li><span><strong>Reference first.</strong> Read the repository as a course, not as a workflow or a skill. You run things later.</span></li>
+        <li><span><strong>Don't use Claude as a chatbot.</strong> Learn agents, commands, skills and hooks, and assemble them into your own workflow.</span></li>
+        <li><span><strong>Run <code>/weather-orchestrator</code></strong> to see a complete command, agent and skill flow, then use it as a template.</span></li>
+        <li><span><strong>Point Claude at the tips</strong> in your own project and ask it to suggest edits, especially to your <code>CLAUDE.md</code>. Every tip is sourced from the Claude team or the community.</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Workflow steps, sub-loops and agent, command and skill counts from the README's development workflows table, read December 16, 2026; the README marks sub-loop steps with yellow tags. MIT.</p>
+    <p><a href="https://github.com/shanraisshan/claude-code-best-practice">github.com/shanraisshan/claude-code-best-practice</a></p>
+  </div>
+</footer>
+</body>
+</html>

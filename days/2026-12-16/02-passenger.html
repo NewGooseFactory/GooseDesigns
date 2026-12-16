@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passenger: step back from any stop (concept)</title>
+<meta name="description" content="Concept landing page for Passenger, the free and open-source IDE for C# and .NET with a recording debugger, Hot Reload, a profiler, and an MCP server for coding agents.">
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#11151a; --panel2:#161b21; --ink:#e8ecf1; --mute:#a0a9b5; --dim:#7d8794; --line:#232a32; --line2:#1b2128;
+    --cyan:#4fd6ff; --cyan-ink:#04212b; --cyan-soft:rgba(79,214,255,.12);
+    --sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --text:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:62px}
+  .brand{font:700 16px/1 var(--sans);letter-spacing:-.01em;text-decoration:none}
+  .brand span{color:var(--dim);font-weight:400}
+  .top nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+  .top nav a{font:500 14.5px/1 var(--text);text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,6.4fr);gap:52px;align-items:center;padding-top:64px;padding-bottom:80px}
+  .kick{margin:0 0 18px;font:500 14px/1.4 var(--mono);color:var(--mute)}
+  .kick b{color:var(--cyan);font-weight:600}
+  h1{margin:0;font:700 clamp(46px,5.4vw,72px)/1 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:28em;font-size:19px;line-height:1.55;color:var(--mute)}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font:600 15px/1 var(--text);text-decoration:none;white-space:nowrap;transition:transform 140ms var(--ease),background-color 160ms var(--ease),border-color 160ms var(--ease)}
+  .btn.p{background:var(--cyan);color:var(--cyan-ink)}
+  .btn.s{border:1px solid var(--line);color:var(--ink)}
+  .btn:active{transform:scale(.97)}
+  .free{margin:18px 0 0;font-size:14.5px;color:var(--dim)}
+  .ide{margin:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+  .ide-h{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font:500 13px/1.3 var(--mono);color:var(--mute)}
+  .ide-h b{color:var(--ink);font-weight:600}
+  .ide-h .st{color:var(--cyan)}
+  ol.code{margin:0;padding:12px 0;list-style:none;font:500 13.5px/1.85 var(--mono)}
+  ol.code li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:0 14px 0 0;white-space:pre}
+  ol.code .ln{color:var(--dim);text-align:right;padding-right:4px}
+  ol.code .v{font:500 12.5px/1.85 var(--mono);color:var(--mute);padding-left:12px}
+  ol.code li.stop{background:var(--cyan-soft);box-shadow:inset 3px 0 0 var(--cyan)}
+  ol.code li.stop .v,ol.code li.stop .ln{color:var(--cyan)}
+  ol.code li.ahead{color:var(--dim)}
+  ol.code li.ahead .v{color:var(--dim);font-style:italic}
+  ol.code .k{color:#c3cbd6}
+  .tl{border-top:1px solid var(--line);padding:12px 14px 14px;background:var(--panel2)}
+  .tl-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font:600 12.5px/1.3 var(--text);color:var(--mute)}
+  .tl-h .ctrl{display:flex;gap:6px}
+  .tl-h .ctrl span{padding:3px 8px;border:1px solid var(--line);border-radius:5px;font:500 12px/1.4 var(--mono);color:var(--ink)}
+  .tl-h .ctrl span.on{border-color:var(--cyan);color:var(--cyan)}
+  ol.calls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+  ol.calls li{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font:500 12.5px/1.4 var(--mono);color:var(--ink);animation:back 420ms var(--ease) both}
+  ol.calls li span{display:block;margin-top:2px;color:var(--mute);font-size:12px;overflow-wrap:anywhere}
+  ol.calls li.now{border-color:var(--cyan)}
+  ol.calls li.now span{color:var(--cyan)}
+  ol.calls li:nth-child(1){animation-delay:420ms}
+  ol.calls li:nth-child(2){animation-delay:320ms}
+  ol.calls li:nth-child(3){animation-delay:220ms}
+  ol.calls li:nth-child(4){animation-delay:120ms}
+  .ide figcaption{padding:10px 14px 12px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--dim)}
+  section.s{border-top:1px solid var(--line)}
+  section.s>.wrap{padding-top:76px;padding-bottom:80px}
+  h2{margin:0;max-width:22em;font:700 clamp(30px,3.4vw,44px)/1.08 var(--sans);letter-spacing:-.025em}
+  .lede{margin:14px 0 0;max-width:40em;color:var(--mute)}
+  .cost{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:36px;padding:24px 28px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+  .cost b{font:700 54px/1 var(--sans);letter-spacing:-.03em;color:var(--cyan);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cost b small{font-size:.42em;letter-spacing:0;margin-left:6px;color:var(--mute);font-weight:600}
+  .cost p{margin:0;font-size:16.5px;color:var(--mute)}
+  .cost p strong{color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .cell{padding:20px 20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cell h3{margin:0;font:650 17px/1.3 var(--sans)}
+  .cell p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--mute)}
+  .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+  .mode{padding:24px 26px;border:1px solid var(--line);border-radius:10px}
+  .mode.att{border-color:rgba(79,214,255,.45)}
+  .mode code.f{display:inline-block;padding:4px 10px;border-radius:5px;background:var(--panel2);font-size:15px;color:var(--ink)}
+  .mode.att code.f{color:var(--cyan)}
+  .mode h3{margin:14px 0 0;font:650 20px/1.25 var(--sans)}
+  .mode p{margin:10px 0 0;font-size:15.5px;line-height:1.55;color:var(--mute)}
+  .mode ul{margin:12px 0 0;padding:0;list-style:none}
+  .mode li{padding:8px 0;border-top:1px solid var(--line2);font-size:15px;color:var(--mute)}
+  .mode li strong{color:var(--ink);font-weight:600}
+  .viewport{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+  .viewport pre{margin:0;padding:18px 20px;font-size:14px;line-height:1.8;color:var(--ink)}
+  .viewport .c{color:var(--dim)}
+  .agents{margin:14px 0 0;font-size:15px;color:var(--mute)}
+  .inst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+  .inst div{padding-top:14px;border-top:1px solid var(--ink)}
+  .inst h3{margin:0;font:650 18px/1.3 var(--sans)}
+  .inst code{display:inline-block;margin-top:10px;font-size:14px;color:var(--cyan)}
+  .inst p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+  .keys{margin:28px 0 0;font-size:16px;color:var(--mute)}
+  footer{border-top:1px solid var(--line)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;padding-bottom:36px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:66em}
+  .rv{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes back{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{color:var(--ink);border-bottom-color:var(--cyan)}
+    .btn.p:hover{background:#7be1ff}
+    .btn.s:hover{border-color:#3a4450}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,ol.calls li{animation:none !important}.btn,.top nav a{transition:none}}
+  @media (max-width:1060px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:44px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .modes,.inst{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .top nav ul{gap:20px}
+    .hero .wrap{padding-top:40px;padding-bottom:52px}
+    .sub{font-size:17.5px}
+    .ide-scroll{overflow-x:auto}
+    ol.code{min-width:620px;font-size:13px}
+    ol.calls{grid-template-columns:repeat(2,minmax(0,1fr))}
+    section.s>.wrap{padding-top:52px;padding-bottom:56px}
+    .cost{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px}
+    .grid{grid-template-columns:minmax(0,1fr)}
+    .viewport pre{font-size:12.5px;padding:14px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://passenger-ide.net">Passenger <span>/ the free IDE for C# and .NET</span></a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://passenger-ide.net/#download">Download</a></li>
+      <li><a href="#agents">Agents</a></li>
+      <li><a href="https://github.com/Zaneris/passenger">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="h">
+    <div class="wrap">
+      <div>
+        <p class="kick rv"><b>&#9664;</b> Step back debugging, on from the first session</p>
+        <h1 id="h" class="rv d1">Step back from any&nbsp;stop.</h1>
+        <p class="sub rv d2">Every program you debug in Passenger records as it runs. At any stop, an unhandled exception included, walk back through the calls that led there, with their values.</p>
+        <div class="ctas rv d3">
+          <a class="btn p" href="https://passenger-ide.net/#download">Download Passenger</a>
+          <a class="btn s" href="https://github.com/Zaneris/passenger">View the source</a>
+        </div>
+        <p class="free rv d3">Free and open source under MIT. No account, no license key, no telemetry.</p>
+      </div>
+      <figure class="ide rv d2" aria-labelledby="ide-cap">
+        <div class="ide-h"><span><b>Checkout.cs</b></span><span class="st">Stopped: exception</span></div>
+        <div class="ide-scroll table-scroll">
+          <ol class="code" aria-label="Illustrative code at a stop">
+            <li><span class="ln">14</span><span><span class="k">decimal</span> Total(Order order)</span><span class="v"></span></li>
+            <li><span class="ln">15</span><span>{</span><span class="v"></span></li>
+            <li><span class="ln">16</span><span>    <span class="k">var</span> lines = order.Lines.Where(l =&gt; l.Qty &gt; 0);</span><span class="v">3 items</span></li>
+            <li><span class="ln">17</span><span>    <span class="k">var</span> subtotal = lines.Sum(l =&gt; l.Price * l.Qty);</span><span class="v">129.50</span></li>
+            <li class="stop"><span class="ln">18</span><span>    <span class="k">var</span> discount = Discounts.For(order.Customer);</span><span class="v">throws</span></li>
+            <li class="ahead"><span class="ln">19</span><span>    <span class="k">return</span> subtotal - discount;</span><span class="v">won't run</span></li>
+            <li class="ahead"><span class="ln">20</span><span>}</span><span class="v"></span></li>
+          </ol>
+        </div>
+        <div class="tl">
+          <div class="tl-h"><span>Calls that led here</span><span class="ctrl" aria-hidden="true"><span class="on">&#9664; Step Back</span><span>Step Forward &#9654;</span></span></div>
+          <ol class="calls">
+            <li>Cart.Checkout()<span>called Total(order)</span></li>
+            <li>Lines.Where(...)<span>returned 3 items</span></li>
+            <li>Lines.Sum(...)<span>returned 129.50</span></li>
+            <li class="now">Discounts.For(...)<span>threw KeyNotFound<wbr>Exception</span></li>
+          </ol>
+        </div>
+        <figcaption id="ide-cap">Illustrative program and values. What the README says a stop shows: the calls that led there with their values, and the code ahead grayed because it won't run.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="cost-h">
+    <div class="wrap">
+      <h2 id="cost-h">Recording is on by default. Here is what it costs.</h2>
+      <div class="cost">
+        <b>~0.27<small>&micro;s</small></b>
+        <p><strong>About 0.27 microseconds a recorded call,</strong> by the README's measure. The recorder runs inside your program and stops nothing, and Settings turns it off where even that counts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="built-h">
+    <div class="wrap">
+      <h2 id="built-h">Built in, not bought.</h2>
+      <p class="lede">Tools like these usually come in paid IDEs or add-ons. In Passenger they are part of the IDE, for work and personal projects alike.</p>
+      <div class="grid">
+        <div class="cell"><h3>Hot Reload debugging</h3><p>Edits go into the running program, with Smart Step Into and snapshot points that don't stop it.</p></div>
+        <div class="cell"><h3>CPU and memory</h3><p>Call trees, flame graphs, and heap snapshots compared.</p></div>
+        <div class="cell"><h3>DB Deck</h3><p>SQLite, PostgreSQL, SQL Server, MongoDB, Redis and more, queried with completion from the live schema.</p></div>
+        <div class="cell"><h3>Designers and XAML</h3><p>Previews for Avalonia, WPF and .NET MAUI as you type, and the running app's Live Visual Tree.</p></div>
+        <div class="cell"><h3>Coverage, continuously</h3><p>Lines and branches marked in the gutter, and the tests your edit reaches rerun as you save.</p></div>
+        <div class="cell"><h3>Containers and Aspire</h3><p>Every .NET service of a compose file or an AppHost, debugged and profiled where it runs.</p></div>
+        <div class="cell"><h3>Failed tests, pictured</h3><p>A failed Avalonia headless test carries a picture of each window as it was.</p></div>
+        <div class="cell"><h3>Godot 4</h3><p>The game run, debugged, profiled and Hot Reloaded, in C# and GDScript.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="agents" aria-labelledby="agents-h">
+    <div class="wrap">
+      <h2 id="agents-h">Your agent works through the IDE, not just your files.</h2>
+      <p class="lede">Claude Code, Codex, GitHub Copilot, Antigravity or any MCP agent builds, tests, sets breakpoints, steps, profiles a run, and tries the app it builds. Two flags decide how it gets in.</p>
+      <div class="modes">
+        <div class="mode att"><code class="f">--mcp-attach</code><h3>Joins the window you have open.</h3><p>Its breakpoints and stops show in your editor, and its runs in your Run window.</p><ul><li><strong>Asks before it lets an agent in:</strong> Allow, Don't allow, or Always for this folder.</li><li><strong>Asks again before each tool that changes anything,</strong> once or for the session.</li><li><strong>Unanswered after two minutes,</strong> the agent hears that nobody answered.</li></ul></div>
+        <div class="mode"><code class="f">--mcp FOLDER</code><h3>Starts a Passenger of its own.</h3><p>No window, over a folder or solution, for work the agent does alone.</p><ul><li><strong>Asks nothing,</strong> so it suits an agent you leave to work while you are away.</li></ul></div>
+      </div>
+      <div class="viewport"><pre><code><span class="c"># add it for yourself in Claude Code (macOS path shown)</span>
+claude mcp add passenger -- /Applications/Passenger.app/Contents/MacOS/Passenger --mcp-attach</code></pre></div>
+      <p class="agents">Passenger finds the agents installed on your computer and offers once to connect them in one click, showing exactly what it changes first.</p>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="inst-h">
+    <div class="wrap">
+      <h2 id="inst-h">Windows, macOS and Linux.</h2>
+      <div class="inst">
+        <div><h3>Windows</h3><code>winget install PassengerIDE.Passenger</code><p>Or the x64 and Arm64 installer, no administrator needed.</p></div>
+        <div><h3>macOS</h3><code>brew install passenger-ide</code><p>Or the disk image, native on Apple Silicon and Intel.</p></div>
+        <div><h3>Linux</h3><code>./install.sh</code><p>From the x64 or Arm64 archive, for you alone or with --system.</p></div>
+      </div>
+      <p class="keys">Coming from Visual Studio? Its keys are the default, and VS Code's and IntelliJ IDEA's are a setting away.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Features, flags, costs and install steps from the Passenger README, read December 16, 2026. Built on .NET 11. Latest release v0.5.7. MIT.</p>
+    <p><a href="https://github.com/Zaneris/passenger">github.com/Zaneris/passenger</a></p>
+  </div>
+</footer>
+</body>
+</html>
