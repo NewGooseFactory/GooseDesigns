@@ -30,4 +30,3 @@
 - **Idea tested:** Draw Trivy's command grammar as a patch panel, targets on one side and scanners on the other, with the README's own example cabled in magenta
 - **Verdict:** Cabling the README's example makes the grammar obvious before anyone reads the syntax line
 - [live .html](./03-trivy.html) · [repo on GitHub](https://github.com/aquasecurity/trivy)
-
