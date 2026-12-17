@@ -1,9 +1,10 @@
 ﻿# Style — ledger
 
-8 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+9 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-17](../days/2026-12-17/) | [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) | delta-green | Lead with the eval as a two-column ledger, without the skill and with it, so the case for skills is the gap between the columns rather than an adjective | Printing the without-skill column turns a pass rate into a reason to install | [png](../days/2026-12-17/01-gemini-skills.png) |
 | [2026-10-12](../days/2026-10-12/) | [boykopovar/AnyPS5](https://github.com/boykopovar/AnyPS5) | close-green | Read the same progress file on two days and set it as a ledger, with the growing denominator on its own row beside the headline percentage | Two dated columns tell a truer story than one percentage, because the libraries that slipped did so when more of them was found | [png](../days/2026-10-12/01-anyps5.png) |
 | [2026-10-05](../days/2026-10-05/) | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | fork-oxblood | Print the fork register of the port as the hero, so its divergences from upstream read as a ledger rather than a changelog | A register beats a changelog for a port, because the reader sees what was changed on purpose, with a reason, before anything else | [png](../days/2026-10-05/02-pstack.png) |
 | [2026-09-27](../days/2026-09-27/) | [openbao/openbao](https://github.com/openbao/openbao) | seal-green | Give every secret a row with an expiry column, so the lease is a property of the record rather than a paragraph about it | An at-expiry column forces the page to answer a question a feature list never asks | [png](../days/2026-09-27/02-openbao.png) |

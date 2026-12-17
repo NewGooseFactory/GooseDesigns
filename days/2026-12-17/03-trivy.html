@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivy: pick a target, patch in the scanners (concept)</title>
+<meta name="description" content="Concept landing page for Trivy, the security scanner with five kinds of targets and five scanners joined by one command grammar.">
+<style>
+  :root{
+    --page:#f1f1ee; --ink:#1c1d20; --mute:#55575d; --faint:#686a70; --rule:#d6d6d1;
+    --rack:#24262b; --rack2:#2d3036; --silk:#ecebe7; --silk2:#b9bbc0; --jack:#111215;
+    --mag:#c2185b; --mag-ink:#ffffff; --mag-soft:#f8e1ea;
+    --sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --text:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--ink)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:62px}
+  .brand{font:700 16px/1 var(--sans);text-decoration:none}
+  .brand span{color:var(--mute);font-weight:400}
+  .top nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+  .top nav a{font:500 14.5px/1 var(--text);text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,6.6fr);gap:52px;align-items:center;padding-top:60px;padding-bottom:78px}
+  .kick{margin:0 0 18px;font:600 14px/1.4 var(--text);color:var(--mute)}
+  h1{margin:0;font:700 clamp(46px,5.4vw,72px)/1 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:27em;font-size:19px;line-height:1.55;color:var(--mute)}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font:600 15px/1 var(--text);text-decoration:none;white-space:nowrap;transition:transform 140ms var(--ease),background-color 160ms var(--ease)}
+  .btn.p{background:var(--mag);color:var(--mag-ink)}
+  .btn.s{border:1px solid var(--ink);color:var(--ink)}
+  .btn:active{transform:scale(.97)}
+  .rack{margin:0;padding:18px 18px 16px;border-radius:10px;background:var(--rack);box-shadow:0 1px 0 #000,0 24px 40px -28px rgba(0,0,0,.5);color:var(--silk)}
+  .rack-h{display:flex;justify-content:space-between;gap:12px;padding:0 6px 10px;border-bottom:1px solid #3a3d44;font:600 12.5px/1.3 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--silk2)}
+  .rack-h b{color:var(--silk);font-weight:600}
+  svg.bay{display:block;width:100%;height:auto;margin-top:6px}
+  svg.bay text{fill:currentColor;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+  svg.bay .lab{color:var(--silk);font-size:15px;font-weight:600}
+  svg.bay .sub2{color:var(--silk2);font-size:12.5px;font-family:"Cascadia Mono",Consolas,monospace}
+  svg.bay .col{color:var(--silk2);font-size:11.5px;font-weight:600;letter-spacing:.14em}
+  svg.bay .ring{fill:var(--jack);stroke:#5d616a;stroke-width:2}
+  svg.bay .ring.on{stroke:var(--mag);stroke-width:3}
+  svg.bay .hole{fill:#000}
+  svg.bay .cable{fill:none;stroke:var(--mag);stroke-width:5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:patch 900ms var(--ease) both}
+  svg.bay .cable.c2{animation-delay:150ms}
+  svg.bay .cable.c3{animation-delay:300ms}
+  .rack figcaption{margin-top:10px;padding:10px 6px 0;border-top:1px solid #3a3d44;font-size:13.5px;line-height:1.5;color:var(--silk2)}
+  .rack figcaption code{color:var(--silk);font-size:13px}
+  section.s{border-top:1px solid var(--ink)}
+  section.s>.wrap{padding-top:72px;padding-bottom:76px}
+  h2{margin:0;max-width:22em;font:700 clamp(30px,3.4vw,44px)/1.08 var(--sans);letter-spacing:-.025em}
+  .lede{margin:14px 0 0;max-width:40em;color:var(--mute)}
+  .grammar{margin:34px 0 0;padding:22px 24px;border-radius:10px;background:#fff;border:1px solid var(--rule);font:600 clamp(17px,2vw,24px)/1.5 var(--mono);overflow-wrap:anywhere}
+  .grammar .t{color:var(--mag)}
+  .grammar .o{color:var(--faint);font-weight:500}
+  table.ex{width:100%;margin-top:24px;border-collapse:collapse;border-top:2px solid var(--ink)}
+  .ex th,.ex td{padding:14px 18px 14px 0;text-align:left;vertical-align:baseline;border-bottom:1px solid var(--rule)}
+  .ex thead th{font:600 12.5px/1.3 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .ex td{font:500 15px/1.4 var(--mono)}
+  .ex td.t{color:var(--mag);font-weight:700}
+  .ex td.n{font:400 15px/1.45 var(--text);color:var(--mute)}
+  .get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px}
+  .get div{padding:18px 20px 20px;border-radius:10px;background:#fff;border:1px solid var(--rule)}
+  .get h3{margin:0;font:700 17px/1.3 var(--sans)}
+  .get code{display:inline-block;margin-top:10px;font-size:14px;color:var(--ink);background:var(--page);padding:3px 8px;border-radius:5px;overflow-wrap:anywhere}
+  .get p{margin:10px 0 0;font-size:15px;color:var(--mute)}
+  ul.eco{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+  ul.eco li a{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--ink);font:600 14.5px/1.2 var(--text);text-decoration:none}
+  .canary{margin-top:28px;padding:16px 20px;border-left:3px solid var(--mag);background:var(--mag-soft);font-size:16px}
+  footer{border-top:1px solid var(--ink)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;padding-bottom:36px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:66em}
+  .rv{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes patch{to{stroke-dashoffset:0}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{color:var(--ink);border-bottom-color:var(--mag)}
+    .btn.p:hover{background:#a3134c}
+    .btn.s:hover{background:#fff}
+    ul.eco li a:hover{background:#fff}
+  }
+  @media (prefers-reduced-motion:reduce){.rv{animation:none !important}svg.bay .cable{animation:none;stroke-dashoffset:0}.btn,.top nav a{transition:none}}
+  @media (max-width:1060px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:44px}
+    .get{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .top nav ul{gap:20px}
+    .hero .wrap{padding-top:40px;padding-bottom:52px}
+    .sub{font-size:17.5px}
+    .rack{padding:12px}
+    section.s>.wrap{padding-top:52px;padding-bottom:56px}
+    .ex thead{display:none}
+    .ex,.ex tbody,.ex tr,.ex td{display:block;width:100%}
+    .ex tr{padding:10px 0;border-bottom:1px solid var(--rule)}
+    .ex td{border:0;padding:2px 0}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/aquasecurity/trivy"><span>aquasecurity /</span> trivy</a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://trivy.dev/docs/latest/">Docs</a></li>
+      <li><a href="#grammar">Grammar</a></li>
+      <li><a href="https://github.com/aquasecurity/trivy">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="h">
+    <div class="wrap">
+      <div>
+        <p class="kick rv">Open-source security scanner, pronounced like trigger and envy</p>
+        <h1 id="h" class="rv d1">Pick a target. Patch in the scanners.</h1>
+        <p class="sub rv d2">Trivy has scanners that look for security issues, and targets where it can find them. One command grammar connects the two.</p>
+        <div class="ctas rv d3">
+          <a class="btn p" href="https://trivy.dev/docs/latest/getting-started/installation/">Get Trivy</a>
+          <a class="btn s" href="#grammar">Read the grammar</a>
+        </div>
+      </div>
+      <figure class="rack rv d1" aria-labelledby="rack-cap">
+        <div class="rack-h"><span>Patch panel</span><b>trivy fs</b></div>
+        <svg class="bay" viewBox="0 0 640 380" role="img" aria-label="Five targets on the left: container image, filesystem, git repository, virtual machine image and Kubernetes. Five scanners on the right: SBOM, vulnerabilities, misconfigurations, secrets and licenses. The filesystem target is patched to vulnerabilities, misconfigurations and secrets.">
+          <text class="col" x="40" y="26">TARGETS</text>
+          <text class="col" x="600" y="26" text-anchor="end">SCANNERS</text>
+          <g>
+            <text class="lab" x="40" y="76">Container image</text><text class="sub2" x="40" y="94">image</text>
+            <text class="lab" x="40" y="142">Filesystem</text><text class="sub2" x="40" y="160">fs</text>
+            <text class="lab" x="40" y="208">Git repository</text><text class="sub2" x="40" y="226">repo</text>
+            <text class="lab" x="40" y="274">VM image</text><text class="sub2" x="40" y="292">vm</text>
+            <text class="lab" x="40" y="340">Kubernetes</text><text class="sub2" x="40" y="358">k8s</text>
+          </g>
+          <g>
+            <circle class="ring" cx="200" cy="84" r="13"/><circle class="hole" cx="200" cy="84" r="5"/>
+            <circle class="ring on" cx="200" cy="150" r="13"/><circle class="hole" cx="200" cy="150" r="5"/>
+            <circle class="ring" cx="200" cy="216" r="13"/><circle class="hole" cx="200" cy="216" r="5"/>
+            <circle class="ring" cx="200" cy="282" r="13"/><circle class="hole" cx="200" cy="282" r="5"/>
+            <circle class="ring" cx="200" cy="348" r="13"/><circle class="hole" cx="200" cy="348" r="5"/>
+          </g>
+          <g>
+            <circle class="ring" cx="440" cy="84" r="13"/><circle class="hole" cx="440" cy="84" r="5"/>
+            <circle class="ring on" cx="440" cy="150" r="13"/><circle class="hole" cx="440" cy="150" r="5"/>
+            <circle class="ring on" cx="440" cy="216" r="13"/><circle class="hole" cx="440" cy="216" r="5"/>
+            <circle class="ring on" cx="440" cy="282" r="13"/><circle class="hole" cx="440" cy="282" r="5"/>
+            <circle class="ring" cx="440" cy="348" r="13"/><circle class="hole" cx="440" cy="348" r="5"/>
+          </g>
+          <g>
+            <text class="lab" x="600" y="80" text-anchor="end">SBOM</text><text class="sub2" x="600" y="98" text-anchor="end">packages in use</text>
+            <text class="lab" x="600" y="146" text-anchor="end">Vulnerabilities</text><text class="sub2" x="600" y="164" text-anchor="end">vuln</text>
+            <text class="lab" x="600" y="212" text-anchor="end">Misconfigurations</text><text class="sub2" x="600" y="230" text-anchor="end">misconfig</text>
+            <text class="lab" x="600" y="278" text-anchor="end">Secrets</text><text class="sub2" x="600" y="296" text-anchor="end">secret</text>
+            <text class="lab" x="600" y="344" text-anchor="end">Licenses</text><text class="sub2" x="600" y="362" text-anchor="end">software licenses</text>
+          </g>
+          <path class="cable" d="M213 150 C 300 196, 352 196, 427 150"/>
+          <path class="cable c2" d="M213 152 C 300 250, 350 250, 427 216"/>
+          <path class="cable c3" d="M212 154 C 290 320, 360 320, 428 282"/>
+        </svg>
+        <figcaption id="rack-cap">Patched as the README's example: <code>trivy fs --scanners vuln,secret,misconfig myproject/</code>. Drawn, not a screenshot.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" id="grammar" aria-labelledby="gr-h">
+    <div class="wrap">
+      <h2 id="gr-h">One grammar for every target.</h2>
+      <p class="lede">Name the target, optionally choose scanners, then give it something to scan. For container images, vulnerability and secret scanning are on by default, per the docs.</p>
+      <p class="grammar">trivy <span class="t">&lt;target&gt;</span> <span class="o">[--scanners &lt;scanner1,scanner2&gt;]</span> &lt;subject&gt;</p>
+      <table class="ex">
+        <thead><tr><th scope="col">Target</th><th scope="col">Scanners</th><th scope="col">Subject</th><th scope="col">From the README</th></tr></thead>
+        <tbody>
+          <tr><td class="t">image</td><td>default</td><td>python:3.4-alpine</td><td class="n">Scan a container image.</td></tr>
+          <tr><td class="t">fs</td><td>--scanners vuln,secret,misconfig</td><td>myproject/</td><td class="n">Scan a project folder for three kinds of issue.</td></tr>
+          <tr><td class="t">k8s</td><td>--report summary</td><td>cluster</td><td class="n">Summarize a whole cluster.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="get-h">
+    <div class="wrap">
+      <h2 id="get-h">Get it, then wire it in.</h2>
+      <div class="get">
+        <div><h3>Homebrew</h3><code>brew install trivy</code><p>One of the common channels the README lists.</p></div>
+        <div><h3>Docker</h3><code>docker run aquasec/trivy</code><p>No install on the host.</p></div>
+        <div><h3>Binary</h3><code>releases/latest</code><p>Download from the GitHub releases page.</p></div>
+      </div>
+      <ul class="eco" aria-label="Integrations">
+        <li><a href="https://github.com/aquasecurity/trivy-action">GitHub Actions</a></li>
+        <li><a href="https://github.com/aquasecurity/trivy-operator">Kubernetes operator</a></li>
+        <li><a href="https://github.com/aquasecurity/trivy-vscode-extension">VS Code plugin</a></li>
+      </ul>
+      <p class="canary"><strong>Canary builds</strong> are generated with every push to main. They might have critical bugs, so they are not recommended for production.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Targets, scanners, grammar, examples and install channels from the Trivy README; the default scanners for container images from the docs; read December 17, 2026. Latest release v0.77.0. Apache-2.0. An Aqua Security open source project.</p>
+    <p><a href="https://github.com/aquasecurity/trivy">github.com/aquasecurity/trivy</a></p>
+  </div>
+</footer>
+</body>
+</html>

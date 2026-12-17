@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini API skills: a model is trained once (concept)</title>
+<meta name="description" content="Concept landing page for google-gemini/gemini-skills: agent skills that give coding agents current Gemini models, SDKs and docs, with the eval that measured them.">
+<style>
+  :root{
+    --paper:#f3f5ec; --sheet:#fbfcf7; --ink:#1a1f1a; --mute:#525a51; --faint:#646c62; --rule:#c9d6bf; --rule2:#dfe7d8;
+    --green:#1d6a38; --green-soft:#dcebdc;
+    --serif:"Cambria","Georgia",serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--green);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--ink)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:62px}
+  .brand{font:600 15.5px/1 var(--sans);text-decoration:none}
+  .brand span{color:var(--mute);font-weight:400}
+  .top nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+  .top nav a{font:500 14.5px/1 var(--sans);text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:80px}
+  h1{margin:0;font:700 clamp(44px,5vw,66px)/1.04 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:29em;font-size:19px;line-height:1.55;color:var(--mute)}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--ink);font:600 15px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform 140ms var(--ease),background-color 160ms var(--ease)}
+  .btn.p{background:var(--ink);color:var(--sheet)}
+  .btn.s{color:var(--ink)}
+  .btn:active{transform:scale(.97)}
+  .ledger{margin:0;background:var(--sheet);border:1px solid var(--ink);box-shadow:0 1px 0 var(--rule)}
+  .lg-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 20px 12px;border-bottom:3px double var(--ink)}
+  .lg-h b{font:700 17px/1.3 var(--serif)}
+  .lg-h span{font-size:13.5px;color:var(--faint)}
+  table.lg{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .lg th,.lg td{padding:12px 20px;text-align:right;border-bottom:1px solid var(--rule)}
+  .lg th:first-child,.lg td:first-child{text-align:left}
+  .lg thead th{font:600 12.5px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);background:#f6f8f1}
+  .lg td.m{font:600 16px/1.3 var(--sans);white-space:nowrap}
+  .lg td.b{color:var(--mute);font:500 17px/1.3 var(--sans);border-left:1px solid var(--rule)}
+  .lg td.a{font:700 30px/1 var(--serif);color:var(--green);border-left:3px double var(--rule)}
+  .lg td.d{width:34%;border-left:1px solid var(--rule)}
+  .bar{position:relative;height:18px;margin-top:2px}
+  .bar::before{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:var(--rule)}
+  .bar i{position:absolute;top:8px;height:2px;background:var(--green);transform-origin:left center;animation:grow 800ms var(--ease) 200ms both}
+  .bar b,.bar em{position:absolute;top:4px;width:10px;height:10px;border-radius:50%;margin-left:-5px}
+  .bar b{background:var(--sheet);border:2px solid var(--mute)}
+  .bar em{background:var(--green)}
+  .dv{display:block;font:600 13px/1.2 var(--sans);color:var(--green);margin-top:4px}
+  .lg tfoot td{font-size:14px;line-height:1.45;color:var(--mute);text-align:left;border-bottom:0;padding-top:14px}
+  .lg tfoot b{color:var(--ink)}
+  .ledger figcaption{padding:12px 20px 14px;border-top:3px double var(--ink);font-size:13.5px;line-height:1.5;color:var(--faint)}
+  section.s{border-top:1px solid var(--ink)}
+  section.s>.wrap{padding-top:72px;padding-bottom:76px}
+  h2{margin:0;max-width:22em;font:700 clamp(30px,3.4vw,44px)/1.1 var(--serif);letter-spacing:-.015em}
+  .lede{margin:14px 0 0;max-width:40em;color:var(--mute)}
+  ol.tells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:36px 0 0;padding:0;list-style:none;counter-reset:t}
+  ol.tells li{counter-increment:t;padding-top:14px;border-top:2px solid var(--ink);font-size:16.5px;line-height:1.5}
+  ol.tells li::before{content:counter(t,decimal-leading-zero);display:block;margin-bottom:8px;font:700 15px/1 var(--mono);color:var(--green)}
+  .src{margin:18px 0 0;font-size:15px;color:var(--mute)}
+  .src code{font-size:14px;color:var(--ink)}
+  table.sk{width:100%;margin-top:36px;border-collapse:collapse;border-top:2px solid var(--ink)}
+  .sk th,.sk td{padding:14px 20px 14px 0;text-align:left;vertical-align:baseline;border-bottom:1px solid var(--rule)}
+  .sk th{width:30%;font:600 15px/1.35 var(--mono)}
+  .sk td{font-size:16px;color:var(--mute)}
+  .issues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+  .issue{padding:20px 22px 22px;background:var(--sheet);border:1px solid var(--rule)}
+  .issue h3{margin:0;font:700 19px/1.3 var(--serif)}
+  .issue p{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:var(--mute)}
+  .inst{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:36px}
+  .inst > div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+  .inst h3{margin:0;font:600 16px/1.3 var(--sans)}
+  .viewport{overflow-x:auto;background:var(--ink);color:#eef2ea}
+  .viewport pre{margin:0;padding:16px 18px;font-size:13.5px;line-height:1.8}
+  .viewport .c{color:#a9b4a5}
+  .bundled{margin:18px 0 0;font-size:15.5px;color:var(--mute)}
+  footer{border-top:1px solid var(--ink)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;padding-bottom:36px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:68em}
+  .rv{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{color:var(--ink);border-bottom-color:var(--green)}
+    .btn.p:hover{background:#000}
+    .btn.s:hover{background:var(--sheet)}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,.bar i{animation:none !important}.btn,.top nav a{transition:none}}
+  @media (max-width:1060px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:44px}
+    ol.tells{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .issues{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .top nav ul{gap:20px}
+    .hero .wrap{padding-top:40px;padding-bottom:52px}
+    .sub{font-size:17.5px}
+    .lg th,.lg td{padding:10px 10px}
+    .lg td.a{font-size:24px}
+    .lg thead th:last-child,.lg td.d{display:none}
+    section.s>.wrap{padding-top:52px;padding-bottom:56px}
+    ol.tells{grid-template-columns:minmax(0,1fr)}
+    .sk th,.sk td{display:block;width:100%;padding:4px 0}
+    .sk tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}
+    .sk th,.sk td{border:0}
+    .viewport pre{font-size:12.5px;padding:14px}
+    .inst > div{grid-template-columns:minmax(0,1fr);gap:8px}
+    .lg td.m{white-space:normal}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/google-gemini/gemini-skills"><span>google-gemini /</span> gemini-skills</a>
+    <nav aria-label="Project"><ul>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="https://github.com/google-gemini/gemini-skills">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="h">
+    <div class="wrap">
+      <div>
+        <h1 id="h" class="rv">A model is trained once. The API keeps shipping.</h1>
+        <p class="sub rv d1">Gemini API skills give a coding agent what its model couldn't know at training time: the current models, the current SDKs, and where the docs live.</p>
+        <div class="ctas rv d2">
+          <a class="btn p" href="#install">Install a skill</a>
+          <a class="btn s" href="https://developers.googleblog.com/closing-the-knowledge-gap-with-agent-skills/">Read the eval</a>
+        </div>
+      </div>
+      <figure class="ledger rv d1" aria-labelledby="lg-cap">
+        <div class="lg-h"><b>Eval ledger</b><span>117 prompts, Python and TypeScript</span></div>
+        <table class="lg">
+          <thead><tr><th scope="col">Model</th><th scope="col">Without</th><th scope="col">With skill</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><td class="m">Gemini 3 Flash</td><td class="b">6.8%</td><td class="a">87%</td><td class="d"><div class="bar" aria-hidden="true"><i style="left:6.8%;width:80.2%"></i><b style="left:6.8%"></b><em style="left:87%"></em></div><span class="dv">+80.2 points</span></td></tr>
+            <tr><td class="m">Gemini 3.1 Pro</td><td class="b">28%</td><td class="a">96%</td><td class="d"><div class="bar" aria-hidden="true"><i style="left:28%;width:68%"></i><b style="left:28%"></b><em style="left:96%"></em></div><span class="dv">+68 points</span></td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="4"><b>A prompt fails</b> if the code it produces uses one of the old SDKs. With the skill, the model gets the Gemini CLI's system instruction and two tools: <code>activate_skill</code> and <code>fetch_url</code>.</td></tr></tfoot>
+        </table>
+        <figcaption id="lg-cap">Pass rates on correct, current API code. Without-skill figures from the Google Developers Blog post; with-skill figures from the README.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="tells-h">
+    <div class="wrap">
+      <h2 id="tells-h">What the skill tells the agent.</h2>
+      <p class="lede">A basic set of instructions, by the authors' own description, that points the agent at the latest models and SDKs and back to the documentation.</p>
+      <ol class="tells">
+        <li>The high-level feature set of the API.</li>
+        <li>The current models and SDKs for each language.</li>
+        <li>Basic sample code for each SDK.</li>
+        <li>The documentation entry points, as sources of truth.</li>
+      </ol>
+      <p class="src">The newer models gained the most. The blog post's finding: skills work, but they need reasoning, and the older 2.5 models benefit nowhere near as much.</p>
+    </div>
+  </section>
+
+  <section class="s" id="skills" aria-labelledby="sk-h">
+    <div class="wrap">
+      <h2 id="sk-h">Six skills in the repository.</h2>
+      <table class="sk">
+        <tbody>
+          <tr><th scope="row">gemini-api-dev</th><td>Building apps with the Gemini API: text, chat, streaming, function calling, structured output, image, music and speech, in Python and TypeScript.</td></tr>
+          <tr><th scope="row">gemini-api-cli</th><td>Calling the Gemini API from the shell with <code>gemini-api</code>, including media generation and Deep Research.</td></tr>
+          <tr><th scope="row">gemini-embeddings-rag</th><td>RAG with Gemini embeddings and File Search: retrieval design, vector stores, metadata filters and citations.</td></tr>
+          <tr><th scope="row">gemini-live-api-dev</th><td>Real-time audio and video streaming apps with Gemini Live, including reconnection and live translation.</td></tr>
+          <tr><th scope="row">gemini-omni-flash-api</th><td>Video generation and editing with Gemini Omni 1.2 Flash.</td></tr>
+          <tr><th scope="row">genie-4-live-world</th><td>Interactive 3D and video world generation with Genie 4.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="iss-h">
+    <div class="wrap">
+      <h2 id="iss-h">What the authors are still working on.</h2>
+      <p class="lede">From the same post, in their words.</p>
+      <div class="issues">
+        <div class="issue"><h3>Instructions may beat skills</h3><p>Vercel's work suggests direct instruction through AGENTS.md can be more effective. The team is also exploring MCPs for documentation.</p></div>
+        <div class="issue"><h3>No great update story</h3><p>Skills are simple, but right now users have to update them by hand.</p></div>
+        <div class="issue"><h3>Old skills can hurt</h3><p>Stale skill information left in a workspace could do more harm than good.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="install" aria-labelledby="inst-h">
+    <div class="wrap">
+      <h2 id="inst-h">Install it where your agent lives.</h2>
+      <div class="inst">
+        <div><h3>skills CLI</h3><div class="viewport"><pre><code><span class="c"># one skill</span>
+npx skills add google-gemini/gemini-skills --skill gemini-api-dev</code></pre></div></div>
+        <div><h3>Claude Code</h3><div class="viewport"><pre><code>/plugin marketplace add google-gemini/gemini-skills
+/plugin install gemini-skills@gemini-skills</code></pre></div></div>
+        <div><h3>Codex</h3><div class="viewport"><pre><code>codex plugin marketplace add https://github.com/google-gemini/gemini-skills
+codex plugin add gemini-skills@gemini-skills</code></pre></div></div>
+      </div>
+      <p class="bundled">Also bundled with Antigravity, and installable from Cursor's plugin directory or with Context7's skills CLI.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Skills and install commands from the README; eval method and baselines from "Closing the knowledge gap with agent skills", Google Developers Blog, March 25, 2026; read December 17, 2026. Not an officially supported Google product. Apache-2.0.</p>
+    <p><a href="https://github.com/google-gemini/gemini-skills">github.com/google-gemini/gemini-skills</a></p>
+  </div>
+</footer>
+</body>
+</html>

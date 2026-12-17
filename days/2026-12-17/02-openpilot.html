@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openpilot: an operating system for robotics (concept)</title>
+<meta name="description" content="Concept landing page for openpilot, the open-source operating system for robotics that upgrades driver assistance in 325+ supported cars, with its safety and testing case up front.">
+<style>
+  :root{
+    --bg:#0c0f0e; --bg2:#121614; --ink:#e9ede6; --mute:#a6ada2; --dim:#868d82; --line:#26302b; --line2:#1b221f;
+    --amber:#ffb000; --amber-ink:#1f1500; --amber-soft:rgba(255,176,0,.1); --grid:rgba(255,176,0,.045);
+    --hud:"Bahnschrift SemiCondensed","Bahnschrift","DIN Alternate","Barlow Semi Condensed","Segoe UI",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  code{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--line);background:rgba(12,15,14,.85)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:62px}
+  .brand{font:600 18px/1 var(--hud);letter-spacing:.04em;text-decoration:none}
+  .brand span{color:var(--dim);font-weight:400}
+  .top nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+  .top nav a{font:500 15px/1 var(--hud);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:80px}
+  .kick{margin:0 0 18px;font:600 15px/1.3 var(--hud);letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+  h1{margin:0;font:700 clamp(48px,5.8vw,78px)/.98 var(--hud);letter-spacing:-.01em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:27em;font-size:19px;line-height:1.55;color:var(--mute)}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font:600 16px/1 var(--hud);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:transform 140ms var(--ease),background-color 160ms var(--ease),border-color 160ms var(--ease)}
+  .btn.p{background:var(--amber);color:var(--amber-ink)}
+  .btn.s{border:1px solid var(--line);color:var(--ink)}
+  .btn:active{transform:scale(.97)}
+  .quick{margin:20px 0 0;font-size:14.5px;color:var(--dim)}
+  .quick code{color:var(--ink);font-size:13.5px}
+  .hud{position:relative;margin:0;padding:22px 22px 18px;border:1px solid rgba(255,176,0,.45);background:rgba(18,22,20,.9)}
+  .hud::before,.hud::after{content:"";position:absolute;width:16px;height:16px;border-color:var(--amber);border-style:solid}
+  .hud::before{left:-1px;top:-1px;border-width:2px 0 0 2px}
+  .hud::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+  .hud-h{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);font:600 13.5px/1.3 var(--hud);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .hud-h b{color:var(--amber);font-weight:600}
+  .scope{position:relative;height:150px;margin:14px 0 8px;border:1px solid var(--line2);overflow:hidden}
+  .scope .hz{position:absolute;left:0;right:0;top:46%;height:1px;background:rgba(255,176,0,.35)}
+  .scope .ln{position:absolute;bottom:-4px;width:2px;height:92px;background:var(--amber);transform-origin:bottom center}
+  .scope .ln.l{left:33%;transform:rotate(38deg)}
+  .scope .ln.r{left:67%;transform:rotate(-38deg)}
+  .scope .ch{position:absolute;left:50%;bottom:18px;width:22px;height:22px;margin-left:-11px;border-left:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg);animation:hold 2.4s var(--ease) 600ms 1 both}
+  .scope .tick{position:absolute;top:8px;font:600 12px/1 var(--mono);color:var(--dim)}
+  .scope .tick.l{left:10px}.scope .tick.r{right:10px}
+  .ro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .ro li{padding:12px 12px 12px 0;border-bottom:1px solid var(--line2)}
+  .ro li:nth-child(odd){padding-right:16px;border-right:1px solid var(--line2)}
+  .ro li:nth-child(even){padding-left:16px}
+  .ro .k{display:block;font:600 12.5px/1.3 var(--hud);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .ro .v{display:block;margin-top:4px;font:700 26px/1.1 var(--hud);color:var(--amber);font-variant-numeric:tabular-nums}
+  .ro .n{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--mute)}
+  .ro li.wide{grid-column:1 / -1;border-right:0;padding-left:0}
+  .hud figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--dim)}
+  section.s{border-top:1px solid var(--line);background:rgba(12,15,14,.6)}
+  section.s>.wrap{padding-top:72px;padding-bottom:76px}
+  h2{margin:0;max-width:22em;font:700 clamp(32px,3.6vw,46px)/1.05 var(--hud);letter-spacing:0}
+  .lede{margin:14px 0 0;max-width:40em;color:var(--mute)}
+  ol.need{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:36px 0 0;padding:0;list-style:none;border:1px solid var(--line);counter-reset:n}
+  ol.need li{counter-increment:n;padding:20px 20px 22px;border-left:1px solid var(--line)}
+  ol.need li:first-child{border-left:0}
+  ol.need li::before{content:"0" counter(n);display:block;font:700 15px/1 var(--mono);color:var(--amber)}
+  ol.need h3{margin:10px 0 0;font:700 21px/1.2 var(--hud)}
+  ol.need p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--mute)}
+  ol.need code{font-size:13.5px;color:var(--ink)}
+  dl.tests{margin:36px 0 0;border-top:1px solid var(--amber)}
+  dl.tests div{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+  dl.tests dt{font-size:17px;line-height:1.45}
+  dl.tests dd{margin:0;font:600 14px/1.3 var(--hud);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);text-align:right}
+  .logs{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;margin-top:36px}
+  .lg{padding:20px 22px;border:1px solid var(--line)}
+  .lg h3{margin:0;font:600 13.5px/1.3 var(--hud);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .lg ul{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+  .lg li{padding:6px 10px;border:1px solid var(--line);font:500 14px/1.2 var(--sans)}
+  .lg.opt{border-color:rgba(255,176,0,.45)}
+  .lg.opt li{border-color:rgba(255,176,0,.45)}
+  .lg p{margin:14px 0 0;font-size:15px;color:var(--mute)}
+  table.br{width:100%;margin-top:32px;border-collapse:collapse;border-top:1px solid var(--amber)}
+  .br th,.br td{padding:13px 16px 13px 0;text-align:left;vertical-align:baseline;border-bottom:1px solid var(--line)}
+  .br thead th{font:600 13px/1.3 var(--hud);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .br tbody th{font:600 15px/1.3 var(--mono)}
+  .br td{font-size:15.5px;color:var(--mute)}
+  .br td code{font-size:14px;color:var(--ink)}
+  .warn{margin-top:40px;padding:22px 24px;border:1px solid var(--amber);background:var(--amber-soft)}
+  .warn p{margin:0;font:700 19px/1.4 var(--hud);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+  .warn span{display:block;margin-top:8px;font:400 15px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:var(--mute)}
+  footer{border-top:1px solid var(--line);background:var(--bg)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;padding-bottom:36px;font-size:14px;color:var(--mute)}
+  footer p{margin:0;max-width:66em}
+  .rv{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes hold{0%{transform:translateX(-14px) rotate(45deg)}60%{transform:translateX(3px) rotate(45deg)}100%{transform:translateX(0) rotate(45deg)}}
+  @media (hover:hover) and (pointer:fine){
+    .top nav a:hover{color:var(--ink);border-bottom-color:var(--amber)}
+    .btn.p:hover{background:#ffc233}
+    .btn.s:hover{border-color:#3b4a42}
+  }
+  @media (prefers-reduced-motion:reduce){.rv,.scope .ch{animation:none !important}.btn,.top nav a{transition:none}}
+  @media (max-width:1060px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:44px}
+    ol.need{grid-template-columns:repeat(2,minmax(0,1fr))}
+    ol.need li:nth-child(3){border-left:0}
+    ol.need li:nth-child(n+3){border-top:1px solid var(--line)}
+    .logs{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .top .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;padding-bottom:12px}
+    .top nav ul{gap:18px}
+    .hero .wrap{padding-top:40px;padding-bottom:52px}
+    .sub{font-size:17.5px}
+    .hud{padding:16px}
+    .ro{grid-template-columns:minmax(0,1fr)}
+    .ro li:nth-child(odd){border-right:0;padding-right:0}
+    .ro li:nth-child(even){padding-left:0}
+    section.s>.wrap{padding-top:52px;padding-bottom:56px}
+    ol.need{grid-template-columns:minmax(0,1fr)}
+    ol.need li{border-left:0;border-top:1px solid var(--line)}
+    ol.need li:first-child{border-top:0}
+    dl.tests div{grid-template-columns:minmax(0,1fr);gap:4px}
+    dl.tests dd{text-align:left}
+    .br thead{display:none}
+    .br,.br tbody,.br tr,.br th,.br td{display:block;width:100%}
+    .br tr{padding:10px 0;border-bottom:1px solid var(--line)}
+    .br th,.br td{border:0;padding:2px 0}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/commaai/openpilot">openpilot <span>/ commaai</span></a>
+    <nav aria-label="Project"><ul>
+      <li><a href="https://docs.comma.ai">Docs</a></li>
+      <li><a href="#safety">Safety</a></li>
+      <li><a href="https://github.com/commaai/openpilot">Source</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="h">
+    <div class="wrap">
+      <div>
+        <p class="kick rv">openpilot 1.0, released December 15</p>
+        <h1 id="h" class="rv d1">An operating system for robotics.</h1>
+        <p class="sub rv d2">Today it upgrades the driver assistance system in 325+ supported cars. Open source, and tested on every commit.</p>
+        <div class="ctas rv d3">
+          <a class="btn p" href="https://github.com/commaai/openpilot/blob/master/docs/CARS.md">Check your car</a>
+          <a class="btn s" href="#safety">How it's tested</a>
+        </div>
+        <p class="quick rv d3">Quick start: <code>bash &lt;(curl -fsSL openpilot.comma.ai)</code></p>
+      </div>
+      <figure class="hud rv d1" aria-labelledby="hud-cap">
+        <div class="hud-h"><span>Safety case</span><b>Readouts</b></div>
+        <div class="scope" aria-hidden="true"><span class="tick l">L</span><span class="tick r">R</span><i class="hz"></i><i class="ln l"></i><i class="ln r"></i><i class="ch"></i></div>
+        <ul class="ro">
+          <li><span class="k">Supported cars</span><span class="v">325+</span><span class="n">Listed in docs/CARS.md</span></li>
+          <li><span class="k">Guidelines</span><span class="v">ISO 26262</span><span class="n">See SAFETY.md</span></li>
+          <li><span class="k">Software in the loop</span><span class="v">Every commit</span><span class="n">Tests run on each change</span></li>
+          <li><span class="k">Safety model</span><span class="v">Written in C</span><span class="n">In opendbc and panda</span></li>
+          <li class="wide"><span class="k">Test closet</span><span class="v">10 devices</span><span class="n">Running the latest openpilot, continuously replaying routes</span></li>
+        </ul>
+        <figcaption id="hud-cap">Every readout is a safety or testing claim from the README, not speed or range. The lane view is decoration.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="need-h">
+    <div class="wrap">
+      <h2 id="need-h">Four things, then drive.</h2>
+      <ol class="need">
+        <li><h3>A supported device</h3><p>A comma four.</p></li>
+        <li><h3>The software</h3><p>Enter <code>openpilot.comma.ai</code> as the custom software URL during setup.</p></li>
+        <li><h3>A supported car</h3><p>One of the 325+ cars on the list.</p></li>
+        <li><h3>A car harness</h3><p>It connects the comma four to your car.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="s" id="safety" aria-labelledby="safety-h">
+    <div class="wrap">
+      <h2 id="safety-h">How it's tested.</h2>
+      <p class="lede">Each layer, as the README lists it.</p>
+      <dl class="tests">
+        <div><dt>openpilot observes the ISO 26262 guidelines.</dt><dd>Guidelines</dd></div>
+        <div><dt>Software-in-the-loop tests run on every commit.</dt><dd>Every commit</dd></div>
+        <div><dt>The code that enforces the safety model is written in C, in opendbc and panda.</dt><dd>Code rigor</dd></div>
+        <div><dt>opendbc has software-in-the-loop safety tests for every supported car.</dt><dd>Per car</dd></div>
+        <div><dt>An internal hardware-in-the-loop suite builds and tests openpilot on device, and panda has its own.</dt><dd>On device</dd></div>
+        <div><dt>A testing closet of 10 comma devices runs the latest openpilot, continuously replaying routes.</dt><dd>Continuous</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="logs-h">
+    <div class="wrap">
+      <h2 id="logs-h">What it records, and what it doesn't by default.</h2>
+      <p class="lede">By default, openpilot uploads driving data to comma's servers to train better models. It is open source, and you can turn data collection off.</p>
+      <div class="logs">
+        <div class="lg"><h3>Logged by default</h3><ul><li>Road-facing cameras</li><li>CAN</li><li>GPS</li><li>IMU</li><li>Magnetometer</li><li>Thermal sensors</li><li>Crashes</li><li>Operating system logs</li></ul></div>
+        <div class="lg opt"><h3>Only if you opt in</h3><ul><li>Driver-facing camera</li><li>Microphone</li></ul><p>Set in settings.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="br-h">
+    <div class="wrap">
+      <h2 id="br-h">Pick a branch.</h2>
+      <table class="br">
+        <thead><tr><th scope="col">comma four</th><th scope="col">Install URL</th><th scope="col">What it is</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">release-mici</th><td><code>openpilot.comma.ai</code></td><td>The release branch.</td></tr>
+          <tr><th scope="row">release-mici-staging</th><td><code>openpilot-test.comma.ai</code></td><td>Staging, for new releases slightly early.</td></tr>
+          <tr><th scope="row">nightly</th><td><code>openpilot-nightly.comma.ai</code></td><td>The bleeding edge. Do not expect it to be stable.</td></tr>
+        </tbody>
+      </table>
+      <div class="warn"><p>Alpha quality software for research purposes only. This is not a product.<span>The README's own warning. You are responsible for complying with local laws and regulations, and there is no warranty.</span></p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Requirements, testing, data and branches from the openpilot README, read December 17, 2026. Release v1.0. MIT, with some parts under other licenses.</p>
+    <p><a href="https://github.com/commaai/openpilot">github.com/commaai/openpilot</a></p>
+  </div>
+</footer>
+</body>
+</html>
