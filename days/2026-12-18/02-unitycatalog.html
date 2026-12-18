@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unity Catalog: one catalog for data, AI and context (concept)</title>
+<meta name="description" content="Concept landing page for Unity Catalog, the open, multimodal catalog for data, AI and context.">
+<style>
+  :root{
+    --sky:#0e1626;--sky2:#141e33;--ink:#e8edf4;--mute:#a3aec0;--faint:#8792a6;--rule:rgba(232,237,244,.13);
+    --mint:#7ddab5;--mint-ink:#0b1a14;
+    --serif:"Garamond","Georgia",serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--sky);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:4px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:400 22px/1 var(--serif);text-decoration:none;letter-spacing:.01em}
+  .mark span{color:var(--mute)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:56px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:48px;align-items:center}
+  h1{margin:0;font:400 clamp(42px,4.4vw,58px)/1.04 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+  .sub{margin:24px 0 0;max-width:34ch;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:6px;border:1px solid var(--rule);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
+  .btn.primary:hover{background:#93e3c3}
+  .btn.ghost{color:var(--ink)}
+  .btn.ghost:hover{border-color:rgba(232,237,244,.35)}
+
+  .chart{margin:0}
+  .chart svg{display:block;width:100%;height:auto}
+  .chart .grid{fill:none;stroke:rgba(232,237,244,.07);stroke-width:1}
+  .chart .ln{stroke:rgba(232,237,244,.42);stroke-width:1.2;fill:none}
+  .chart .ln.ctx{stroke:rgba(163,174,192,.55);stroke-dasharray:4 5}
+  .chart .ln.hot{stroke:var(--mint);stroke-width:1.6}
+  .chart .st{fill:var(--ink)}
+  .chart .st.ctx{fill:var(--sky);stroke:var(--mute);stroke-width:1.4;stroke-dasharray:3 3}
+  .chart .st.hot{fill:var(--mint)}
+  .chart .ring{fill:none;stroke:var(--mint);stroke-width:1.2;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring 1400ms var(--ease) 1100ms 1 both}
+  @keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+  .chart .lab{font:400 14px/1 var(--sans);fill:var(--mute)}
+  .chart .kind{font:400 12px/1 var(--sans);fill:var(--faint);letter-spacing:.04em}
+  .chart .nm{font:400 14px/1 var(--mono);fill:var(--ink)}
+  .chart .nm.hot{fill:var(--mint)}
+  .chart .reg{font:italic 400 21px/1 var(--serif);fill:var(--ink)}
+  .chart .reg.ctx{fill:var(--mute)}
+  .chart .g{animation:fade 700ms var(--ease) both}
+  .chart .g1{animation-delay:150ms}.chart .g2{animation-delay:350ms}.chart .g3{animation-delay:550ms}.chart .g4{animation-delay:750ms}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .chart figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--faint);max-width:62ch}
+
+  section h2{margin:0 0 12px;font:400 clamp(34px,3.8vw,48px)/1.08 var(--serif);letter-spacing:-.005em}
+  .lede{margin:0 0 36px;max-width:60ch;color:var(--mute)}
+  .engines{border-top:1px solid var(--rule);padding:76px 0}
+  .split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}
+  .formats{margin:0;padding:0;list-style:none;font:400 clamp(24px,2.4vw,30px)/1.35 var(--serif)}
+  .formats li span{font:400 15px/1 var(--sans);color:var(--faint);margin-left:10px}
+  .apis{display:grid;gap:18px}
+  .apis div{padding-left:16px;border-left:2px solid var(--mint)}
+  .apis h3{margin:0 0 4px;font:600 16px/1.3 var(--sans)}
+  .apis p{margin:0;font-size:15px;color:var(--mute)}
+
+  .context{background:var(--sky2);padding:80px 0}
+  .flag{display:inline-block;margin:0 0 18px;padding:5px 10px;border:1px dashed rgba(163,174,192,.6);border-radius:4px;font-size:14px;color:var(--mute)}
+  .context .wrap > .lede{margin-bottom:40px}
+  .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:start}
+  .cgrid dl{margin:0;display:grid;gap:24px}
+  .cgrid dt{font:600 17px/1.35 var(--sans)}
+  .cgrid dd{margin:4px 0 0;color:var(--mute);max-width:58ch}
+  .mcp{margin:0;padding:22px 24px;border:1px solid var(--rule);border-radius:8px;background:var(--sky);font-size:14px;line-height:1.85;overflow-x:auto}
+  .mcp .c{color:var(--faint)}
+  .mcp .e{color:var(--mint)}
+  .filter{margin:18px 0 0;font:italic 400 22px/1.35 var(--serif);color:var(--ink)}
+
+  .quick{padding:80px 0 88px}
+  .steps{margin:0;padding:0;list-style:none;display:grid;gap:22px;counter-reset:s}
+  .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;counter-increment:s}
+  .steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--faint)}
+  .steps p{margin:0 0 8px}
+  .steps pre{margin:0;padding:12px 16px;border-radius:6px;background:var(--sky2);border:1px solid var(--rule);font-size:15px;line-height:1.7;overflow-x:auto}
+  .quick .after{margin:36px 0 0;max-width:66ch;color:var(--mute)}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:84ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1060px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .chart{max-width:600px}
+    .split,.cgrid{grid-template-columns:minmax(0,1fr);gap:40px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:36px 0 52px}
+    .sub{font-size:18px}
+    .engines,.context,.quick{padding:56px 0}
+    .steps li{grid-template-columns:32px minmax(0,1fr)}
+    .steps li::before{font-size:24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/unitycatalog/unitycatalog"><span>unitycatalog /</span> Unity Catalog</a>
+    <nav aria-label="Primary">
+      <a class="opt" href="#engines">Formats</a>
+      <a href="#context">Ontology</a>
+      <a href="#quickstart">Quickstart</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <h1 id="title" class="r">One catalog for data, AI and context.</h1>
+        <p class="sub r d1">Govern and secure tables, files, models and agents with a single interface and open APIs that many engines can read.</p>
+        <div class="cta r d2">
+          <a class="btn primary" href="#quickstart">Run the quickstart</a>
+          <a class="btn ghost" href="https://github.com/unitycatalog/unitycatalog/blob/ontology/docs/usage/ontology.md">Read the ontology guide</a>
+        </div>
+      </div>
+      <figure class="chart r d3">
+        <svg viewBox="0 0 560 450" role="img" aria-labelledby="chart-t">
+          <title id="chart-t">Illustrative sky chart: the catalog unity and schema default at the center, data stars for tables and volumes, AI stars for functions and registered models, and dashed context stars for pages, snippets and domains. The table unity.default.numbers is highlighted.</title>
+          <g class="grid">
+            <circle cx="280" cy="236" r="90"/><circle cx="280" cy="236" r="170"/><circle cx="280" cy="236" r="250"/>
+            <line x1="280" y1="0" x2="280" y2="450"/><line x1="0" y1="236" x2="560" y2="236"/>
+          </g>
+          <g class="g g1">
+            <line class="ln" x1="280" y1="196" x2="280" y2="250"/>
+            <circle class="st" cx="280" cy="196" r="6"/>
+            <circle class="st" cx="280" cy="250" r="4.5"/>
+            <text class="nm" x="294" y="193">unity</text><text class="kind" x="294" y="210">CATALOG</text>
+            <text class="nm" x="294" y="256">default</text><text class="kind" x="294" y="273">SCHEMA</text>
+          </g>
+          <g class="g g2">
+            <line class="ln" x1="280" y1="250" x2="160" y2="318"/>
+            <line class="ln" x1="280" y1="250" x2="238" y2="366"/>
+            <line class="ln hot" x1="160" y1="318" x2="118" y2="372"/>
+            <circle class="st" cx="160" cy="318" r="4"/>
+            <circle class="st" cx="238" cy="366" r="3.5"/>
+            <circle class="st hot" cx="118" cy="372" r="6"/>
+            <circle class="ring" cx="118" cy="372" r="6"/>
+            <text class="lab" x="150" y="305" text-anchor="end">tables</text>
+            <text class="lab" x="250" y="388">volumes</text>
+            <text class="nm hot" x="40" y="402">unity.default.numbers</text>
+            <text class="kind" x="40" y="420">DELTA TABLE, FROM THE QUICKSTART</text>
+            <text class="reg" x="62" y="282">Data</text>
+          </g>
+          <g class="g g3">
+            <line class="ln" x1="280" y1="250" x2="398" y2="322"/>
+            <line class="ln" x1="398" y1="322" x2="452" y2="384"/>
+            <circle class="st" cx="398" cy="322" r="4"/>
+            <circle class="st" cx="452" cy="384" r="4.5"/>
+            <text class="lab" x="410" y="316">functions</text>
+            <text class="lab" x="452" y="408" text-anchor="middle">registered models</text>
+            <text class="reg" x="470" y="282">AI</text>
+          </g>
+          <g class="g g4">
+            <line class="ln ctx" x1="168" y1="104" x2="280" y2="70"/>
+            <line class="ln ctx" x1="280" y1="70" x2="396" y2="108"/>
+            <line class="ln ctx" x1="168" y1="104" x2="160" y2="318"/>
+            <circle class="st ctx" cx="168" cy="104" r="6"/>
+            <circle class="st ctx" cx="280" cy="70" r="6"/>
+            <circle class="st ctx" cx="396" cy="108" r="6"/>
+            <text class="lab" x="156" y="96" text-anchor="end">pages</text>
+            <text class="lab" x="280" y="54" text-anchor="middle">snippets</text>
+            <text class="lab" x="410" y="100">domains</text>
+            <text class="reg ctx" x="280" y="26" text-anchor="middle">Context, a prototype</text>
+          </g>
+        </svg>
+        <figcaption>Illustrative chart. Asset kinds from the README; numbers is the Delta table the quickstart reads. Dashed stars are Unity Ontology, a prototype on the ontology branch. Pages map business concepts to tables and columns.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="engines" id="engines" aria-labelledby="engines-h">
+    <div class="wrap">
+      <h2 id="engines-h">Bring the format you have.</h2>
+      <p class="lede">Unity Catalog is extensible across formats, and its open APIs let many compute engines read what it catalogs.</p>
+      <div class="split">
+        <ul class="formats">
+          <li>Delta Lake</li>
+          <li>Apache Iceberg <span>via UniForm</span></li>
+          <li>Apache Hudi <span>via UniForm</span></li>
+          <li>Apache Parquet</li>
+          <li>JSON and CSV <span>and many others</span></li>
+        </ul>
+        <div class="apis">
+          <div><h3>Its own OpenAPI spec</h3><p>An open specification and an Apache 2.0 implementation.</p></div>
+          <div><h3>Apache Iceberg REST catalog API</h3><p>Unity Catalog is compatible with it.</p></div>
+          <div><h3>Apache Hive metastore API</h3><p>Compatible as well.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="context" id="context" aria-labelledby="context-h">
+    <div class="wrap">
+      <p class="flag">Prototype on the ontology branch, coming in Unity Catalog 1.0</p>
+      <h2 id="context-h">Context for agents, filtered to what the caller can read.</h2>
+      <p class="lede">Unity Ontology is an open, governed context layer for every AI agent and data consumer, whether or not the data lives in Unity Catalog.</p>
+      <div class="cgrid">
+        <dl>
+          <div><dt>Modeled knowledge</dt><dd>Pages and typed pages: curated definitions of business concepts with a draft and publish review, mapped to tables and columns, with RDF and OWL import.</dd></div>
+          <div><dt>Learned knowledge</dt><dd>Snippets synced from wikis, glossaries and Markdown folders through Python connectors, replaceable on each sync and promotable into pages.</dd></div>
+          <div><dt>Domains and access control</dt><dd>Tag-backed business domains with an interactive graph view.</dd></div>
+          <div><dt>Agent-ready through MCP</dt><dd>A built-in Streamable HTTP endpoint exposing five tools.</dd></div>
+        </dl>
+        <div>
+<pre class="mcp"><span class="c"># Streamable HTTP MCP endpoint</span>
+<span class="e">/api/2.1/unity-catalog/mcp/ontology</span>
+
+ontology_search
+ontology_get_asset_info
+ontology_list_domains
+ontology_create_page
+ontology_submit_feedback</pre>
+          <p class="filter">Every page link and snippet returned to an agent is filtered to the tables the caller is permitted to read.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick" id="quickstart" aria-labelledby="quick-h">
+    <div class="wrap">
+      <h2 id="quick-h">Hello, UC.</h2>
+      <p class="lede">From a clone, with JDK 17 or later (17, 21 and 25 are tested) and <code>build/sbt package</code>. Prefer Docker? Run <code>docker compose up</code>.</p>
+      <ol class="steps">
+        <li><div><p>Start the server in one terminal.</p><pre>bin/start-uc-server</pre></div></li>
+        <li><div><p>In another, list the tables in the default schema.</p><pre>bin/uc table list --catalog unity --schema default</pre></div></li>
+        <li><div><p>Get one table's metadata, then print a snippet of its contents.</p><pre>bin/uc table get --full_name unity.default.numbers
+bin/uc table read --full_name unity.default.numbers</pre></div></li>
+        <li><div><p>Or query it from DuckDB after loading the uc_catalog and delta extensions and creating a UC secret.</p><pre>ATTACH 'unity' AS unity (TYPE UC_CATALOG);
+SELECT * from unity.default.numbers;</pre></div></li>
+      </ol>
+      <p class="after">The APIs are still evolving and should not be assumed stable. See the <a href="https://github.com/unitycatalog/unitycatalog/blob/main/docs/usage/cli.md">CLI guide</a> for catalogs, schemas, volumes, functions and registered models.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Formats, APIs, ontology features and commands from the Unity Catalog README, read December 18, 2026. Apache-2.0. Hosted by the LF AI &amp; Data Foundation as a sandbox project.</p>
+    <p><a href="https://github.com/unitycatalog/unitycatalog">github.com/unitycatalog/unitycatalog</a></p>
+  </div>
+</footer>
+</body>
+</html>

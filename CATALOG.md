@@ -1,11 +1,14 @@
 ﻿# Catalog — every design rep
 
-Searchable master index. **390 mocks** across **130 days**. Newest first.
+Searchable master index. **393 mocks** across **131 days**. Newest first.
 
 Tip: press <kbd>t</kbd> in GitHub's file finder, or search e.g. `repo:NewGooseFactory/GooseDesigns blueprint` / a repo name / an idea keyword.
 
 | Date | Day | Repository | Style | Accent | Idea tested | Verdict | Preview | Page |
 |------|-----|------------|-------|--------|-------------|---------|---------|------|
+| 2026-12-18 | Friday | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | poster | swap-coral | Print the whole poster in cobalt and let one headline word turn coral on load, the README's own one-word edit, with the frame and the line of code that changed it beside the billing block | Letting the page perform the README's one-word edit sells editable source before anyone reads a command | [png](days/2026-12-18/01-cinetic.png) | [2026-12-18](days/2026-12-18/) |
+| 2026-12-18 | Friday | [unitycatalog/unitycatalog](https://github.com/unitycatalog/unitycatalog) | constellation | grant-mint | Chart the README's three nouns, data, AI and context, as constellations around one catalog, with the prototype drawn in dashed lines and the quickstart's table as the one lit star | A sky chart makes the three-part name legible, and dashed stars keep the prototype honest | [png](days/2026-12-18/02-unitycatalog.png) | [2026-12-18](days/2026-12-18/) |
+| 2026-12-18 | Friday | [fastrepl/anarlog](https://github.com/fastrepl/anarlog) | warm-minimal | local-ochre | Tag each part of an illustrative meeting note with where it ran, so the README's "what runs where" table becomes the margin of the note itself | Provenance in the margin answers the privacy question while the reader is looking at the note | [png](days/2026-12-18/03-anarlog.png) | [2026-12-18](days/2026-12-18/) |
 | 2026-12-17 | Thursday | [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) | ledger | delta-green | Lead with the eval as a two-column ledger, without the skill and with it, so the case for skills is the gap between the columns rather than an adjective | Printing the without-skill column turns a pass rate into a reason to install | [png](days/2026-12-17/01-gemini-skills.png) | [2026-12-17](days/2026-12-17/) |
 | 2026-12-17 | Thursday | [commaai/openpilot](https://github.com/commaai/openpilot) | hud | lane-amber | Fill the HUD with the safety case instead of speed and range, every readout a safety or testing claim from the README and the lane view captioned as decoration | Swapping speed for safety claims keeps the cockpit thrill and spends it on trust | [png](days/2026-12-17/02-openpilot.png) | [2026-12-17](days/2026-12-17/) |
 | 2026-12-17 | Thursday | [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | patchbay | cable-magenta | Draw Trivy's command grammar as a patch panel, targets on one side and scanners on the other, with the README's own example cabled in magenta | Cabling the README's example makes the grammar obvious before anyone reads the syntax line | [png](days/2026-12-17/03-trivy.png) | [2026-12-17](days/2026-12-17/) |

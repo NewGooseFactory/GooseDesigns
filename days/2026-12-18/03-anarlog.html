@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>anarlog: notes from the call, without a bot in it (concept)</title>
+<meta name="description" content="Concept landing page for anarlog, the local-first, open-source AI notepad for meetings.">
+<style>
+  :root{
+    --cream:#f6f1e7;--card:#fffdf8;--ink:#2b2620;--mute:#5e564c;--faint:#6e655b;--rule:rgba(43,38,32,.12);
+    --ochre:#c48a1c;--ochre-ink:#8a5a00;--ochre-soft:#f3e6c8;
+    --head:"Gill Sans Nova","Gill Sans MT","Gill Sans","Segoe UI Variable Display",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --read:"Sitka Text","Georgia",serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --r:12px;--ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--ochre-ink);outline-offset:3px;border-radius:6px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 40px}
+  .top .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:400 24px/1 var(--head);text-decoration:none;letter-spacing:.01em}
+  .top nav{display:flex;gap:26px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:44px 0 80px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:48px;align-items:center}
+  h1{margin:0;font:400 clamp(40px,4.4vw,58px)/1.06 var(--head);letter-spacing:-.012em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:36ch;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:var(--r);border:1px solid var(--rule);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .btn.primary:hover{background:#3b342c}
+  .btn.ghost{background:var(--card)}
+  .btn.ghost:hover{background:#fff}
+
+  .note{margin:0}
+  .card{background:var(--card);border-radius:16px;box-shadow:0 1px 0 rgba(43,38,32,.06),0 18px 40px -18px rgba(70,50,20,.28);padding:26px 28px}
+  .card .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+  .card .head h2{margin:0;font:400 22px/1.2 var(--head)}
+  .card .head span{font-size:14px;color:var(--faint)}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:20px;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .row:last-child{border-bottom:0;padding-bottom:2px}
+  .row .k{display:block;margin-bottom:4px;font-size:13px;font-weight:600;color:var(--faint)}
+  .row p{margin:0;font:400 16px/1.5 var(--read)}
+  .row ul{margin:0;padding-left:18px;font:400 16px/1.5 var(--read)}
+  .tag{align-self:start;margin-top:2px;padding:6px 10px;border-radius:8px;background:var(--ochre-soft);color:var(--ochre-ink);font-size:13px;line-height:1.35;font-weight:600;animation:tag 500ms var(--ease) both}
+  .row:nth-child(2) .tag{animation-delay:500ms}.row:nth-child(3) .tag{animation-delay:620ms}.row:nth-child(4) .tag{animation-delay:740ms}.row:nth-child(5) .tag{animation-delay:860ms}
+  @keyframes tag{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+  .note figcaption{margin-top:12px;font-size:14px;color:var(--faint);max-width:60ch}
+
+  section h2.sec{margin:0 0 12px;font:400 clamp(32px,3.6vw,44px)/1.1 var(--head);letter-spacing:-.008em}
+  .lede{margin:0 0 32px;max-width:62ch;color:var(--mute)}
+  .compare{padding:80px 0;background:var(--card);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .table-scroll{overflow-x:auto}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  table{width:100%;min-width:720px;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+  thead th{font:600 15px/1.3 var(--sans);color:var(--faint)}
+  thead th.us{color:var(--ink)}
+  tbody th{font-weight:600;width:20%}
+  td.us{color:var(--ink)}
+  td{color:var(--mute)}
+  .ahead{margin:36px 0 0;padding:22px 24px;border-radius:var(--r);background:var(--cream);max-width:760px}
+  .ahead h3{margin:0 0 6px;font:400 22px/1.25 var(--head)}
+  .ahead p{margin:0;color:var(--mute)}
+
+  .speed{padding:84px 0}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:8px}
+  .stat .what{margin:0 0 12px;font-weight:600}
+  .stat .nums{margin:0;font:400 clamp(30px,3.2vw,40px)/1.15 var(--head);font-variant-numeric:tabular-nums}
+  .stat .nums s{color:var(--faint);text-decoration-thickness:1px}
+  .stat .nums .to{color:var(--ochre-ink);margin:0 .3em}
+  .stat .how{margin:10px 0 0;font-size:15px;color:var(--faint)}
+  .speed .fine{margin:40px 0 0;font-size:15px;color:var(--faint);max-width:70ch}
+
+  .agents{padding:84px 0;border-top:1px solid var(--rule)}
+
+  .agents pre{margin:0;padding:20px 22px;border-radius:var(--r);background:var(--ink);font-size:15px;line-height:1.65;color:#efe8dc;overflow-x:auto;max-width:640px}
+  .agents pre .h{color:var(--ochre)}
+  .agents .promise{margin:24px 0 0;max-width:58ch;font:400 22px/1.4 var(--head)}
+
+  .install{padding:84px 0}
+  .install dl{margin:0;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:0 32px;max-width:900px}
+  .install dt,.install dd{padding:16px 0;border-top:1px solid var(--rule);margin:0}
+  .install dt{font-weight:600}
+  .install dd{color:var(--mute)}
+  .install dd code{font-size:15px;color:var(--ink);background:var(--card);padding:2px 6px;border-radius:6px}
+  .install .fine{margin:28px 0 0;font-size:15px;color:var(--faint);max-width:72ch}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:84ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1060px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .note{max-width:620px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .hero{padding:28px 0 56px}
+    .sub{font-size:18px}
+    .card{padding:20px}
+    .row{grid-template-columns:minmax(0,1fr);gap:10px}
+    .tag{justify-self:start}
+    .compare,.speed,.agents,.install{padding:56px 0}
+    .stats{grid-template-columns:minmax(0,1fr);gap:36px}
+    .install dl{grid-template-columns:minmax(0,1fr)}
+    .install dd{border-top:0;padding-top:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/fastrepl/anarlog">anarlog</a>
+    <nav aria-label="Primary">
+      <a class="opt" href="#compare">Compare</a>
+      <a href="#agents">CLI and MCP</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <h1 id="title" class="r">Notes from the call, without a bot in it.</h1>
+        <p class="sub r d1">anarlog listens to your device audio, can transcribe on your machine, and keeps notes in a local SQLite database.</p>
+        <div class="cta r d2">
+          <a class="btn primary" href="https://anarlog.so/download">Download anarlog</a>
+          <a class="btn ghost" href="https://github.com/fastrepl/anarlog">Read the source</a>
+        </div>
+      </div>
+      <figure class="note r d3">
+        <div class="card">
+          <div class="head"><h2>Weekly design review</h2><span>Illustrative note</span></div>
+          <div class="row"><div><span class="k">In the call</span><p>You and two colleagues. Nothing new in the participant list.</p></div><span class="tag">No bot joined</span></div>
+          <div class="row"><div><span class="k">Your memo</span><p>ship date? &nbsp;docs owner &nbsp;check empty states</p></div><span class="tag">Typed by you</span></div>
+          <div class="row"><div><span class="k">Transcript</span><p>"Let's lock the date once the docs have an owner."</p></div><span class="tag">This device, with Whisper</span></div>
+          <div class="row"><div><span class="k">Summary</span><ul><li>Ship date waits on a docs owner.</li><li>Empty states need one more pass.</li></ul></div><span class="tag">A local model through Ollama</span></div>
+          <div class="row"><div><span class="k">Saved</span><p>Notes and transcript, with the recording as a local file. Export Markdown any time.</p></div><span class="tag">Local SQLite</span></div>
+        </div>
+        <figcaption>The meeting and its choices are illustrative. Each tag says where that part ran; transcription and AI can also use a provider you pick or optional Anarlog Cloud (US).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="compare" id="compare" aria-labelledby="compare-h">
+    <div class="wrap">
+      <h2 class="sec" id="compare-h">Where your meetings live, side by side.</h2>
+      <p class="lede">All three write AI meeting notes. The README compares where meetings are stored and processed, and whether you can read the code.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col"><span class="vh">Question</span></th><th scope="col" class="us">anarlog</th><th scope="col">Granola</th><th scope="col">Otter</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bot in the call</th><td class="us">None. It captures your device audio.</td><td>None. It captures device audio for real-time transcription and doesn't keep a recording.</td><td>Optional. Otter Notetaker joins as a visible guest; the desktop app records without it.</td></tr>
+            <tr><th scope="row">Where meetings live</th><td class="us">Local SQLite on your computer.</td><td>Your Granola account, on AWS in the US, with a local cache.</td><td>Your Otter workspace, hosted on AWS.</td></tr>
+            <tr><th scope="row">Transcription and AI</th><td class="us">Your choice: on-device, a local server, your own key, or optional Cloud (US).</td><td>Granola's cloud. Bring-your-own models aren't available.</td><td>Otter's cloud. Desktop and offline recordings upload for transcription.</td></tr>
+            <tr><th scope="row">Source code</th><td class="us">MIT-licensed, on GitHub.</td><td>No open-source license listed.</td><td>No open-source license listed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ahead">
+        <h3>Where they're ahead</h3>
+        <p>Otter Notetaker can attend a call you skip, Granola runs a managed workspace for shared notes, and both have SOC 2 Type II reports. anarlog claims no SOC 2, ISO 27001 or HIPAA, and its optional cloud runs in the US.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="speed" aria-labelledby="speed-h">
+    <div class="wrap">
+      <h2 class="sec" id="speed-h">Rebuilt in GPUI.</h2>
+      <p class="lede">Anarlog 2.0 replaces the Tauri and system WebView shell with a native Rust UI. Your notes stay in the same SQLite database.</p>
+      <div class="stats">
+        <div class="stat"><p class="what">Cold launch, 5,000-note list</p><p class="nums"><s>4,404.8 ms</s><span class="to" aria-label="to">&rarr;</span>248.7 ms</p><p class="how">macOS, 1.4.35 compared with 2.0</p></div>
+        <div class="stat"><p class="what">Idle memory, window visible</p><p class="nums"><s>985.1 MiB</s><span class="to" aria-label="to">&rarr;</span>52.2 MiB</p><p class="how">macOS, 1.4.35 compared with 2.0</p></div>
+      </div>
+      <p class="fine">Linux and Windows results, the test fixture and caveats are in the team's post, <a href="https://anarlog.so/blog/rebuilding-anarlog-in-gpui/">Rebuilding Anarlog in GPUI</a>.</p>
+    </div>
+  </section>
+
+  <section class="agents" id="agents" aria-labelledby="agents-h">
+    <div class="wrap">
+      <h2 class="sec" id="agents-h">Let your agents read your meetings.</h2>
+      <p class="lede">The anarlog command is a CLI and a local MCP server in one executable. It reads the desktop app's local database, so agents can search and read meetings without a cloud account.</p>
+<pre><span class="h">{</span>
+  "mcpServers": {
+    "anarlog": {
+      "command": "anarlog",
+      "args": ["mcp"]
+    }
+  }
+<span class="h">}</span></pre>
+      <p class="promise">The local server opens no port and sends no meeting data to Anarlog's servers.</p>
+    </div>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <h2 class="sec" id="install-h">Install.</h2>
+      <p class="lede">Every release on GitHub carries a SHA-256 checksum for each build.</p>
+      <dl>
+        <dt>macOS 15 or later</dt><dd><code>brew install --cask anarlog</code>, or the DMG from the download page.</dd>
+        <dt>Debian and Ubuntu</dt><dd>A signed APT repository, then updates arrive through <code>apt upgrade</code>. Beta.</dd>
+        <dt>Linux, other</dt><dd>AppImage, a .deb or an Arch Linux PKGBUILD. Beta.</dd>
+        <dt>Windows x64</dt><dd>The installer or the Microsoft Store. Beta.</dd>
+      </dl>
+      <p class="fine">Live on-device transcription needs a supported Apple Silicon Mac. Built-in Whisper models also run on Apple Silicon, Windows and Linux, in batches rather than live.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Features, comparison, measurements and install channels from the anarlog README, read December 18, 2026; the README's vendor details were checked against their public pages in December 2026. Community app MIT; enterprise components commercially licensed. Formerly Hyprnote.</p>
+    <p><a href="https://github.com/fastrepl/anarlog">github.com/fastrepl/anarlog</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -2,11 +2,11 @@
 
 ![GooseDesigns — a daily montage of hero and landing-page UI design mockups for trending GitHub repositories](assets/banner.png)
 
-![Updated daily](https://img.shields.io/badge/updated-daily-5eead4?style=flat-square) ![390 mocks](https://img.shields.io/badge/mocks-390-1f6feb?style=flat-square) ![130 days](https://img.shields.io/badge/days-130-30363d?style=flat-square) [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-2ea043?style=flat-square)](https://newgoosefactory.github.io/GooseDesigns/) ![License MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
+![Updated daily](https://img.shields.io/badge/updated-daily-5eead4?style=flat-square) ![393 mocks](https://img.shields.io/badge/mocks-393-1f6feb?style=flat-square) ![131 days](https://img.shields.io/badge/days-131-30363d?style=flat-square) [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-2ea043?style=flat-square)](https://newgoosefactory.github.io/GooseDesigns/) ![License MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
 
 **A fresh set of landing-page and hero-section design mockups every morning.** GooseDesigns is an automated design-practice gallery: each day it reads [GitHub Trending](https://github.com/trending), picks the most interesting repositories — AI, autonomous agents, developer tools, local LLMs, and PKM — and reimagines each project's **hero / landing-page UI** in a rotating visual style. Real product copy, accessible contrast, intentional motion, and no generic AI-gradient slop.
 
-Use it for **UI inspiration, web-design examples, landing-page ideas, and front-end reference** — 390 mockups across 130 days and 22 style families, updated daily. See the **[full design catalog](CATALOG.md)** or the **[live gallery](https://newgoosefactory.github.io/GooseDesigns/)**.
+Use it for **UI inspiration, web-design examples, landing-page ideas, and front-end reference** — 393 mockups across 131 days and 22 style families, updated daily. See the **[full design catalog](CATALOG.md)** or the **[live gallery](https://newgoosefactory.github.io/GooseDesigns/)**.
 
 ## Browse
 
@@ -15,20 +15,21 @@ Use it for **UI inspiration, web-design examples, landing-page ideas, and front-
 - **[Design Taste Ledger](ledger.md)** · **[Concept: Design Taste](concept.md)**
 - **[Design system & discoverability spec](DESIGN.md)** — palette, type scale, the four style families, and how this repo is built for reach
 
-## Latest — Thursday, December 17
+## Latest — Friday, December 18
 
 <table><tr>
-<td align="center" width="33%"><a href="days/2026-12-17/"><img src="days/2026-12-17/01-gemini-skills.png" width="320" alt="google-gemini/gemini-skills"></a><br><sub><b>google-gemini/gemini-skills</b><br>ledger</sub></td>
-<td align="center" width="33%"><a href="days/2026-12-17/"><img src="days/2026-12-17/02-openpilot.png" width="320" alt="commaai/openpilot"></a><br><sub><b>commaai/openpilot</b><br>hud</sub></td>
-<td align="center" width="33%"><a href="days/2026-12-17/"><img src="days/2026-12-17/03-trivy.png" width="320" alt="aquasecurity/trivy"></a><br><sub><b>aquasecurity/trivy</b><br>patchbay</sub></td>
+<td align="center" width="33%"><a href="days/2026-12-18/"><img src="days/2026-12-18/01-cinetic.png" width="320" alt="Leonxlnx/cinetic"></a><br><sub><b>Leonxlnx/cinetic</b><br>poster</sub></td>
+<td align="center" width="33%"><a href="days/2026-12-18/"><img src="days/2026-12-18/02-unitycatalog.png" width="320" alt="unitycatalog/unitycatalog"></a><br><sub><b>unitycatalog/unitycatalog</b><br>constellation</sub></td>
+<td align="center" width="33%"><a href="days/2026-12-18/"><img src="days/2026-12-18/03-anarlog.png" width="320" alt="fastrepl/anarlog"></a><br><sub><b>fastrepl/anarlog</b><br>warm-minimal</sub></td>
 </tr></table>
 
-[See the full day →](days/2026-12-17/)
+[See the full day →](days/2026-12-18/)
 
 ## All reps
 
 | Date | Day | Mocks | Styles | Page |
 |------|-----|-------|--------|------|
+| 2026-12-18 | Friday | 3 | poster, constellation, warm-minimal | [open](days/2026-12-18/) |
 | 2026-12-17 | Thursday | 3 | ledger, hud, patchbay | [open](days/2026-12-17/) |
 | 2026-12-16 | Wednesday | 3 | data-viz, terminal-dark, strata | [open](days/2026-12-16/) |
 | 2026-12-15 | Tuesday | 3 | glass, specimen, mono-zine | [open](days/2026-12-15/) |

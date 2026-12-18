@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cinetic: the film, and the code to change it (concept)</title>
+<meta name="description" content="Concept landing page for Cinetic v3, a motion design skill for coding agents.">
+<style>
+  :root{
+    --paper:#f2eee5;--paper2:#e8e2d4;--ink:#1f2f8f;--ink2:#46538f;--rule:rgba(31,47,143,.2);
+    --coral:#d94a33;--coral-ink:#ad321c;
+    --display:"Franklin Gothic","Arial Narrow",sans-serif;
+    --body:"Franklin Gothic Book","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+    --bill:"Gill Sans Nova","Arial Narrow",sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--body);text-rendering:optimizeLegibility}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+  code,pre,kbd{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:600 condensed 25px/1 var(--display);letter-spacing:.01em;text-decoration:none}
+  .mark span{color:var(--ink2)}
+  .top nav{display:flex;gap:28px;font:400 16px/1 var(--body)}
+  .top nav a{text-decoration:none;color:var(--ink2);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .poster{padding:52px 0 64px}
+  .eyebrow{margin:0 0 18px;font:400 15px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  h1{margin:0;font:600 condensed clamp(54px,10vw,136px)/.9 var(--display);letter-spacing:-.01em;text-wrap:balance}
+  h1 .swap{font-style:normal;color:var(--coral);animation:ink 700ms var(--ease) 900ms both}
+  @keyframes ink{from{color:var(--ink)}to{color:var(--coral)}}
+  .sheet{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:56px;align-items:start}
+  .billing{margin:4px 0 0;font:300 condensed 30px/1.14 var(--bill);text-transform:uppercase;letter-spacing:.02em;max-width:26ch}
+  .billing small{font:400 condensed 16px/1 var(--bill);letter-spacing:.08em;color:var(--ink2);vertical-align:3px;margin-right:.3em}
+  .billing b{font-weight:400}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:50px;padding:0 24px;border:1.5px solid var(--ink);font:600 condensed 19px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#18257a}
+  .btn.ghost:hover{background:rgba(31,47,143,.07)}
+
+  .frame{margin:0}
+  .page{position:relative;aspect-ratio:16/9;background:var(--paper2);border:1.5px solid var(--ink);overflow:hidden}
+  .page .tc,.page .ex{position:absolute;font:400 13px/1 var(--mono);color:var(--ink2)}
+  .page .tc{top:12px;left:14px}
+  .page .tc b{font-weight:400;color:var(--coral-ink)}
+  .page .ex{bottom:12px;left:14px}
+  .page .word{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-56%);font:600 condensed clamp(72px,11vw,128px)/1 var(--display);color:var(--coral);animation:jump 900ms var(--ease) 700ms both}
+  @keyframes jump{0%{transform:translate(-50%,-56%)}35%{transform:translate(-50%,-78%)}70%{transform:translate(-50%,-52%)}100%{transform:translate(-50%,-56%)}}
+  .page svg{position:absolute;inset:0;width:100%;height:100%}
+  .page svg circle{fill:var(--coral);transform-box:fill-box;transform-origin:center;animation:drop 600ms var(--ease) both}
+  .page svg circle:nth-child(2n){animation-delay:1050ms}.page svg circle:nth-child(2n+1){animation-delay:1150ms}
+  @keyframes drop{from{transform:scale(0)}to{transform:none}}
+  .diff{margin:14px 0 0;padding:12px 14px;border:1.5px solid var(--rule);background:rgba(255,255,255,.35);font-size:15px;line-height:1.7;overflow-x:auto}
+  .diff .old{color:var(--ink2);text-decoration:line-through;text-decoration-thickness:1px}
+  .diff .new b{font-weight:400;color:var(--coral-ink)}
+  .frame figcaption{margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink2)}
+
+  section h2{margin:0 0 10px;font:600 condensed clamp(38px,4.8vw,60px)/1 var(--display);letter-spacing:-.005em}
+  section .lede{margin:0 0 36px;max-width:60ch;color:var(--ink2)}
+  .gives{border-top:1px solid var(--ink);padding:72px 0 80px}
+  .gives dl{margin:0}
+  .gives .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding:22px 0;border-top:1px solid var(--rule)}
+  .gives .row:first-child{border-top:0}
+  .gives dt{font:600 condensed 30px/1.1 var(--display)}
+  .gives dd{margin:0;align-self:center;max-width:52ch}
+
+  .briefs{background:var(--paper2);padding:80px 0}
+  .bgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+  blockquote{margin:0}
+  .feat p{margin:0;font:400 clamp(23px,2.4vw,29px)/1.34 var(--body)}
+  .side{display:grid;gap:28px}
+  .side blockquote{padding-left:18px;border-left:2px solid var(--ink)}
+  .side p{margin:0;font-size:18px}
+  .briefs .note{margin:40px 0 0;max-width:62ch;color:var(--ink2)}
+
+  .install{padding:80px 0 88px}
+  .lead-cmd{margin:0 0 28px;padding:20px 22px;background:var(--ink);color:var(--paper);font-size:18px;line-height:1.5;overflow-x:auto}
+  .lead-cmd .p{color:#aab3e0}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  .two h3{margin:0 0 8px;font:600 condensed 25px/1.1 var(--display)}
+  .two p{margin:0 0 10px;font-size:16px;color:var(--ink2)}
+  .two pre{margin:0;padding:14px 16px;border:1.5px solid var(--rule);font-size:15px;line-height:1.65;overflow-x:auto}
+  .render{margin:32px 0 0;max-width:64ch}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--ink2)}
+  footer p{margin:0 0 6px;max-width:80ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1060px){
+    .sheet{grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
+    .frame{max-width:560px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:15px}
+    .top nav .opt{display:none}
+    .poster{padding:36px 0 48px}
+    .eyebrow{font-size:13px}
+    .billing{font-size:24px}
+    .gives,.briefs,.install{padding:56px 0}
+    .gives .row{grid-template-columns:minmax(0,1fr);gap:8px}
+    .gives dt{font-size:26px}
+    .bgrid,.two{grid-template-columns:minmax(0,1fr)}
+    .lead-cmd{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/Leonxlnx/cinetic"><span>Leonxlnx /</span> cinetic</a>
+    <nav aria-label="Primary">
+      <a href="#install">Install</a>
+      <a class="opt" href="#briefs">Briefs</a>
+      <a href="https://github.com/Leonxlnx/cinetic/blob/main/docs/studio.md">Field guide</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="poster" aria-labelledby="title">
+    <div class="wrap">
+      <p class="eyebrow r">Cinetic v3 &middot; motion design for coding agents</p>
+      <h1 id="title" class="r d1">The film, and the code to <em class="swap">change</em> it.</h1>
+      <div class="sheet">
+        <div class="r d2">
+          <p class="billing"><small>a brief by</small> you <small>directed by</small> your coding agent <small>script, artwork, cut and export check with</small> <b>Cinetic Studio</b></p>
+          <div class="cta">
+            <a class="btn primary" href="#install">Install Studio</a>
+            <a class="btn ghost" href="https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.mp4">Watch the launch film</a>
+          </div>
+        </div>
+        <figure class="frame r d3">
+          <div class="page" role="img" aria-label="Illustrative frame: the word jump in coral ink, scattering drops across the page, at 00:46">
+            <span class="tc"><b>00:46</b> &middot; one frame</span>
+            <svg viewBox="0 0 520 292" aria-hidden="true" focusable="false">
+              <circle cx="112" cy="96" r="7"/><circle cx="148" cy="214" r="4"/><circle cx="394" cy="78" r="5"/><circle cx="430" cy="190" r="9"/>
+              <circle cx="88" cy="168" r="3"/><circle cx="352" cy="232" r="4"/><circle cx="458" cy="120" r="3"/><circle cx="182" cy="60" r="3"/>
+            </svg>
+            <p class="word" aria-hidden="true">jump</p>
+            <span class="ex">examples/jump</span>
+          </div>
+<pre class="diff table-scroll"><span class="old">ink = "Cobalt"</span>
+<span class="new">ink = "<b>Coral</b>"</span></pre>
+          <figcaption>Illustrative frame. The edit is the README's own: change one word, render one frame to check the palette, then watch the word jump.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="gives" aria-labelledby="gives-h">
+    <div class="wrap">
+      <h2 id="gives-h">What Studio gives the agent.</h2>
+      <p class="lede">For each creative decision in a cut, in the README's words.</p>
+      <dl>
+        <div class="row"><dt>What should move first?</dt><dd>Launch direction and a timed script rehearsal.</dd></div>
+        <div class="row"><dt>What stays in place through a cut?</dt><dd>Lettering and motion with measured baselines, outlines and spacing.</dd></div>
+        <div class="row"><dt>How can one shot become another?</dt><dd>Eight compositing effects with runnable examples, masks and timing.</dd></div>
+        <div class="row"><dt>Which score works with the picture?</dt><dd>A local listening room for matching levels, switching tracks and checking effects alone.</dd></div>
+        <div class="row"><dt>Where does the edit slow down?</dt><dd>Pace review, side-by-side playback and export checks.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="briefs" id="briefs" aria-labelledby="briefs-h">
+    <div class="wrap">
+      <h2 id="briefs-h">Start with a brief.</h2>
+      <p class="lede">Three from the README. You get the movie with music, and the source to edit.</p>
+      <div class="bgrid">
+        <blockquote class="feat"><p>Use $cinetic-studio to make a 20-second feature film for our translator. Show how the same invitation changes when you write to a friend instead of a new client. Deliver the movie with music, sound effects, credits and editable source.</p></blockquote>
+        <div class="side">
+          <blockquote><p>Use $cinetic-studio to explain why we don't see a solar eclipse every month. Show me what the Moon's shadow does. Make the answer clear without sound.</p></blockquote>
+          <blockquote><p>Use $cinetic-studio to make a launch film for our page editor. Use the river in our brochure to show how the new text wrap works.</p></blockquote>
+        </div>
+      </div>
+      <p class="note">Studio can start without a reference. The default is landscape 1920 &times; 1080 at 60 fps; name another size or running time in the brief.</p>
+    </div>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <h2 id="install-h">Install Studio.</h2>
+      <p class="lede">Pick one method. As a standalone skill, from your terminal:</p>
+<pre class="lead-cmd"><span class="p">$</span> npx skills add Leonxlnx/cinetic --skill cinetic-studio</pre>
+      <div class="two">
+        <div>
+          <h3>Codex CLI</h3>
+          <p>In your terminal. The plugin includes Studio and the Cinetic 2 Remotion kit.</p>
+<pre>codex plugin marketplace add Leonxlnx/cinetic
+codex plugin add cinetic@cinetic</pre>
+        </div>
+        <div>
+          <h3>Claude Code</h3>
+          <p>Inside Claude Code, one command at a time.</p>
+<pre>/plugin marketplace add Leonxlnx/cinetic
+/plugin install cinetic@cinetic</pre>
+        </div>
+      </div>
+      <p class="render">Rendering locally uses Python 3.10 or later and FFmpeg with libx264 and ffprobe. Start small with the <a href="https://github.com/Leonxlnx/cinetic/blob/main/docs/studio.md">field guide</a>, or <a href="https://github.com/Leonxlnx/cinetic/tree/main/examples/launch">study the cut</a> of the launch film.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Copy, briefs and commands from the Cinetic README, read December 18, 2026. MIT license. The Studio sound catalog links to recordings under their own terms.</p>
+    <p><a href="https://github.com/Leonxlnx/cinetic">github.com/Leonxlnx/cinetic</a></p>
+  </div>
+</footer>
+</body>
+</html>

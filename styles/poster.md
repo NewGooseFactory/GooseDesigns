@@ -1,9 +1,10 @@
 ﻿# Style — poster
 
-21 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+22 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-18](../days/2026-12-18/) | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | swap-coral | Print the whole poster in cobalt and let one headline word turn coral on load, the README's own one-word edit, with the frame and the line of code that changed it beside the billing block | Letting the page perform the README's one-word edit sells editable source before anyone reads a command | [png](../days/2026-12-18/01-cinetic.png) |
 | [2026-12-13](../days/2026-12-13/) | [abhinavxd/libredesk](https://github.com/abhinavxd/libredesk) | binary-orange | Make the distribution model the headline by setting ./libredesk at poster scale, because one binary is the product's main argument | A command as the headline says "self-hosted, one binary" faster than a sentence, provided the dependencies sit right beside it | [png](../days/2026-12-13/03-libredesk.png) |
 | [2026-10-11](../days/2026-10-11/) | [lyogavin/airllm](https://github.com/lyogavin/airllm) | layer-cobalt | Set the trick as the poster headline, then size each model's parameter count by scale while its VRAM chip stays the same size | When the labels grow and the chips do not, the claim reads before any explanation, and the disk cost sits right beside it | [png](../days/2026-10-11/03-airllm.png) |
 | [2026-10-04](../days/2026-10-04/) | [anthropics/claude-code](https://github.com/anthropics/claude-code) | clay | Set the single command as the poster headline, and strike through the install path the project has deprecated | When the whole entry point is one word, that word is the headline and everything else is setup | [png](../days/2026-10-04/01-claude-code.png) |
