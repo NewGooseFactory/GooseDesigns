@@ -1,9 +1,10 @@
 ﻿# Style — cell-grid
 
-7 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+8 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-19](../days/2026-12-19/) | [HiveForensics-AI/knolo-core](https://github.com/HiveForensics-AI/knolo-core) | catch-vermilion | Lay the guide's quote check out as a grid, with every location field matching and only the quoted text tinted, so "the image verifies but the edit is caught" becomes something you can see | One tinted cell among matching fields separates verified from true at a glance | [png](../days/2026-12-19/01-knolo-core.png) |
 | [2026-10-15](../days/2026-10-15/) | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | clay-orange | Draw all 315 directory entries as equal cells grouped by where their code lives, with the README's trust warning beside the install command | Counting where the code lives turns "trust each plugin" from boilerplate into something you can see | [png](../days/2026-10-15/01-claude-plugins.png) |
 | [2026-10-05](../days/2026-10-05/) | [tester-army/e2e](https://github.com/tester-army/e2e) | replay-cyan | Lay the four-line README test out as columns and the runs as rows, so you can see which line stops calling the model and which never will | Seeing agent.act go quiet while agent.assert stays live explains the cost model better than any token figure | [png](../days/2026-10-05/01-e2e.png) |
 | [2026-09-27](../days/2026-09-27/) | [zhaoxuya520/reverse-skill](https://github.com/zhaoxuya520/reverse-skill) | router-lime | Lay the pipeline out as equal cells, then tint the single cell that is a gate rather than a stage | Tinting one cell out of five says more about a security tool than the word responsible ever has | [png](../days/2026-09-27/03-reverse-skill.png) |

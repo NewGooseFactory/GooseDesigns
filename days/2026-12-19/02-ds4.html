@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DwarfStar: large models, hardware you own (concept)</title>
+<meta name="description" content="Concept landing page for DwarfStar (ds4), a small native inference engine for a few excellent open-weight models.">
+<style>
+  :root{
+    --bg:#f7f7f5;--ink:#0d0d0d;--mute:#3f3f3f;--faint:#575757;--line:#0d0d0d;--soft:#e9e9e6;
+    --blue:#1f3dff;
+    --sans:Arial,"Helvetica Neue",Helvetica,sans-serif;
+    --mono:"Cascadia Mono",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:2px solid var(--line)}
+  .top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:700 18px/1 var(--mono);text-decoration:none}
+  .top nav{display:flex;gap:0;height:100%}
+  .top nav a{display:flex;align-items:center;padding:0 18px;border-left:2px solid var(--line);font:700 14px/1 var(--mono);text-decoration:none;text-transform:uppercase}
+  .top nav a:hover{background:var(--ink);color:var(--bg)}
+
+  .hero{border-bottom:2px solid var(--line)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:0;padding-top:0;padding-bottom:0}
+  .pitch{padding:56px 48px 56px 0;border-right:2px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+  .name{margin:0 0 18px;font:700 14px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+  h1{margin:0;font:700 clamp(44px,4.4vw,56px)/1 var(--sans);letter-spacing:-.03em}
+  .sub{margin:24px 0 0;max-width:34ch;font-size:20px;line-height:1.45;color:var(--mute)}
+  .cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:0}
+  .btn{display:inline-flex;align-items:center;height:52px;padding:0 24px;border:2px solid var(--line);font:700 15px/1 var(--mono);text-transform:uppercase;text-decoration:none;white-space:nowrap}
+  .btn + .btn{border-left:0}
+  .btn.primary{background:var(--ink);color:var(--bg)}
+  .btn.primary:hover{background:var(--blue);border-color:var(--blue)}
+  .btn.ghost:hover{background:var(--ink);color:var(--bg)}
+
+  .index{padding:40px 0 40px 40px}
+  .index h2{margin:0 0 14px;font:700 14px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+  .machines{border:2px solid var(--line)}
+  .m{display:grid;grid-template-columns:minmax(0,1fr) 190px;border-top:2px solid var(--line)}
+  .m:first-child{border-top:0}
+  .m > div{padding:14px 16px}
+  .m .what{font:700 17px/1.3 var(--sans)}
+  .m .what small{display:block;margin-top:4px;font:400 14px/1.35 var(--sans);color:var(--faint)}
+  .m .cmd{border-left:2px solid var(--line);font:700 15px/1.3 var(--mono);display:flex;align-items:center}
+  .m.primary{background:var(--blue);color:#fff}
+  .m.primary .what small{color:#e3e7ff}
+  .m.primary .cmd{border-left-color:#fff}
+  .first{margin-top:18px;border:2px solid var(--line);background:var(--ink);color:var(--bg)}
+  .first p{margin:0;padding:10px 16px;border-bottom:2px solid #333;font:700 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+  .first pre{margin:0;padding:14px 16px;font-size:15px;line-height:1.7;overflow-x:auto}
+  .first pre span{color:#9a9a9a}
+  .smaller{margin:14px 0 0;font-size:15px;color:var(--mute)}
+
+  section h2.sec{margin:0 0 12px;font:700 clamp(34px,3.8vw,48px)/1.02 var(--sans);letter-spacing:-.025em}
+  .lede{margin:0 0 32px;max-width:62ch;color:var(--mute)}
+  .speed{padding:72px 0;border-bottom:2px solid var(--line)}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;min-width:680px;border-collapse:collapse;border:2px solid var(--line)}
+  th,td{padding:14px 16px;border:2px solid var(--line);text-align:left}
+  thead th{font:700 13px/1.25 var(--mono);text-transform:uppercase;letter-spacing:.03em;background:var(--soft)}
+  td.n{text-align:right;font:700 28px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  thead th.n{text-align:right}
+  tbody th{font:700 17px/1.3 var(--sans)}
+  tbody th small{display:block;margin-top:4px;font:400 14px/1.3 var(--sans);color:var(--faint)}
+  .cond{margin:18px 0 0;max-width:80ch;font-size:15px;color:var(--mute)}
+  .cond code{font-size:14px}
+
+  .narrow{padding:72px 0;border-bottom:2px solid var(--line)}
+  .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:2px solid var(--line)}
+  .rules div{padding:24px 24px 26px;border-top:2px solid var(--line)}
+  .rules div:nth-child(-n+2){border-top:0}
+  .rules div:nth-child(2n){border-left:2px solid var(--line)}
+  .rules h3{margin:0 0 8px;font:700 22px/1.2 var(--sans);letter-spacing:-.01em}
+  .rules p{margin:0;color:var(--mute);max-width:46ch}
+
+  .agent{padding:72px 0;border-bottom:2px solid var(--line)}
+  .agent .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+  .term{margin:0;padding:18px 20px;background:var(--ink);color:#f1f1ef;border:2px solid var(--line);font-size:15px;line-height:1.75;overflow-x:auto}
+  .term .c{color:#9a9a9a}
+  .agent .after{margin:16px 0 0;max-width:60ch;color:var(--mute)}
+  .sess{width:100%;min-width:0;border-collapse:collapse}
+  .sess td{padding:10px 12px;font-size:15px}
+  .sess td:first-child{font:700 15px/1.3 var(--mono);white-space:nowrap;width:1%}
+
+  .disclose{padding:72px 0 80px}
+  .disclose blockquote{margin:0;max-width:46ch;font:700 clamp(23px,2.3vw,29px)/1.25 var(--sans);letter-spacing:-.01em}
+  .disclose cite{display:block;margin-top:12px;font:700 13px/1 var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.04em;color:var(--faint)}
+  .disclose .thanks{margin:24px 0 0;max-width:68ch;color:var(--mute)}
+
+  footer{border-top:2px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:90ch}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .pitch{padding:44px 0;border-right:0;border-bottom:2px solid var(--line)}
+    .index{padding:32px 0 40px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav a{padding:0 12px;font-size:13px}
+    .top nav .opt{display:none}
+    .sub{font-size:18px}
+    .m{grid-template-columns:minmax(0,1fr)}
+    .m .cmd{border-left:0;border-top:2px solid var(--line);padding-top:10px;padding-bottom:12px}
+    .m.primary .cmd{border-top-color:#fff}
+    .speed,.narrow,.agent,.disclose{padding:52px 0}
+    .rules{grid-template-columns:minmax(0,1fr)}
+    .rules div:nth-child(2){border-top:2px solid var(--line)}
+    .rules div:nth-child(2n){border-left:0}
+    .agent .cols{grid-template-columns:minmax(0,1fr);gap:28px}
+    td.n{font-size:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/antirez/ds4">antirez/ds4</a>
+    <nav aria-label="Primary">
+      <a href="#start">Start</a>
+      <a class="opt" href="#speed">Speed</a>
+      <a href="#agent">Agent</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div class="pitch">
+        <p class="name">DwarfStar</p>
+        <h1 id="title">Large models.<br>Hardware you own.</h1>
+        <p class="sub">A small native inference engine for a few excellent open-weight models, on Metal, CUDA and ROCm.</p>
+        <div class="cta">
+          <a class="btn primary" href="#start">Find your build</a>
+          <a class="btn ghost" href="https://github.com/antirez/ds4">Read the README</a>
+        </div>
+      </div>
+      <div class="index" id="start">
+        <h2>Find your machine</h2>
+        <div class="machines">
+          <div class="m primary"><div class="what">Mac with Apple Silicon<small>Metal, the primary target</small></div><div class="cmd">make</div></div>
+          <div class="m"><div class="what">NVIDIA DGX Spark<small>The main CUDA goal</small></div><div class="cmd">make cuda-spark</div></div>
+          <div class="m"><div class="what">Strix Halo<small>ROCm, such as the Framework Desktop</small></div><div class="cmd">make strix-halo</div></div>
+          <div class="m"><div class="what">One or more CUDA cards<small>Ada and L40S included</small></div><div class="cmd">make cuda-generic</div></div>
+        </div>
+        <div class="first">
+          <p>First run, 96 or 128 GB</p>
+<pre>./download_model.sh ds4f-q2
+./ds4</pre>
+        </div>
+        <p class="smaller">On a 64 GB Mac, start with qwen38-q2. With less memory, SSD streaming runs larger models at a decent speed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="speed" id="speed" aria-labelledby="speed-h">
+    <div class="wrap">
+      <h2 class="sec" id="speed-h">Measured on the machines it was built on.</h2>
+      <p class="lede">The three development machines, one model, one prompt. Tokens per second.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Machine</th><th scope="col" class="n">Read the prompt</th><th scope="col" class="n">Generate</th><th scope="col" class="n">Generate with --mtp</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">M5 Max<small>40 GPU cores, Metal</small></th><td class="n">1,832</td><td class="n">69.2</td><td class="n">79.3</td></tr>
+            <tr><th scope="row">DGX Spark<small>CUDA</small></th><td class="n">2,300</td><td class="n">35.7</td><td class="n">40.5</td></tr>
+            <tr><th scope="row">Gorgon Halo<small>Radeon 8065S, ROCm</small></th><td class="n">1,445</td><td class="n">25.5</td><td class="n">30.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cond">Qwen4-35B-A3B at Q4, fed the first 8,192 tokens of <i>I promessi sposi</i> and asked for 96 more, with greedy decoding and a warm disk cache. How much <code>--mtp</code> helps depends on the text: on 1,024 tokens of C from Redis, the Mac went from 71 to 105.</p>
+    </div>
+  </section>
+
+  <section class="narrow" aria-labelledby="narrow-h">
+    <div class="wrap">
+      <h2 class="sec" id="narrow-h">Deliberately narrow.</h2>
+      <p class="lede">An engine specialized for a few models, in the README's terms.</p>
+      <div class="rules">
+        <div><h3>Not a general GGUF runner</h3><p>Use the GGUF files the project produces. They are part of the project itself.</p></div>
+        <div><h3>Opportunistic model support</h3><p>It follows the best open weights for useful machine sizes. A model may be removed when a better replacement arrives.</p></div>
+        <div><h3>Tested together</h3><p>Model loading, prompt rendering, tool calls, KV state, the HTTP server and the coding agent are built and tested together.</p></div>
+        <div><h3>Beta quality</h3><p>A big QA run comes before each release. Instabilities and regressions are definitely possible.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="agent" id="agent" aria-labelledby="agent-h">
+    <div class="wrap">
+      <h2 class="sec" id="agent-h">A coding agent with a log you can grep.</h2>
+      <p class="lede">ds4-agent runs inference directly, without a separate HTTP server, and uses the model's native tool format.</p>
+      <div class="cols">
+        <div>
+<pre class="term table-scroll"><span class="c"># earlier exchanges, even after context compaction</span>
+grep -nF 'build failed' "$DS4_CHAT_LOG"</pre>
+          <p class="after">Each chat gets its own file under ~/.ds4/chatlogs/, with a turn number and a speaker on every line. Private reasoning and tool output are left out, and the logs are readable only by your user by default.</p>
+        </div>
+        <table class="sess" aria-label="Session commands">
+          <tbody>
+            <tr><td>/save</td><td>Save the current session</td></tr>
+            <tr><td>/list</td><td>List saved sessions</td></tr>
+            <tr><td>/switch &lt;sha&gt;</td><td>Resume a session</td></tr>
+            <tr><td>/strip &lt;sha&gt;</td><td>Keep text and title, drop the KV payload</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="disclose" aria-labelledby="disclose-h">
+    <div class="wrap">
+      <h2 class="sec" id="disclose-h">AI, fully disclosed.</h2>
+      <blockquote><p style="margin:0">This software is developed with strong assistance from AI coding agents and with humans leading the ideas, testing, and debugging.</p><cite>The README, AI full disclosure</cite></blockquote>
+      <p class="thanks">And it would not exist without llama.cpp and GGML. ds4.c does not link against GGML, but some pieces are retained or adapted under the MIT license, and the GGML authors' copyright notice stays in the LICENSE file.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Builds, measurements, scope and agent details from the DwarfStar README, read December 19, 2026. MIT license.</p>
+    <p><a href="https://github.com/antirez/ds4">github.com/antirez/ds4</a></p>
+  </div>
+</footer>
+</body>
+</html>

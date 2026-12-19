@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GNM: change the expression, keep the identity (concept)</title>
+<meta name="description" content="Concept landing page for GNM, Google's open ecosystem of parametric human models and perception stacks.">
+<style>
+  :root{
+    --bg:#0f1213;--bg2:#141819;--ink:#e8ecea;--mute:#a6afab;--faint:#8b948f;--rule:rgba(232,236,234,.12);--trace:#cfd6d2;
+    --lime:#c6f24e;--lime-ink:#141b06;
+    --disp:"Tw Cen MT","Century Gothic","Segoe UI Variable Display",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:400 26px/1 var(--disp);letter-spacing:.02em;text-decoration:none}
+  .mark span{font:400 14px/1 var(--mono);color:var(--faint);margin-left:10px;letter-spacing:0}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:52px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:56px;align-items:center}
+  .eyebrow{margin:0 0 16px;font:400 14px/1 var(--mono);color:var(--lime)}
+  h1{margin:0;font:400 clamp(40px,4vw,52px)/1.04 var(--disp);letter-spacing:-.005em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:36ch;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:6px;border:1px solid var(--rule);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+  .btn.primary:hover{background:#d3f76f}
+  .btn.ghost{color:var(--ink)}
+  .btn.ghost:hover{border-color:rgba(232,236,234,.36)}
+
+  .tracks{margin:0}
+  .track{padding:14px 0;border-top:1px solid var(--rule)}
+  .track:first-child{border-top:0;padding-top:0}
+  .tl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
+  .tl b{font:600 15px/1.3 var(--sans)}
+  .tl span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .track svg{display:block;width:100%;height:auto}
+  .w{fill:none;stroke:var(--trace);stroke-linecap:butt}
+  .w.id{stroke-width:1.2}
+  .w.ex{stroke:var(--lime);stroke-width:.85}
+  .w.exa{animation:out 700ms var(--ease) 1100ms both}
+  .w.exb{animation:in 700ms var(--ease) 1100ms both}
+  @keyframes out{from{opacity:1}to{opacity:0}}
+  @keyframes in{from{opacity:0}to{opacity:1}}
+  .axis{stroke:rgba(232,236,234,.16);stroke-width:1}
+  .blk rect{fill:var(--trace)}
+  .track.ex .tl b{color:var(--lime)}
+  .tracks figcaption{margin-top:14px;font-size:14px;line-height:1.5;color:var(--faint);max-width:62ch}
+
+  section h2{margin:0 0 12px;font:400 clamp(34px,3.6vw,46px)/1.06 var(--disp)}
+  .lede{margin:0 0 40px;max-width:62ch;color:var(--mute)}
+  .pipe{border-top:1px solid var(--rule);padding:80px 0}
+  .stages{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--trace)}
+  .stages li{position:relative;padding:28px 24px 0 0}
+  .stages li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--trace)}
+  .stages li:nth-child(3)::before{background:var(--lime);border-color:var(--lime)}
+  .stages .n{display:block;margin-bottom:10px;font:400 13px/1 var(--mono);color:var(--faint)}
+  .stages h3{margin:0 0 8px;font:600 18px/1.3 var(--sans)}
+  .stages p{margin:0;font-size:15px;line-height:1.55;color:var(--mute)}
+  .stages code{font-size:13px;color:var(--ink)}
+
+  .anatomy{background:var(--bg2);padding:80px 0}
+  .acols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+  .big{margin:0;font:400 clamp(30px,3vw,40px)/1.15 var(--disp)}
+  .acols dl{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 24px}
+  .acols dt,.acols dd{padding:14px 0;border-top:1px solid var(--rule);margin:0}
+  .acols dt{font:600 16px/1.4 var(--sans)}
+  .acols dd{color:var(--mute)}
+  .acols dd code{font-size:14px;color:var(--ink)}
+
+  .data{padding:84px 0}
+  .data blockquote{margin:0;max-width:30ch;font:400 clamp(30px,3.2vw,42px)/1.15 var(--disp)}
+  .data p.more{margin:24px 0 0;max-width:62ch;color:var(--mute)}
+
+  .install{border-top:1px solid var(--rule);padding:80px 0 88px}
+  .steps{margin:0;padding:0;list-style:none;display:grid;gap:20px;max-width:820px}
+  .steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+  .steps .n{font:400 13px/1.9 var(--mono);color:var(--faint)}
+  .steps p{margin:0 0 8px}
+  .steps pre{margin:0;padding:12px 16px;border-radius:6px;background:var(--bg2);border:1px solid var(--rule);font-size:14px;line-height:1.7;overflow-x:auto}
+  .cite{margin:36px 0 0;max-width:68ch;color:var(--mute)}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:86ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .tracks{max-width:600px}
+    .stages{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+    .acols{grid-template-columns:minmax(0,1fr);gap:32px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .pipe,.anatomy,.data,.install{padding:56px 0}
+    .stages{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid var(--trace);row-gap:28px}
+    .stages li{padding:0 0 0 22px}
+    .stages li::before{top:4px;left:-5px}
+    .acols dl{grid-template-columns:minmax(0,1fr)}
+    .acols dd{border-top:0;padding-top:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .w.exa{opacity:0}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/google/GNM">GNM<span>google/GNM</span></a>
+    <nav aria-label="Primary">
+      <a class="opt" href="#pipeline">Prediction</a>
+      <a href="#anatomy">The model</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow r">GNM, pronounced genome</p>
+        <h1 id="title" class="r d1">Change the expression. Keep the identity.</h1>
+        <p class="sub r d2">GNM Head is an open statistical 3D model of the human head, with separate parameters for identity, expression and pose.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#install">Install GNM</a>
+          <a class="btn ghost" href="https://arxiv.org/abs/2607.23687">Read the technical report</a>
+        </div>
+      </div>
+      <figure class="tracks r d4" aria-labelledby="tracks-cap">
+        <div class="track">
+          <div class="tl"><b>Identity</b><span>253 parameters</span></div>
+          <svg viewBox="0 0 520 56" aria-hidden="true" focusable="false"><line class="axis" x1="0" y1="28" x2="520" y2="28"/><path class="w id" d="M1.03 7.14V48.86M3.08 19.73V36.27M5.14 8.74V47.26M7.19 17.4V38.6M9.25 7.5V48.5M11.3 12.86V43.14M13.36 20.47V35.53M15.42 15.57V40.43M17.47 20.3V35.7M19.53 13.13V42.87M21.58 7.14V48.86M23.64 7.63V48.37M25.69 13.6V42.4M27.75 16.76V39.24M29.8 14.13V41.87M31.86 16.81V39.19M33.91 18.83V37.17M35.97 12.5V43.5M38.02 11.89V44.11M40.08 13.13V42.87M42.13 13.59V42.41M44.19 15.84V40.16M46.25 9.85V46.15M48.3 18.11V37.89M50.36 11.72V44.28M52.41 12.56V43.44M54.47 17.65V38.35M56.52 20.05V35.95M58.58 14.22V41.78M60.63 12.42V43.58M62.69 18.69V37.31M64.74 21.18V34.82M66.8 17.92V38.08M68.85 16.96V39.04M70.91 22.43V33.57M72.96 14.58V41.42M75.02 16.05V39.95M77.08 20.62V35.38M79.13 17.1V38.9M81.19 13.73V42.27M83.24 16.2V39.8M85.3 16.06V39.94M87.35 22.26V33.74M89.41 14.62V41.38M91.46 22.25V33.75M93.52 17.86V38.14M95.57 20.63V35.37M97.63 17.76V38.24M99.68 20.01V35.99M101.74 22.39V33.61M103.79 22.33V33.67M105.85 21.63V34.37M107.91 19.07V36.93M109.96 21.25V34.75M112.02 23.82V32.18M114.07 23.6V32.4M116.13 23.21V32.79M118.18 19.26V36.74M120.24 17.9V38.1M122.29 17.99V38.01M124.35 23.81V32.19M126.4 17.38V38.62M128.46 20.07V35.93M130.51 21.65V34.35M132.57 18.88V37.12M134.62 24.6V31.4M136.68 24.71V31.29M138.74 22.92V33.08M140.79 18.72V37.28M142.85 18.65V37.35M144.9 23.81V32.19M146.96 21.31V34.69M149.01 20.75V35.25M151.07 22.8V33.2M153.12 23.04V32.96M155.18 23.5V32.5M157.23 24.52V31.48M159.29 22.27V33.73M161.34 19.58V36.42M163.4 21.92V34.08M165.45 24.8V31.2M167.51 23.53V32.47M169.57 20.15V35.85M171.62 25.39V30.61M173.68 21.83V34.17M175.73 22.86V33.14M177.79 25.2V30.8M179.84 25.62V30.38M181.9 24.09V31.91M183.95 25.49V30.51M186.01 21.96V34.04M188.06 24.28V31.72M190.12 22.41V33.59M192.17 24.35V31.65M194.23 24.51V31.49M196.28 23.36V32.64M198.34 20.98V35.02M200.4 21.26V34.74M202.45 24.65V31.35M204.51 21.46V34.54M206.56 22.37V33.63M208.62 24.8V31.2M210.67 24.18V31.82M212.73 23.54V32.46M214.78 22.77V33.23M216.84 22.99V33.01M218.89 25.48V30.52M220.95 23.06V32.94M223 24.51V31.49M225.06 21.89V34.11M227.11 25.15V30.85M229.17 22.26V33.74M231.23 25.54V30.46M233.28 23.97V32.03M235.34 22.83V33.17M237.39 25.3V30.7M239.45 25.85V30.15M241.5 22.88V33.12M243.56 23.87V32.13M245.61 25.1V30.9M247.67 24.46V31.54M249.72 24.24V31.76M251.78 22.89V33.11M253.83 26.17V29.83M255.89 25.97V30.03M257.94 25.16V30.84M260 23.93V32.07M262.06 23.84V32.16M264.11 25.92V30.08M266.17 25.08V30.92M268.22 22.87V33.13M270.28 23.92V32.08M272.33 24.37V31.63M274.39 24.15V31.85M276.44 24.01V31.99M278.5 25.85V30.15M280.55 24.48V31.52M282.61 24.37V31.63M284.66 24.19V31.81M286.72 24.77V31.23M288.77 23.4V32.6M290.83 26.01V29.99M292.89 23.56V32.44M294.94 24.41V31.59M297 26.13V29.87M299.05 25.45V30.55M301.11 25.19V30.81M303.16 23.37V32.63M305.22 23.5V32.5M307.27 25.38V30.62M309.33 23.86V32.14M311.38 24.23V31.77M313.44 25.63V30.37M315.49 26.13V29.87M317.55 25.49V30.51M319.6 25.79V30.21M321.66 24.5V31.5M323.72 24.33V31.67M325.77 24.23V31.77M327.83 24.23V31.77M329.88 24.21V31.79M331.94 24.79V31.21M333.99 26.41V29.59M336.05 26.21V29.79M338.1 24.4V31.6M340.16 26.47V29.53M342.21 24.58V31.42M344.27 24.82V31.18M346.32 23.92V32.08M348.38 23.84V32.16M350.43 26.25V29.75M352.49 26.59V29.41M354.55 26.08V29.92M356.6 25.62V30.38M358.66 25.03V30.97M360.71 26.56V29.44M362.77 25.77V30.23M364.82 25.01V30.99M366.88 26.19V29.81M368.93 25.38V30.62M370.99 25.26V30.74M373.04 25.86V30.14M375.1 24.59V31.41M377.15 26.72V29.28M379.21 25.22V30.78M381.26 24.16V31.84M383.32 24.88V31.12M385.38 26.58V29.42M387.43 24.79V31.21M389.49 25.65V30.35M391.54 24.66V31.34M393.6 24.43V31.57M395.65 25.94V30.06M397.71 26.59V29.41M399.76 24.35V31.65M401.82 26.12V29.88M403.87 25.16V30.84M405.93 24.86V31.14M407.98 26.53V29.47M410.04 25.6V30.4M412.09 24.57V31.43M414.15 26.08V29.92M416.21 24.52V31.48M418.26 25.9V30.1M420.32 25.07V30.93M422.37 25.49V30.51M424.43 26.82V29.18M426.48 24.5V31.5M428.54 26.39V29.61M430.59 24.52V31.48M432.65 26.21V29.79M434.7 26.68V29.32M436.76 25V31M438.81 24.98V31.02M440.87 24.64V31.36M442.92 25.34V30.66M444.98 26.9V29.1M447.04 24.86V31.14M449.09 24.63V31.37M451.15 26.73V29.27M453.2 24.58V31.42M455.26 26.82V29.18M457.31 26.49V29.51M459.37 25.41V30.59M461.42 24.62V31.38M463.48 25.04V30.96M465.53 24.55V31.45M467.59 25.5V30.5M469.64 26.56V29.44M471.7 26.93V29.07M473.75 26.4V29.6M475.81 26.71V29.29M477.87 26.8V29.2M479.92 26.39V29.61M481.98 26.66V29.34M484.03 26.49V29.51M486.09 24.7V31.3M488.14 25.28V30.72M490.2 26.66V29.34M492.25 24.97V31.03M494.31 24.73V31.27M496.36 26.38V29.62M498.42 26.81V29.19M500.47 26.71V29.29M502.53 26.45V29.55M504.58 25.29V30.71M506.64 24.73V31.27M508.7 26.83V29.17M510.75 25.8V30.2M512.81 24.98V31.02M514.86 26.39V29.61M516.92 26.91V29.09M518.97 26.28V29.72"/></svg>
+        </div>
+        <div class="track ex">
+          <div class="tl"><b>Expression</b><span>383 parameters</span></div>
+          <svg viewBox="0 0 520 56" aria-hidden="true" focusable="false"><line class="axis" x1="0" y1="28" x2="520" y2="28"/><path class="w ex exa" d="M0.68 17.29V38.71M2.04 12.61V43.39M3.39 8.14V47.86M4.75 15.35V40.65M6.11 18.34V37.66M7.47 6.49V49.51M8.83 5.69V50.31M10.18 20.42V35.58M11.54 7.06V48.94M12.9 13.13V42.87M14.26 20.67V35.33M15.61 17.91V38.09M16.97 16.87V39.13M18.33 7.86V48.14M19.69 12.08V43.92M21.04 17.84V38.16M22.4 21.35V34.65M23.76 16.73V39.27M25.12 21.66V34.34M26.48 8.4V47.6M27.83 19.19V36.81M29.19 11.84V44.16M30.55 19.7V36.3M31.91 8.88V47.12M33.26 13.53V42.47M34.62 19.09V36.91M35.98 12.76V43.24M37.34 10.11V45.89M38.69 10.24V45.76M40.05 12.66V43.34M41.41 11.03V44.97M42.77 22.25V33.75M44.13 10.95V45.05M45.48 21.11V34.89M46.84 11.02V44.98M48.2 16.81V39.19M49.56 11.85V44.15M50.91 20.28V35.72M52.27 19.08V36.92M53.63 18.97V37.03M54.99 17.92V38.08M56.34 20.66V35.34M57.7 14.72V41.28M59.06 21.66V34.34M60.42 16.89V39.11M61.78 21.17V34.83M63.13 19.96V36.04M64.49 20.04V35.96M65.85 21.66V34.34M67.21 20.85V35.15M68.56 15.16V40.84M69.92 14.35V41.65M71.28 19.53V36.47M72.64 19.98V36.02M73.99 22.43V33.57M75.35 16.36V39.64M76.71 17.34V38.66M78.07 19.2V36.8M79.43 23.39V32.61M80.78 16.66V39.34M82.14 20.43V35.57M83.5 24.14V31.86M84.86 19.72V36.28M86.21 21.63V34.37M87.57 19.13V36.87M88.93 17.86V38.14M90.29 18.23V37.77M91.64 23.28V32.72M93 22.85V33.15M94.36 22.48V33.52M95.72 19.87V36.13M97.08 24.27V31.73M98.43 17.51V38.49M99.79 20.76V35.24M101.15 20.15V35.85M102.51 18.15V37.85M103.86 23.9V32.1M105.22 24.73V31.27M106.58 19.29V36.71M107.94 19.84V36.16M109.3 24.02V31.98M110.65 23.52V32.48M112.01 21.42V34.58M113.37 19.68V36.32M114.73 20.25V35.75M116.08 22.57V33.43M117.44 25.03V30.97M118.8 18.86V37.14M120.16 23.46V32.54M121.51 22.82V33.18M122.87 23.88V32.12M124.23 21.92V34.08M125.59 20.56V35.44M126.95 23.62V32.38M128.3 21.13V34.87M129.66 24.23V31.77M131.02 19.59V36.41M132.38 25.31V30.69M133.73 23.94V32.06M135.09 21.95V34.05M136.45 24.48V31.52M137.81 22.33V33.67M139.16 21.32V34.68M140.52 23.26V32.74M141.88 24.87V31.13M143.24 21.75V34.25M144.6 23.84V32.16M145.95 20.77V35.23M147.31 20.42V35.58M148.67 23.19V32.81M150.03 24.46V31.54M151.38 20.91V35.09M152.74 25.63V30.37M154.1 25.09V30.91M155.46 24.02V31.98M156.81 22.63V33.37M158.17 25.21V30.79M159.53 21.44V34.56M160.89 25.3V30.7M162.25 25.14V30.86M163.6 23.74V32.26M164.96 21.09V34.91M166.32 25.01V30.99M167.68 21.6V34.4M169.03 24.44V31.56M170.39 24.73V31.27M171.75 24.33V31.67M173.11 22.44V33.56M174.46 24.85V31.15M175.82 22.9V33.1M177.18 24.29V31.71M178.54 21.78V34.22M179.9 23.13V32.87M181.25 24.05V31.95M182.61 24.89V31.11M183.97 21.71V34.29M185.33 23.56V32.44M186.68 22.04V33.96M188.04 22.49V33.51M189.4 22.01V33.99M190.76 25.54V30.46M192.11 25.89V30.11M193.47 23.87V32.13M194.83 24.82V31.18M196.19 24.37V31.63M197.55 23.02V32.98M198.9 25.56V30.44M200.26 22.29V33.71M201.62 22.97V33.03M202.98 22.9V33.1M204.33 22.85V33.15M205.69 25.45V30.55M207.05 25.84V30.16M208.41 22.76V33.24M209.77 22.93V33.07M211.12 23.69V32.31M212.48 24.82V31.18M213.84 26.12V29.88M215.2 24.8V31.2M216.55 23.69V32.31M217.91 23.17V32.83M219.27 22.68V33.32M220.63 24.93V31.07M221.98 24.68V31.32M223.34 24.03V31.97M224.7 24.03V31.97M226.06 23.07V32.93M227.42 24V32M228.77 23.21V32.79M230.13 24.09V31.91M231.49 23.71V32.29M232.85 26.4V29.6M234.2 23.3V32.7M235.56 26.4V29.6M236.92 23.73V32.27M238.28 24.06V31.94M239.63 24.99V31.01M240.99 26.04V29.96M242.35 24.68V31.32M243.71 23.37V32.63M245.07 24.29V31.71M246.42 26.37V29.63M247.78 24.66V31.34M249.14 25.55V30.45M250.5 24.22V31.78M251.85 23.89V32.11M253.21 26.19V29.81M254.57 25.15V30.85M255.93 24.68V31.32M257.28 25.12V30.88M258.64 26.54V29.46M260 23.54V32.46M261.36 23.96V32.04M262.72 24.68V31.32M264.07 24.24V31.76M265.43 25.8V30.2M266.79 25.68V30.32M268.15 26.53V29.47M269.5 25.42V30.58M270.86 26.32V29.68M272.22 24.29V31.71M273.58 24.58V31.42M274.93 25.63V30.37M276.29 23.72V32.28M277.65 24.81V31.19M279.01 26.22V29.78M280.37 26.48V29.52M281.72 24.62V31.38M283.08 25.3V30.7M284.44 24.86V31.14M285.8 25.68V30.32M287.15 24.36V31.64M288.51 25.02V30.98M289.87 25.49V30.51M291.23 26.33V29.67M292.58 23.99V32.01M293.94 25.72V30.28M295.3 24.42V31.58M296.66 25.07V30.93M298.02 24.12V31.88M299.37 25.42V30.58M300.73 24.03V31.97M302.09 24.54V31.46M303.45 25.37V30.63M304.8 26.29V29.71M306.16 25.82V30.18M307.52 25.44V30.56M308.88 25.27V30.73M310.23 24.29V31.71M311.59 25.38V30.62M312.95 26.69V29.31M314.31 25.56V30.44M315.67 25.29V30.71M317.02 26.03V29.97M318.38 26.52V29.48M319.74 24.24V31.76M321.1 26.49V29.51M322.45 24.19V31.81M323.81 25.43V30.57M325.17 26.08V29.92M326.53 26.29V29.71M327.89 24.96V31.04M329.24 26.49V29.51M330.6 25.68V30.32M331.96 24.89V31.11M333.32 25.88V30.12M334.67 25.1V30.9M336.03 26.26V29.74M337.39 26.74V29.26M338.75 24.5V31.5M340.1 25.61V30.39M341.46 26.83V29.17M342.82 25.21V30.79M344.18 24.42V31.58M345.54 24.34V31.66M346.89 26.34V29.66M348.25 25.49V30.51M349.61 26.73V29.27M350.97 26.49V29.51M352.32 24.52V31.48M353.68 25.16V30.84M355.04 26.12V29.88M356.4 26V30M357.75 24.43V31.57M359.11 26.66V29.34M360.47 26.57V29.43M361.83 26.46V29.54M363.19 25.58V30.42M364.54 24.95V31.05M365.9 26.58V29.42M367.26 25.67V30.33M368.62 26.14V29.86M369.97 25.64V30.36M371.33 25.01V30.99M372.69 26.15V29.85M374.05 24.85V31.15M375.4 24.89V31.11M376.76 26.11V29.89M378.12 24.58V31.42M379.48 26.6V29.4M380.84 26.44V29.56M382.19 26.02V29.98M383.55 26.34V29.66M384.91 25.2V30.8M386.27 24.79V31.21M387.62 26.78V29.22M388.98 26.24V29.76M390.34 26.49V29.51M391.7 26.6V29.4M393.05 26.75V29.25M394.41 26.67V29.33M395.77 26.16V29.84M397.13 25.94V30.06M398.49 26.38V29.62M399.84 25.32V30.68M401.2 26.13V29.87M402.56 25.01V30.99M403.92 26.6V29.4M405.27 24.84V31.16M406.63 26.19V29.81M407.99 25.6V30.4M409.35 26.96V29.04M410.7 26.94V29.06M412.06 25.61V30.39M413.42 26.41V29.59M414.78 24.73V31.27M416.14 26.1V29.9M417.49 26.78V29.22M418.85 25.91V30.09M420.21 26.12V29.88M421.57 26.37V29.63M422.92 26.4V29.6M424.28 25.29V30.71M425.64 25.7V30.3M427 25.85V30.15M428.36 24.86V31.14M429.71 26.13V29.87M431.07 25.15V30.85M432.43 25.06V30.94M433.79 26.79V29.21M435.14 26.54V29.46M436.5 25.51V30.49M437.86 25.81V30.19M439.22 25.91V30.09M440.57 26.19V29.81M441.93 25.5V30.5M443.29 25.71V30.29M444.65 25.83V30.17M446.01 26.08V29.92M447.36 26.42V29.58M448.72 24.94V31.06M450.08 25.95V30.05M451.44 26.07V29.93M452.79 25.62V30.38M454.15 25.11V30.89M455.51 24.72V31.28M456.87 25.21V30.79M458.22 26.02V29.98M459.58 26.01V29.99M460.94 26.48V29.52M462.3 26.25V29.75M463.66 24.86V31.14M465.01 26.44V29.56M466.37 24.88V31.12M467.73 26.38V29.62M469.09 26.07V29.93M470.44 25.98V30.02M471.8 25.29V30.71M473.16 24.78V31.22M474.52 26.12V29.88M475.87 25V31M477.23 26.92V29.08M478.59 24.92V31.08M479.95 26.55V29.45M481.31 26.96V29.04M482.66 24.99V31.01M484.02 25.82V30.18M485.38 26.43V29.57M486.74 25.23V30.77M488.09 26.9V29.1M489.45 25V31M490.81 26.99V29.01M492.17 25.43V30.57M493.52 26.86V29.14M494.88 25.35V30.65M496.24 25.32V30.68M497.6 26.35V29.65M498.96 25.46V30.54M500.31 25.6V30.4M501.67 25.17V30.83M503.03 25.56V30.44M504.39 26.27V29.73M505.74 26.46V29.54M507.1 24.89V31.11M508.46 25.06V30.94M509.82 26.41V29.59M511.17 26.56V29.44M512.53 26.72V29.28M513.89 25.96V30.04M515.25 25.17V30.83M516.61 26.61V29.39M517.96 26.9V29.1M519.32 26.83V29.17"/><path class="w ex exb" d="M0.68 18.98V37.02M2.04 13.21V42.79M3.39 11.38V44.62M4.75 16.38V39.62M6.11 16.68V39.32M7.47 4.42V51.58M8.83 12.08V43.92M10.18 6.73V49.27M11.54 15.7V40.3M12.9 11.26V44.74M14.26 5.56V50.44M15.61 11.9V44.1M16.97 17.46V38.54M18.33 14.85V41.15M19.69 7.61V48.39M21.04 11.64V44.36M22.4 11.22V44.78M23.76 20.58V35.42M25.12 11.73V44.27M26.48 11.03V44.97M27.83 15.41V40.59M29.19 13.64V42.36M30.55 11.03V44.97M31.91 18.07V37.93M33.26 11.47V44.53M34.62 19.57V36.43M35.98 11.69V44.31M37.34 12.85V43.15M38.69 13.65V42.35M40.05 16.26V39.74M41.41 17.85V38.15M42.77 11.94V44.06M44.13 21.37V34.63M45.48 18.22V37.78M46.84 18.98V37.02M48.2 13.83V42.17M49.56 14.24V41.76M50.91 15.75V40.25M52.27 15.13V40.87M53.63 21.96V34.04M54.99 20.86V35.14M56.34 17.26V38.74M57.7 17.89V38.11M59.06 21.71V34.29M60.42 14.88V41.12M61.78 14.9V41.1M63.13 22.09V33.91M64.49 15.63V40.37M65.85 19.88V36.12M67.21 16.69V39.31M68.56 15.84V40.16M69.92 15.96V40.04M71.28 22.04V33.96M72.64 18.99V37.01M73.99 14.49V41.51M75.35 15.63V40.37M76.71 17.97V38.03M78.07 23.58V32.42M79.43 21.14V34.86M80.78 22.79V33.21M82.14 23.07V32.93M83.5 18.04V37.96M84.86 20.28V35.72M86.21 24.1V31.9M87.57 21.95V34.05M88.93 18.04V37.96M90.29 19.72V36.28M91.64 21.07V34.93M93 22.73V33.27M94.36 18.27V37.73M95.72 21.93V34.07M97.08 24.1V31.9M98.43 20.41V35.59M99.79 17.92V38.08M101.15 19.2V36.8M102.51 21.79V34.21M103.86 22.68V33.32M105.22 19.88V36.12M106.58 22.96V33.04M107.94 22.21V33.79M109.3 24.15V31.85M110.65 23.83V32.17M112.01 18.45V37.55M113.37 20.24V35.76M114.73 22.52V33.48M116.08 23.03V32.97M117.44 18.66V37.34M118.8 19.53V36.47M120.16 23.27V32.73M121.51 21.88V34.12M122.87 21.57V34.43M124.23 24.29V31.71M125.59 22.94V33.06M126.95 23.01V32.99M128.3 19.24V36.76M129.66 19.53V36.47M131.02 22.13V33.87M132.38 21.61V34.39M133.73 19.37V36.63M135.09 21.47V34.53M136.45 19.92V36.08M137.81 24.58V31.42M139.16 25.04V30.96M140.52 21.73V34.27M141.88 23.1V32.9M143.24 24.8V31.2M144.6 22.96V33.04M145.95 21.45V34.55M147.31 25.42V30.58M148.67 21.09V34.91M150.03 24.36V31.64M151.38 24.47V31.53M152.74 20.46V35.54M154.1 21.02V34.98M155.46 21.14V34.86M156.81 25.55V30.45M158.17 21.7V34.3M159.53 22.16V33.84M160.89 25.42V30.58M162.25 24.26V31.74M163.6 24.15V31.85M164.96 21.04V34.96M166.32 21.53V34.47M167.68 23.01V32.99M169.03 22.89V33.11M170.39 23.58V32.42M171.75 21.33V34.67M173.11 25.51V30.49M174.46 23.9V32.1M175.82 22V34M177.18 22.82V33.18M178.54 22.55V33.45M179.9 22.41V33.59M181.25 21.64V34.36M182.61 22.96V33.04M183.97 22.56V33.44M185.33 23.87V32.13M186.68 23.67V32.33M188.04 22.29V33.71M189.4 25.6V30.4M190.76 22.88V33.12M192.11 24.17V31.83M193.47 23.36V32.64M194.83 24.77V31.23M196.19 22.25V33.75M197.55 25.73V30.27M198.9 23.55V32.45M200.26 23.25V32.75M201.62 22.45V33.55M202.98 25.9V30.1M204.33 23.1V32.9M205.69 25.25V30.75M207.05 24.13V31.87M208.41 24.26V31.74M209.77 26.32V29.68M211.12 23.6V32.4M212.48 23.29V32.71M213.84 23.63V32.37M215.2 26V30M216.55 23.31V32.69M217.91 26.13V29.87M219.27 23.32V32.68M220.63 25.1V30.9M221.98 25.88V30.12M223.34 24.62V31.38M224.7 23.87V32.13M226.06 25.09V30.91M227.42 23.56V32.44M228.77 23.36V32.64M230.13 25.25V30.75M231.49 25.05V30.95M232.85 23.33V32.67M234.2 26.08V29.92M235.56 26.41V29.59M236.92 24.14V31.86M238.28 26.07V29.93M239.63 25.14V30.86M240.99 23.18V32.82M242.35 24.43V31.57M243.71 25.32V30.68M245.07 25.3V30.7M246.42 26.42V29.58M247.78 24.15V31.85M249.14 25.86V30.14M250.5 23.32V32.68M251.85 26.1V29.9M253.21 23.62V32.38M254.57 25.58V30.42M255.93 26.49V29.51M257.28 26.49V29.51M258.64 26.54V29.46M260 24.71V31.29M261.36 25.72V30.28M262.72 26.06V29.94M264.07 25.58V30.42M265.43 26.18V29.82M266.79 25.65V30.35M268.15 24.95V31.05M269.5 23.92V32.08M270.86 23.65V32.35M272.22 25.69V30.31M273.58 25.49V30.51M274.93 24.13V31.87M276.29 25.76V30.24M277.65 25.78V30.22M279.01 24.92V31.08M280.37 24.49V31.51M281.72 23.87V32.13M283.08 25.57V30.43M284.44 24.01V31.99M285.8 25.45V30.55M287.15 24.64V31.36M288.51 23.91V32.09M289.87 24.95V31.05M291.23 25.11V30.89M292.58 26.1V29.9M293.94 26.41V29.59M295.3 26.6V29.4M296.66 25.26V30.74M298.02 26.19V29.81M299.37 24.49V31.51M300.73 25.85V30.15M302.09 25.01V30.99M303.45 26.21V29.79M304.8 25.81V30.19M306.16 25.12V30.88M307.52 25.84V30.16M308.88 24.22V31.78M310.23 24.75V31.25M311.59 24.89V31.11M312.95 25.15V30.85M314.31 25.55V30.45M315.67 26.5V29.5M317.02 26.2V29.8M318.38 26.18V29.82M319.74 24.56V31.44M321.1 25.69V30.31M322.45 25.97V30.03M323.81 24.95V31.05M325.17 26.73V29.27M326.53 24.54V31.46M327.89 26.79V29.21M329.24 25.87V30.13M330.6 24.51V31.49M331.96 24.28V31.72M333.32 24.51V31.49M334.67 26.49V29.51M336.03 25.62V30.38M337.39 24.6V31.4M338.75 25.34V30.66M340.1 25.48V30.52M341.46 26V30M342.82 25.19V30.81M344.18 25.35V30.65M345.54 25.9V30.1M346.89 25.14V30.86M348.25 26.45V29.55M349.61 26.16V29.84M350.97 26.53V29.47M352.32 25.93V30.07M353.68 24.72V31.28M355.04 25.14V30.86M356.4 24.92V31.08M357.75 26.66V29.34M359.11 25.04V30.96M360.47 24.84V31.16M361.83 25.29V30.71M363.19 25.71V30.29M364.54 26.14V29.86M365.9 24.72V31.28M367.26 26.75V29.25M368.62 25.42V30.58M369.97 26.65V29.35M371.33 25.61V30.39M372.69 26.18V29.82M374.05 26.92V29.08M375.4 25.17V30.83M376.76 26.33V29.67M378.12 25.13V30.87M379.48 24.89V31.11M380.84 26.26V29.74M382.19 26.06V29.94M383.55 25.83V30.17M384.91 24.75V31.25M386.27 25.86V30.14M387.62 24.55V31.45M388.98 26.49V29.51M390.34 26.92V29.08M391.7 26.19V29.81M393.05 24.83V31.17M394.41 26.47V29.53M395.77 25.86V30.14M397.13 25.27V30.73M398.49 26.58V29.42M399.84 26.9V29.1M401.2 26.7V29.3M402.56 26.17V29.83M403.92 26.96V29.04M405.27 25.72V30.28M406.63 26.32V29.68M407.99 26.66V29.34M409.35 26.44V29.56M410.7 25.47V30.53M412.06 24.78V31.22M413.42 26.15V29.85M414.78 25.92V30.08M416.14 25.29V30.71M417.49 25.13V30.87M418.85 25.87V30.13M420.21 25.11V30.89M421.57 25.71V30.29M422.92 25.72V30.28M424.28 26.03V29.97M425.64 24.83V31.17M427 26.56V29.44M428.36 26.85V29.15M429.71 25.72V30.28M431.07 26.83V29.17M432.43 26.86V29.14M433.79 26.91V29.09M435.14 26.21V29.79M436.5 25.09V30.91M437.86 26.2V29.8M439.22 25.56V30.44M440.57 25.89V30.11M441.93 25.79V30.21M443.29 26.55V29.45M444.65 26.73V29.27M446.01 24.89V31.11M447.36 24.99V31.01M448.72 25.35V30.65M450.08 26.37V29.63M451.44 26.52V29.48M452.79 25.04V30.96M454.15 25.63V30.37M455.51 25.76V30.24M456.87 26.36V29.64M458.22 25.56V30.44M459.58 24.84V31.16M460.94 25.27V30.73M462.3 26.97V29.03M463.66 25.55V30.45M465.01 26.26V29.74M466.37 27V29M467.73 24.8V31.2M469.09 26.15V29.85M470.44 25.99V30.01M471.8 25.43V30.57M473.16 25.39V30.61M474.52 25.44V30.56M475.87 25.14V30.86M477.23 27.01V28.99M478.59 26.62V29.38M479.95 25.72V30.28M481.31 26.85V29.15M482.66 25V31M484.02 25.75V30.25M485.38 26.56V29.44M486.74 25.32V30.68M488.09 25.97V30.03M489.45 26.2V29.8M490.81 26.7V29.3M492.17 26.41V29.59M493.52 25.21V30.79M494.88 25.15V30.85M496.24 25.71V30.29M497.6 26.69V29.31M498.96 25.96V30.04M500.31 26.05V29.95M501.67 25.33V30.67M503.03 25.68V30.32M504.39 25.61V30.39M505.74 24.93V31.07M507.1 26.12V29.88M508.46 25.07V30.93M509.82 24.94V31.06M511.17 26.28V29.72M512.53 26.44V29.56M513.89 27.01V28.99M515.25 24.98V31.02M516.61 26.48V29.52M517.96 25.42V30.58M519.32 24.97V31.03"/></svg>
+        </div>
+        <div class="track">
+          <div class="tl"><b>Rotations</b><span>4 &times; 3</span></div>
+          <svg viewBox="0 0 520 40" aria-hidden="true" focusable="false"><line class="axis" x1="0" y1="20" x2="520" y2="20"/><g class="blk"><rect x="10" y="3" width="12" height="34"/><rect x="40" y="0.2" width="12" height="39.6"/><rect x="70" y="12" width="12" height="16"/><rect x="142" y="4.5" width="12" height="31"/><rect x="172" y="4.8" width="12" height="30.4"/><rect x="202" y="15.8" width="12" height="8.4"/><rect x="274" y="11.4" width="12" height="17.2"/><rect x="304" y="12.7" width="12" height="14.7"/><rect x="334" y="4.8" width="12" height="30.4"/><rect x="406" y="0.1" width="12" height="39.9"/><rect x="436" y="6.5" width="12" height="27.1"/><rect x="466" y="2.5" width="12" height="35.1"/></g></svg>
+        </div>
+        <div class="track">
+          <div class="tl"><b>Translation</b><span>3</span></div>
+          <svg viewBox="0 0 520 40" aria-hidden="true" focusable="false"><line class="axis" x1="0" y1="20" x2="520" y2="20"/><g class="blk"><rect x="10" y="8.8" width="12" height="22.3"/><rect x="40" y="1" width="12" height="37.9"/><rect x="70" y="5.3" width="12" height="29.5"/></g></svg>
+        </div>
+        <figcaption id="tracks-cap">Each bar is one parameter, counted from the mesh regressor's output in the GNM Prediction README. Heights are illustrative. Only the expression track changes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pipe" id="pipeline" aria-labelledby="pipe-h">
+    <div class="wrap">
+      <h2 id="pipe-h">From one video to a character, in four stages.</h2>
+      <p class="lede">GNM Prediction, released December 17, turns unconstrained RGB images and monocular video into expressive 3D GNM Head meshes.</p>
+      <ol class="stages">
+        <li><span class="n">01</span><h3>Landmarks Regressor</h3><p>729 dense 2D facial and intraoral landmarks, each with an uncertainty estimate. Presets <code>vit_large</code> and <code>edge_xxs</code>.</p></li>
+        <li><span class="n">02</span><h3>Mesh Regressor</h3><p>A feed-forward model predicts initial identity, expression and pose parameters in camera space.</p></li>
+        <li><span class="n">03</span><h3>Fitter</h3><p>JAX optimization against the landmarks, with priors, anatomical constraints, collision penalties and temporal smoothness. One shared identity across photos or a video.</p></li>
+        <li><span class="n">04</span><h3>OpenXR Mapper</h3><p>Converts expression parameters into 68 standard OpenXR blendshapes for XR runtimes, game engines and 3D rigs.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="anatomy" id="anatomy" aria-labelledby="anatomy-h">
+    <div class="wrap">
+      <div class="acols">
+        <div>
+          <h2 id="anatomy-h">More than a face.</h2>
+          <p class="big">A dense mesh of the skin, the eyes, the teeth and the tongue, learned from a large dataset of 3D scans.</p>
+        </div>
+        <dl>
+          <dt>Identity</dt><dd>Subject-specific facial features.</dd>
+          <dt>Expression</dt><dd>A rich set of expression blendshapes.</dd>
+          <dt>Head pose</dt><dd>The rotation of the neck and eyeballs.</dd>
+          <dt>Translation</dt><dd>The global position.</dd>
+          <dt>Sampling</dt><dd><code>ExpressionSampler</code> generates expressions like happy or surprise, or blends them.</dd>
+          <dt>Backends</dt><dd>NumPy, JAX, PyTorch and TensorFlow.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="data" aria-labelledby="data-h">
+    <div class="wrap">
+      <h2 id="data-h" class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Data and intended use</h2>
+      <blockquote><p style="margin:0">Built to reconstruct, fit and animate, not to identify.</p></blockquote>
+      <p class="more">All GNM Prediction models use only consented or synthetic data. GNM Head represents general head geometry and expression with parametric values that are not uniquely identifying.</p>
+    </div>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <h2 id="install-h">Install.</h2>
+      <p class="lede">Python 3.12 or later, tested on 3.12 and 3.13. Weights download on first use and are cached locally.</p>
+      <ol class="steps">
+        <li><span class="n">01</span><div><p>Create a clean environment with the tool you prefer.</p><pre>mamba create -n gnm python=3.12
+mamba activate gnm</pre></div></li>
+        <li><span class="n">02</span><div><p>Clone and install the full ecosystem, or pick extras such as <code>.[jax]</code> or <code>.[pytorch]</code>.</p><pre>git clone https://github.com/google/gnm.git
+cd gnm
+pip install -e ".[all]"</pre></div></li>
+        <li><span class="n">03</span><div><p>By default, rendering uses Mitsuba on a CPU backend that needs LLVM, and the video examples need ffmpeg on your PATH.</p></div></li>
+      </ol>
+      <p class="cite">Technical report: <a href="https://arxiv.org/abs/2607.23687">GNM Head: A Generative aNthropometric Model of the human head</a>, arXiv 2607.23687.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Parameters, pipeline, data policy and install steps from the GNM READMEs, read December 19, 2026. Apache-2.0, for non-commercial and commercial use.</p>
+    <p><a href="https://github.com/google/GNM">github.com/google/GNM</a></p>
+  </div>
+</footer>
+</body>
+</html>

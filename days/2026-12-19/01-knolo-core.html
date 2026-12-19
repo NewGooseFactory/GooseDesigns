@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knolo: knowledge another agent can check (concept)</title>
+<meta name="description" content="Concept landing page for Knolo, the open framework AI agents use to share knowledge with one another.">
+<style>
+  :root{
+    --paper:#f3f3ef;--cell:#ffffff;--ink:#16181d;--mute:#50545c;--faint:#62666e;--rule:#d3d5d9;--rule2:#e4e5e8;
+    --catch:#c43a12;--catch-soft:#fbe6dc;--catch-ink:#8f2a0c;
+    --slab:"Rockwell Nova","Rockwell","Georgia",serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:700 21px/1 var(--slab);text-decoration:none}
+  .mark span{font:400 14px/1 var(--mono);color:var(--faint);margin-left:10px}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:52px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,530px);gap:44px;align-items:center}
+  h1{margin:0;font:700 clamp(36px,3.6vw,46px)/1.08 var(--slab);letter-spacing:-.01em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:38ch;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:1.5px solid var(--ink);border-radius:2px;font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#2a2e36}
+  .btn.ghost:hover{background:var(--cell)}
+
+  .check{margin:0}
+  .grid{border:1.5px solid var(--ink);background:var(--rule)}
+  .row{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1fr) 72px;gap:1px}
+  .row + .row{margin-top:1px}
+  .row > div{background:var(--cell);padding:11px 12px;min-height:46px;display:flex;align-items:center}
+  .row.head > div{background:var(--paper);font:600 13px/1.3 var(--sans);color:var(--mute);align-items:flex-end}
+  .k{font:400 13px/1.2 var(--mono);color:var(--faint)}
+  .v{font:400 14px/1.35 var(--mono)}
+  .ok{font:600 13px/1 var(--sans);color:var(--faint);opacity:0;animation:mark 360ms var(--ease) both}
+  .row:nth-child(2) .ok{animation-delay:500ms}.row:nth-child(3) .ok{animation-delay:580ms}.row:nth-child(4) .ok{animation-delay:660ms}.row:nth-child(5) .ok{animation-delay:740ms}.row:nth-child(6) .ok{animation-delay:820ms}
+  @keyframes mark{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .row.txt > div{align-items:flex-start;font:400 15px/1.45 var(--sans)}
+  .row.txt .k{padding-top:2px}
+  .row.txt .sent{animation:tint 500ms var(--ease) 1000ms both}
+  @keyframes tint{from{background:var(--cell)}to{background:var(--catch-soft)}}
+  .row.txt .sent b,.row.txt .read b{font-weight:700}
+  .row.txt .sent b{color:var(--catch-ink)}
+  .diff{font:700 13px/1 var(--sans);color:var(--catch-ink)}
+  .verify{margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline;font-size:15px}
+  .verify code{font-size:14px}
+  .verify p{margin:0;color:var(--mute)}
+  .check figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--faint);max-width:64ch}
+
+  section h2{margin:0 0 12px;font:700 clamp(32px,3.4vw,44px)/1.1 var(--slab);letter-spacing:-.005em}
+  .lede{margin:0 0 36px;max-width:62ch;color:var(--mute)}
+  .moves{border-top:1px solid var(--rule);padding:80px 0;background:var(--cell)}
+  .moves ol{margin:0;padding:0;list-style:none;display:grid;gap:0}
+  .moves li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:32px;padding:24px 0;border-top:1px solid var(--rule2)}
+  .moves li:first-child{border-top:0;padding-top:0}
+  .moves h3{margin:0;font:700 24px/1.2 var(--slab)}
+  .moves h3 span{display:block;margin-bottom:6px;font:400 13px/1 var(--mono);color:var(--faint)}
+  .moves p{margin:0 0 10px;max-width:62ch}
+  .moves pre{margin:0;padding:12px 14px;background:var(--paper);border:1px solid var(--rule);font-size:14px;line-height:1.7;overflow-x:auto}
+
+  .means{padding:80px 0}
+  .means .table-scroll{overflow-x:auto}
+  table{width:100%;min-width:640px;border-collapse:collapse}
+  th,td{text-align:left;vertical-align:top;padding:16px 20px 16px 0;border-bottom:1px solid var(--rule)}
+  thead th{font:600 14px/1.3 var(--sans);color:var(--faint);border-bottom:1.5px solid var(--ink)}
+  tbody th{width:30%;font:400 15px/1.45 var(--mono)}
+  td{font-size:16px}
+  td.not{color:var(--catch-ink)}
+  .host{margin:32px 0 0;max-width:62ch;font:700 24px/1.35 var(--slab)}
+
+  .mcp{border-top:1px solid var(--rule);padding:80px 0 88px}
+  .mcp .lead{margin:0 0 24px;padding:18px 20px;background:var(--ink);color:#f3f3ef;font-size:15px;line-height:1.6;overflow-x:auto}
+  .mcp .lead span{color:#9aa0a9}
+  .cli{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:8px}
+  .cli h3{margin:0 0 8px;font:700 20px/1.25 var(--slab)}
+  .cli p{margin:0 0 10px;color:var(--mute);font-size:16px}
+  .cli pre{margin:0;padding:12px 14px;border:1px solid var(--rule);background:var(--cell);font-size:14px;line-height:1.7;overflow-x:auto}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:86ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .check{max-width:640px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .row > .k,.row > .ok,.row > .diff,.row.head > div:first-child,.row.head > div:last-child{grid-column:1/-1}
+    .row > .k{min-height:0;padding:8px 12px 4px;background:var(--paper)}
+    .row > .ok,.row > .diff{min-height:0;padding:6px 12px 8px}
+    .row.head > div:first-child,.row.head > div:last-child{display:none}
+    .moves,.means,.mcp{padding:56px 0}
+    .moves li{grid-template-columns:minmax(0,1fr);gap:10px}
+    .cli{grid-template-columns:minmax(0,1fr)}
+    .host{font-size:21px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .ok{opacity:1}
+    .row.txt .sent{background:var(--catch-soft)}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/HiveForensics-AI/knolo-core">Knolo<span>knolo-core</span></a>
+    <nav aria-label="Primary">
+      <a href="#moves">How it works</a>
+      <a class="opt" href="#means">Receipts</a>
+      <a href="#mcp">MCP</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <h1 id="title" class="r">Knowledge another agent can check.</h1>
+        <p class="sub r d1">Pack it into a portable Knowledge Image, pin it by digest, mount it over MCP, and prove what was used.</p>
+        <div class="cta r d2">
+          <a class="btn primary" href="https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/agents-sharing-knowledge.md">Read the two-agent guide</a>
+          <a class="btn ghost" href="#mcp">Serve an image over MCP</a>
+        </div>
+      </div>
+      <figure class="check r d3" aria-labelledby="check-cap">
+        <div class="grid" role="table" aria-label="Illustrative quote check between two agents">
+          <div class="row head" role="row"><div role="columnheader">Field</div><div role="columnheader">In the quote agent A sent</div><div role="columnheader">Read back by agent B</div><div role="columnheader">Check</div></div>
+          <div class="row" role="row"><div class="k" role="rowheader">imageId</div><div class="v" role="cell">refund-policy</div><div class="v" role="cell">refund-policy</div><div class="ok" role="cell">same</div></div>
+          <div class="row" role="row"><div class="k" role="rowheader">objectId</div><div class="v" role="cell">4b7e&hellip;c09d</div><div class="v" role="cell">4b7e&hellip;c09d</div><div class="ok" role="cell">same</div></div>
+          <div class="row" role="row"><div class="k" role="rowheader">stateRoot</div><div class="v" role="cell">9f4c&hellip;e21a</div><div class="v" role="cell">9f4c&hellip;e21a</div><div class="ok" role="cell">same</div></div>
+          <div class="row" role="row"><div class="k" role="rowheader">start</div><div class="v" role="cell">0</div><div class="v" role="cell">0</div><div class="ok" role="cell">same</div></div>
+          <div class="row" role="row"><div class="k" role="rowheader">end</div><div class="v" role="cell">55</div><div class="v" role="cell">55</div><div class="ok" role="cell">same</div></div>
+          <div class="row txt" role="row"><div class="k" role="rowheader">text</div><div class="sent" role="cell"><span>Annual enterprise refunds are available within <b>14 days.</b></span></div><div class="read" role="cell"><span>Annual enterprise refunds are available within <b>30 days.</b></span></div><div class="diff" role="cell">differs</div></div>
+        </div>
+        <div class="verify">
+          <code>knolo_verify</code><p>The mounted image still matches its pin.</p>
+          <code>knolo_get</code><p>The bytes at that location say 30 days, so the edit is caught.</p>
+        </div>
+        <figcaption id="check-cap">Illustrative values. The scenario is the guide's own: if "30 days" becomes "14 days", the image still verifies and the text comparison catches the edit, without the sender's local receipt file.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="moves" id="moves" aria-labelledby="moves-h">
+    <div class="wrap">
+      <h2 id="moves-h">Four moves between two agents.</h2>
+      <p class="lede">Knolo does not call a model, and it does not run either agent. The host owns the model.</p>
+      <ol>
+        <li><h3><span>01</span>Pack</h3><div><p>Put knowledge in a skill, check it, and pack it. The pack writes knowledge.v5 plus the image SHA-256 and state root in manifest.json.</p>
+<pre>knolo skill init refund-policy
+knolo skill check refund-policy
+knolo skill pack refund-policy --out dist/refund-policy.knolo-skill</pre></div></li>
+        <li><h3><span>02</span>Pin</h3><div><p>The pin is the digest. Publish to the hub, or pass --hub for a directory on your machine. The hub stores the pack and the pin; it does not run a model.</p>
+<pre>knolo skill publish dist/refund-policy.knolo-skill</pre></div></li>
+        <li><h3><span>03</span>Mount</h3><div><p>The second agent mounts the image locally over stdio MCP. The server opens no port, and the caller is the agentId in the config file; tool arguments cannot set it.</p>
+<pre>npx -y @knolo/mcp@0.2.5 --config /absolute/knolo-mcp.json</pre></div></li>
+        <li><h3><span>04</span>Query and verify</h3><div><p>knolo_search returns hits and a receipt id, qr_ plus 24 hex characters, with the state, plan and result roots. The receipt file stays on the machine that ran the query. knolo_verify checks the mounted bytes and V5 roots against the pin.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="means" id="means" aria-labelledby="means-h">
+    <div class="wrap">
+      <h2 id="means-h">What a result means, and what it doesn't.</h2>
+      <p class="lede">The README is careful about this, so the page is too.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Result</th><th scope="col">Means</th><th scope="col">Does not mean</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A receipt</th><td>An integrity check, with the state, plan and result roots.</td><td class="not">That a claim is proven.</td></tr>
+            <tr><th scope="row">SATISFIED</th><td>The declared evidence requirements were met.</td><td class="not">That the claim is true.</td></tr>
+            <tr><th scope="row">UNSATISFIED_EVIDENCE_REQUIREMENTS</th><td>Those requirements were not met.</td><td class="not">That the claim is false.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="host">A search hit is data. Verification says which image answered, not whether the answer is right.</p>
+    </div>
+  </section>
+
+  <section class="mcp" id="mcp" aria-labelledby="mcp-h">
+    <div class="wrap">
+      <h2 id="mcp-h">Serve a pinned image to Claude Code.</h2>
+      <p class="lede">@knolo/mcp is a read-only stdio server for a pinned V5 Knowledge Image. Pin the image, write knolo-mcp.json, then register it.</p>
+<pre class="lead"><span>$</span> claude mcp add knolo -- npx -y @knolo/mcp@0.2.5 --config /absolute/knolo-mcp.json</pre>
+      <div class="cli">
+        <div>
+          <h3>Or start from the hub</h3>
+          <p>Installs check the manifest, bytes, digest and size, and are recorded in knolo.lock.json.</p>
+<pre>npm install -g @knolo/cli
+knolo search "refund policy"
+knolo add acme/refund-policy@1.2.0</pre>
+        </div>
+        <div>
+          <h3>Ask with the model you run</h3>
+          <p>Ollama by default, or any OpenAI-compatible endpoint. The model key is not sent to the hub; --evidence skips the model.</p>
+<pre>knolo ask "what is the refund window?" --model llama3.2</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Copy and commands from the Knolo README and its two-agent guide, read December 19, 2026. Values in the quote check are illustrative. Apache-2.0, built under Hive Forensics AI.</p>
+    <p><a href="https://github.com/HiveForensics-AI/knolo-core">github.com/HiveForensics-AI/knolo-core</a></p>
+  </div>
+</footer>
+</body>
+</html>
