@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic Awesome Skills: the agent chooses, you control (concept)</title>
+<meta name="description" content="Concept landing page for Agentic Awesome Skills and AAS Core, a library of installable skills for AI coding agents.">
+<style>
+  :root{
+    --paper:#f5f2ea;--sheet:#fffdf8;--ink:#22211e;--mute:#55534d;--faint:#686660;--frame:#2f2e2a;--rule:#d9d4c7;
+    --teal:#0e6e66;--teal-soft:#dcefeb;
+    --head:"Corbel","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:700 20px/1 var(--head);text-decoration:none}
+  .mark span{font:400 14px/1 var(--mono);color:var(--faint);margin-left:10px}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:48px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:48px;align-items:center}
+  h1{margin:0;font:700 clamp(38px,3.8vw,50px)/1.08 var(--head);letter-spacing:-.01em}
+  h1 span{display:block}
+  h1 .you{color:var(--teal)}
+  .sub{margin:22px 0 0;max-width:36ch;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:6px;border:1.5px solid var(--frame);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#3a3833}
+  .btn.ghost:hover{background:var(--sheet)}
+
+  .board{margin:0}
+  .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px;margin:0;padding:0;list-style:none}
+  .shot{opacity:0;animation:in 420ms var(--ease) both}
+  .shot:nth-child(1){animation-delay:200ms}.shot:nth-child(2){animation-delay:320ms}.shot:nth-child(3){animation-delay:440ms}.shot:nth-child(4){animation-delay:560ms}.shot:nth-child(5){animation-delay:680ms}.shot:nth-child(6){animation-delay:800ms}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .no{display:block;margin-bottom:6px;font:400 12px/1 var(--mono);color:var(--faint)}
+  .frame{height:112px;border:1.5px solid var(--frame);background:var(--sheet);padding:10px 11px;font:400 12.5px/1.55 var(--mono);color:var(--mute);overflow:hidden}
+  .frame b{font-weight:700;color:var(--ink)}
+  .frame .pick{display:inline-block;margin:2px 0;padding:1px 6px;background:var(--teal);color:#fff;font-weight:700}
+  .frame .dim{color:#66635b;text-decoration:line-through}
+  .frame .ok{color:var(--teal);font-weight:700}
+  .cap{margin:8px 0 0;font-size:14px;line-height:1.4}
+  .shot.chosen .frame{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+  .shot.out .frame{border-style:dashed;border-color:#8b887f;background:transparent;color:#5f5c55}
+  .shot.out .cap{color:var(--faint)}
+  .board figcaption{margin-top:16px;font-size:14px;line-height:1.5;color:var(--faint);max-width:70ch}
+
+  section h2{margin:0 0 12px;font:700 clamp(32px,3.4vw,44px)/1.1 var(--head);letter-spacing:-.01em}
+  .lede{margin:0 0 32px;max-width:62ch;color:var(--mute)}
+  .valid{background:var(--sheet);border-top:1.5px solid var(--frame);border-bottom:1.5px solid var(--frame);padding:72px 0}
+
+  .valid ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+  .valid li{padding:8px 14px;border:1.5px dashed #8b887f;border-radius:6px;font-size:15px;color:var(--mute)}
+  .valid .tail{margin:28px 0 0;max-width:64ch;color:var(--mute)}
+
+  .direct{padding:80px 0}
+  .dgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+  .direct pre{margin:0;padding:16px 18px;background:var(--sheet);border:1.5px solid var(--frame);font-size:14px;line-height:1.75;overflow-x:auto}
+  .direct pre .c{color:var(--faint)}
+  .direct .note{margin:14px 0 0;color:var(--mute);font-size:16px}
+  .agents{margin:0;border-top:1.5px solid var(--frame)}
+  .agents div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:16px}
+  .agents code{font-size:14px;color:var(--teal)}
+
+  .packs{border-top:1px solid var(--rule);padding:80px 0 88px}
+  .plist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;max-width:980px}
+  .plist li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--rule)}
+  .plist .n{font:700 30px/1 var(--head);font-variant-numeric:tabular-nums;color:var(--teal)}
+  .plist h3{margin:0 0 4px;font:700 19px/1.3 var(--head)}
+  .plist p{margin:0;font-size:15px;color:var(--mute)}
+  .packs .more{margin:24px 0 0;color:var(--mute)}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:90ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1120px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .board{max-width:680px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .valid,.direct,.packs{padding:56px 0}
+    .dgrid{grid-template-columns:minmax(0,1fr);gap:32px}
+    .plist{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .shot{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/sickn33/agentic-awesome-skills">Agentic Awesome Skills<span>AAS</span></a>
+    <nav aria-label="Primary">
+      <a href="#core">AAS Core</a>
+      <a class="opt" href="#install">Install a skill</a>
+      <a href="#packs">Packs</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <h1 id="title" class="r"><span>The agent chooses.</span><span class="you">You stay in control.</span></h1>
+        <p class="sub r d1">3,873+ installable skills for AI coding agents, and AAS Core to search, select, validate and preview them.</p>
+        <div class="cta r d2">
+          <a class="btn primary" href="https://aaskills.tech/core/">Browse the catalog</a>
+          <a class="btn ghost" href="https://github.com/sickn33/agentic-awesome-skills/blob/main/docs/users/aas-core.md">Read the Core guide</a>
+        </div>
+      </div>
+      <figure class="board" id="core" aria-labelledby="board-cap">
+        <ol class="shots">
+          <li class="shot"><span class="no">SHOT 01</span><div class="frame"><b>Codex or Claude</b><br>reads your repository<br>project, target,<br>goal, constraints</div><p class="cap">Your agent inspects the project.</p></li>
+          <li class="shot"><span class="no">SHOT 02</span><div class="frame"><b>search_skills</b> fastapi<br>fastapi-pro<br>fastapi-templates<br><b>get_skill</b> &middot; read files</div><p class="cap">It searches and reads the catalog.</p></li>
+          <li class="shot chosen"><span class="no">SHOT 03</span><div class="frame"><span class="pick">fastapi-pro</span><br><span class="dim">fastapi-templates</span><br>exact skill IDs,<br>chosen by the agent</div><p class="cap">It picks the IDs. Core doesn't rank.</p></li>
+          <li class="shot"><span class="no">SHOT 04</span><div class="frame"><b>compose_stack</b><br>read-only<br>structure and catalog<br>identity <span class="ok">valid</span></div><p class="cap">The selection is checked in memory.</p></li>
+          <li class="shot"><span class="no">SHOT 05</span><div class="frame"><b>aas stack validate</b><br><b>aas stack plan</b><br>preview only,<br>no skill changes</div><p class="cap">You review aas-stack.json and the plan.</p></li>
+          <li class="shot out"><span class="no">SHOT 06</span><div class="frame">apply<br>recovery<br>experimental opt-in</div><p class="cap">Outside the supported preview.</p></li>
+        </ol>
+        <figcaption id="board-cap">The flow is the Core guide's own, with its FastAPI health-endpoint example. The last shot is left as a dashed frame because apply and recovery remain experimental.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="valid" aria-labelledby="valid-h">
+    <div class="wrap">
+      <h2 id="valid-h">Valid means well-formed, nothing more.</h2>
+      <p class="lede">The README says structural and identity validity does not certify any of these:</p>
+      <ul>
+        <li>semantic fit</li><li>compatibility</li><li>setup correctness</li><li>operational safety</li><li>safety to apply</li>
+      </ul>
+      <p class="tail">The local MCP is a read-only catalog, composition and evidence boundary. It doesn't scan your repository or decide which skills are best; each manifest has a technical maximum of 128 skills.</p>
+    </div>
+  </section>
+
+  <section class="direct" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <h2 id="install-h">Already know the skill? Pin it.</h2>
+      <p class="lede">With GitHub CLI and gh skill, preview one skill from the current release, then install it at that tag.</p>
+      <div class="dgrid">
+        <div>
+<pre class="table-scroll"><span class="c"># preview, then install, pinned to v22.8.0</span>
+gh skill preview sickn33/agentic-awesome-skills \
+  skills/brainstorming/SKILL.md@v22.8.0
+gh skill install sickn33/agentic-awesome-skills \
+  skills/brainstorming/SKILL.md --agent codex --scope user --pin v22.8.0</pre>
+          <p class="note">To update, preview at the newer tag and install again with that tag.</p>
+        </div>
+        <div class="agents" role="table" aria-label="GitHub CLI --agent values">
+          <div role="row"><span role="cell">Codex</span><code role="cell">codex</code></div>
+          <div role="row"><span role="cell">Claude Code</span><code role="cell">claude-code</code></div>
+          <div role="row"><span role="cell">Cursor</span><code role="cell">cursor</code></div>
+          <div role="row"><span role="cell">Gemini CLI</span><code role="cell">gemini-cli</code></div>
+          <div role="row"><span role="cell">GitHub Copilot</span><code role="cell">github-copilot</code></div>
+          <div role="row"><span role="cell">OpenCode</span><code role="cell">opencode</code></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="packs" id="packs" aria-labelledby="packs-h">
+    <div class="wrap">
+      <h2 id="packs-h">Or start from a focused pack.</h2>
+      <p class="lede">Ready-made sets of skill files for Claude Code or Codex, by the job you're doing.</p>
+      <ul class="plist">
+        <li><span class="n">17</span><div><h3>Agent &amp; MCP Builder</h3><p>Agentic apps, MCP tools, RAG systems and evaluation loops.</p></div></li>
+        <li><span class="n">14</span><div><h3>QA &amp; Test Automation</h3><p>Writing, debugging and stabilizing test suites.</p></div></li>
+        <li><span class="n">19</span><div><h3>Web App Builder</h3><p>Frontend and full-stack developers shipping modern web apps.</p></div></li>
+        <li><span class="n">18</span><div><h3>DevOps &amp; Cloud</h3><p>Infrastructure, deployments and operational workflows.</p></div></li>
+      </ul>
+      <p class="more">Skill counts per pack, from the README. <a href="https://aaskills.tech/plugins/">Browse all packs</a>.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Flow, limits, commands and pack counts from the AAS README and Core guide, read December 20, 2026 (v22.8.0). AAS is community-run; MIT for original code, CC BY 4.0 for original writing, third-party terms for imported skills. Formerly Antigravity Awesome Skills.</p>
+    <p><a href="https://github.com/sickn33/agentic-awesome-skills">github.com/sickn33/agentic-awesome-skills</a></p>
+  </div>
+</footer>
+</body>
+</html>

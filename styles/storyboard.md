@@ -1,9 +1,10 @@
 ﻿# Style — storyboard
 
-5 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+6 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-20](../days/2026-12-20/) | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | pick-teal | Storyboard one request through AAS Core shot by shot, fill the frame where the agent picks the skill, and leave apply and recovery as a dashed frame because the README calls them experimental | A dashed last frame says "preview, not autopilot" more plainly than the README's trust-boundary paragraph | [png](../days/2026-12-20/01-agentic-awesome-skills.png) |
 | [2026-12-12](../days/2026-12-12/) | [zed-industries/gpui](https://github.com/zed-industries/gpui) | notify-blue | Storyboard one click as four shots between two frames and spend the accent only on cx.notify() | Drawing the frame boundary explains explicit state faster than the words "no Virtual DOM" | [png](../days/2026-12-12/02-gpui.png) |
 | [2026-10-07](../days/2026-10-07/) | [manaflow-ai/cmux](https://github.com/manaflow-ai/cmux) | ring-blue | Storyboard the interruption in four frames and give the ring frame the widest cel, so the stock alert and the lit tab sit side by side | Setting the stock banner beside the lit tab argues for context without a single adjective | [png](../days/2026-10-07/03-cmux.png) |
 | [2026-09-30](../days/2026-09-30/) | [oblien/openship](https://github.com/oblien/openship) | deploy-teal | Draw the five-stage pipeline as literal storyboard cels, then give the one panel with an ordering caveat its own exception strip | Giving one panel an exception strip is how you show that an ordering choice, not a feature, is the product | [png](../days/2026-09-30/01-openship.png) |

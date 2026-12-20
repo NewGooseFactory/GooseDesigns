@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Immich: your photos, your server (concept)</title>
+<meta name="description" content="Concept landing page for Immich, a high-performance self-hosted photo and video management solution.">
+<style>
+  :root{
+    --paper:#f4f4f1;--white:#ffffff;--ink:#111111;--mute:#4b4b4b;--faint:#5f5f5f;--rule:#cfcfcb;
+    --red:#d3201a;
+    --disp:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:2px solid var(--ink)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:700 22px/1 var(--disp);letter-spacing:-.02em;text-decoration:none}
+  .top nav{display:flex;gap:28px;font-size:15px;font-weight:600}
+  .top nav a{text-decoration:none;transition:color .15s ease}
+  .top nav a:hover{color:var(--red)}
+
+  .hero{padding:44px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:start}
+  .pitch{grid-column:1/6;padding-top:8px}
+  h1{margin:0;font:700 clamp(46px,5vw,66px)/.98 var(--disp);letter-spacing:-.035em}
+  .sub{margin:24px 0 0;max-width:30ch;font-size:19px;line-height:1.5;color:var(--mute)}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:2px solid var(--ink);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:var(--red);border-color:var(--red)}
+  .btn.ghost:hover{background:var(--white)}
+  .demo{margin:16px 0 0;font-size:14px;color:var(--faint)}
+  .demo code{font-size:13px;color:var(--ink)}
+
+  .split{grid-column:6/13;margin:0}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+  .col{padding:14px 18px 0 0}
+  .col + .col{padding-left:18px;border-left:1px solid var(--rule)}
+  .num{display:block;font:300 clamp(84px,9vw,128px)/.86 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+  .col.phone .num{color:var(--red)}
+  .where{display:block;margin:12px 0 12px;font:700 15px/1.3 var(--sans)}
+  .col ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.45;color:var(--mute)}
+  .col li{padding:6px 0;border-top:1px solid var(--rule)}
+  .col li.more{color:var(--faint)}
+  .num{opacity:0;animation:count 520ms var(--ease) both}
+  .col:nth-child(1) .num{animation-delay:220ms}.col:nth-child(2) .num{animation-delay:340ms}.col:nth-child(3) .num{animation-delay:460ms}
+  @keyframes count{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .split figcaption{margin-top:16px;font-size:14px;line-height:1.5;color:var(--faint);max-width:64ch}
+
+  section h2{margin:0 0 12px;font:700 clamp(34px,3.8vw,50px)/1.02 var(--disp);letter-spacing:-.03em}
+  .lede{margin:0 0 32px;max-width:60ch;color:var(--mute)}
+  .rule321{background:var(--white);border-top:2px solid var(--ink);padding:72px 0}
+  .r3{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:end}
+  .r3 .head{grid-column:1/6}
+  .r3 .digits{grid-column:6/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .digits div{border-top:2px solid var(--ink);padding-top:10px}
+  .digits b{display:block;font:300 clamp(64px,7vw,96px)/.9 var(--disp);letter-spacing:-.04em}
+  .digits div:last-child b{color:var(--red)}
+  .digits span{display:block;margin-top:8px;font-weight:600}
+  .futo{margin:40px 0 0;padding-top:16px;border-top:1px solid var(--rule);max-width:70ch;color:var(--mute)}
+  .futo strong{color:var(--ink)}
+
+  .find{padding:80px 0;border-top:2px solid var(--ink)}
+  .flist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px}
+  .flist li{grid-column:span 6;display:grid;grid-template-columns:minmax(0,1fr);padding:16px 0;border-top:1px solid var(--rule);font:600 clamp(20px,2vw,26px)/1.25 var(--disp);letter-spacing:-.01em}
+  .flist li span{font:400 15px/1.45 var(--sans);letter-spacing:0;color:var(--mute);margin-top:4px}
+
+  .upgrade{background:var(--white);border-top:2px solid var(--ink);padding:80px 0 88px}
+  .ug{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px}
+  .ug .head{grid-column:1/6}
+  .ug ol{grid-column:6/13;margin:0;padding:0;list-style:none;counter-reset:u}
+  .ug li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:18px 0;border-top:1px solid var(--rule);counter-increment:u}
+  .ug li::before{content:counter(u);font:300 34px/1 var(--disp);color:var(--faint)}
+  .ug p{margin:0 0 10px}
+  .ug pre{margin:0;padding:12px 14px;background:var(--paper);border:1px solid var(--rule);font-size:14px;line-height:1.7;overflow-x:auto}
+
+  footer{border-top:2px solid var(--ink);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:88ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .pitch{grid-column:1/-1}
+    .split{grid-column:1/-1;margin-top:48px}
+    .r3 .head,.r3 .digits,.ug .head,.ug ol{grid-column:1/-1}
+    .r3 .digits{margin-top:28px}
+    .ug ol{margin-top:20px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .cols{grid-template-columns:minmax(0,1fr)}
+    .col + .col{padding-left:0;border-left:0;border-top:2px solid var(--ink);margin-top:20px}
+    .col{padding-right:0}
+    .rule321,.find,.upgrade{padding:56px 0}
+    .r3 .digits{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .digits span{font-size:14px}
+    .flist li{grid-column:1/-1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .num{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/immich-app/immich">immich</a>
+    <nav aria-label="Primary">
+      <a class="opt" href="#backup">Backups</a>
+      <a href="#find">Search</a>
+      <a href="#upgrade">Upgrade to v4</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div class="pitch">
+        <h1 id="title" class="r">Your photos.<br>Your server.</h1>
+        <p class="sub r d1">Immich is high-performance, self-hosted photo and video management, with apps for your phone and the web.</p>
+        <div class="cta r d2">
+          <a class="btn primary" href="https://demo.immich.app">Try the demo</a>
+          <a class="btn ghost" href="https://docs.immich.app/install/requirements">Install</a>
+        </div>
+        <p class="demo r d3">Demo login <code>demo@immich.app</code>, password <code>demo</code>.</p>
+      </div>
+      <figure class="split" aria-labelledby="split-cap">
+        <div class="cols">
+          <div class="col phone"><span class="num">4</span><span class="where">only on your phone</span><ul><li>Auto backup when the app is opened</li><li>Selective albums for backup</li><li>Background backup</li><li>Offline support</li></ul></div>
+          <div class="col"><span class="num">22</span><span class="where">on both</span><ul><li>Upload and view photos and videos</li><li>Search by metadata, objects, faces and CLIP</li><li>Facial recognition and clustering</li><li>Albums and shared albums</li><li>Memories and the global map</li><li class="more">and 16 more</li></ul></div>
+          <div class="col"><span class="num">4</span><span class="where">only on the web</span><ul><li>Administrative functions</li><li>API keys</li><li>360-degree image display</li><li>Tags</li></ul></div>
+        </div>
+        <figcaption id="split-cap">Counted from the README's feature table: 30 features, sorted by where each one is available. Three of the four phone-only features are backup.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="rule321" id="backup" aria-labelledby="backup-h">
+    <div class="wrap">
+      <div class="r3">
+        <div class="head">
+          <h2 id="backup-h">The README opens with a warning.</h2>
+          <p class="lede" style="margin-bottom:0">Always follow a <a href="https://www.backblaze.com/blog/the-3-2-1-backup-strategy/">3-2-1 backup plan</a> for your precious photos and videos.</p>
+        </div>
+        <div class="digits" aria-label="The 3-2-1 backup rule">
+          <div><b>3</b><span>copies of your library</span></div>
+          <div><b>2</b><span>different kinds of storage</span></div>
+          <div><b>1</b><span>copy off site</span></div>
+        </div>
+      </div>
+      <p class="futo"><strong>New in v4.0.0:</strong> FUTO Backups, a simple cloud backup built into Immich, is in public beta.</p>
+    </div>
+  </section>
+
+  <section class="find" id="find" aria-labelledby="find-h">
+    <div class="wrap">
+      <h2 id="find-h">Find it the way you remember it.</h2>
+      <p class="lede">On the phone and on the web, from the same server.</p>
+      <ul class="flist">
+        <li>Search<span>By metadata, objects, faces and CLIP.</span></li>
+        <li>People<span>Facial recognition and clustering.</span></li>
+        <li>Memories<span>Photos from x years ago.</span></li>
+        <li>Places<span>A global map, and a metadata view with EXIF and location.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="upgrade" id="upgrade" aria-labelledby="upgrade-h">
+    <div class="wrap">
+      <div class="ug">
+        <div class="head">
+          <h2 id="upgrade-h">Upgrading to v4.</h2>
+          <p class="lede">v4.0.0 has several breaking changes, so read the migration guide first. It also adds an easy path to newer Postgres versions.</p>
+        </div>
+        <ol>
+          <li><div><p>Read the <a href="https://immich.app/blog/v4-migration">v4 migration guide</a>.</p></div></li>
+          <li><div><p>Set the version in your .env file.</p><pre>IMMICH_VERSION=v4</pre></div></li>
+          <li><div><p>Pull and restart.</p><pre>docker compose pull &amp;&amp; docker compose up -d</pre></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Features, warning and demo from the Immich README, and the upgrade steps and FUTO Backups from the v4.0.0 release notes, read December 20, 2026. AGPL-3.0.</p>
+    <p><a href="https://github.com/immich-app/immich">github.com/immich-app/immich</a></p>
+  </div>
+</footer>
+</body>
+</html>

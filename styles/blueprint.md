@@ -2,10 +2,11 @@
 
 Architectural blueprint / schematic. Drafting grid, technical annotations, single ink accent.
 
-30 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+31 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-20](../days/2026-12-20/) | [NVIDIA/physicsnemo](https://github.com/NVIDIA/physicsnemo) | shard-amber | Draw "scale the sample itself" as a drafting plate, four small samples for four GPUs beside one high-resolution flow field cut into four shards, with the cuts in the one amber | Putting batch and domain parallelism side by side makes ShardTensor's point without a single benchmark | [png](../days/2026-12-20/02-physicsnemo.png) |
 | [2026-12-14](../days/2026-12-14/) | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | playhead-red | Draw the README's example composition as the timeline it describes, numbering each clip's attributes against its bar, so the markup reads as the edit | Numbering attributes against bars makes "the HTML is the edit" something a reader can check at a glance | [png](../days/2026-12-14/01-hyperframes.png) |
 | [2026-10-13](../days/2026-10-13/) | [xtool-org/xtool](https://github.com/xtool-org/xtool) | swift-orange | Draw the build path as a drafting sheet with a parts list, and call out the one part that is still Xcode | Naming the Xcode.xip that the replacement still needs makes the claim credible instead of hype | [png](../days/2026-10-13/03-xtool.png) |
 | [2026-10-05](../days/2026-10-05/) | [caddyserver/caddy](https://github.com/caddyserver/caddy) | cyanotype-amber | Draw the minimal config as a blueprint sheet and dimension the line you never have to write | Dimensioning an empty line is the clearest way to show a default, because the thing you did not write is the feature | [png](../days/2026-10-05/03-caddy.png) |
