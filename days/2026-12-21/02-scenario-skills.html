@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scenario Agent Skills: price the run before you make it (concept)</title>
+<meta name="description" content="Concept landing page for Scenario Agent Skills, which teach coding agents to make images, video, audio and 3D through the Scenario MCP.">
+<style>
+  :root{
+    --paper:#faf8f3;--sheet:#ffffff;--ink:#1d1d1b;--mute:#52514c;--faint:#66655f;--rule:#e1ddd3;
+    --pencil:#1f5bd1;--pencil-soft:#e5edfb;
+    --head:"Constantia","Georgia",serif;
+    --note:"Sitka Text","Georgia",serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--pencil);outline-offset:3px;border-radius:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:700 21px/1 var(--head);text-decoration:none}
+  .mark span{font:400 14px/1 var(--mono);color:var(--faint);margin-left:10px}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:52px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:center}
+  h1{margin:0;font:700 clamp(38px,3.7vw,48px)/1.08 var(--head);letter-spacing:-.01em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:36ch;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:4px;border:1.5px solid var(--ink);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#38372f}
+  .btn.ghost:hover{background:var(--sheet)}
+
+  .proof{margin:0}
+  .page{position:relative;background:var(--sheet);border:1px solid var(--rule);box-shadow:0 1px 0 rgba(0,0,0,.03),0 18px 36px -24px rgba(40,30,10,.28);padding:22px 22px 18px;display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:0 16px}
+  .code{margin:0;font:400 14px/1.9 var(--mono);color:var(--ink);white-space:pre;overflow:hidden}
+  .code .k{color:var(--mute)}
+  .code .u{text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:2px;text-underline-offset:4px}
+  .code .o{position:relative;display:inline-block}
+  .code .o svg{position:absolute;left:-10px;top:-6px;width:calc(100% + 20px);height:calc(100% + 12px);overflow:visible}
+  .code .o ellipse{fill:none;stroke:var(--pencil);stroke-width:2;stroke-dasharray:260;stroke-dashoffset:260;animation:circle 700ms var(--ease) 700ms forwards}
+  @keyframes circle{to{stroke-dashoffset:0}}
+  .notes{margin:0;padding:0;list-style:none;border-left:1px solid var(--pencil-soft);padding-left:14px}
+  .notes li{font:italic 400 14px/1.4 var(--note);color:var(--pencil);margin-bottom:14px}
+  .notes li b{font-style:normal;font-weight:700}
+  .proof figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--faint);max-width:64ch}
+
+  section h2{margin:0 0 12px;font:700 clamp(32px,3.4vw,44px)/1.1 var(--head);letter-spacing:-.005em}
+  .lede{margin:0 0 36px;max-width:62ch;color:var(--mute)}
+  .loop{border-top:1px solid var(--rule);padding:80px 0;background:var(--sheet)}
+  .verbs{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+  .verbs li{padding:16px 14px 0 0}
+  .verbs li + li{padding-left:14px;border-left:1px solid var(--rule)}
+  .verbs b{display:block;font:700 22px/1.2 var(--head)}
+  .verbs code{display:block;margin-top:6px;font-size:13px;color:var(--faint)}
+  .verbs .g{display:block;margin-top:6px;font-size:14px;color:var(--faint)}
+  .verbs li.price b{color:var(--pencil)}
+
+  .thrift{padding:80px 0}
+  .tl{margin:0;padding:0;list-style:none;max-width:980px}
+  .tl li{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;padding:16px 0;border-top:1px solid var(--rule)}
+  .tl code{font-size:14px;color:var(--ink)}
+  .tl span{color:var(--mute)}
+
+  .experts{background:var(--sheet);border-top:1px solid var(--rule);padding:80px 0}
+  .apps{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px;max-width:900px}
+  .apps li{padding:8px 14px;border:1px solid var(--rule);border-radius:4px;font-size:16px}
+  .experts .after{margin:24px 0 0;max-width:62ch;color:var(--mute)}
+
+  .install{border-top:1px solid var(--rule);padding:80px 0 88px}
+  .install pre{margin:0 0 16px;padding:14px 16px;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;font-size:14px;line-height:1.7;overflow-x:auto;max-width:860px}
+  .install pre .c{color:var(--faint)}
+  .install .fine{margin:8px 0 0;max-width:66ch;color:var(--mute)}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:88ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .proof{max-width:660px}
+    .verbs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+    .verbs li:nth-child(4){border-left:0;padding-left:0}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .page{grid-template-columns:minmax(0,1fr);padding:18px}
+    .code{font-size:13px;overflow-x:auto}
+    .notes{border-left:0;padding-left:0;margin-top:14px;border-top:1px solid var(--pencil-soft);padding-top:12px}
+    .loop,.thrift,.experts,.install{padding:56px 0}
+    .verbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .verbs li:nth-child(odd){border-left:0;padding-left:0}
+    .verbs li:nth-child(4){border-left:1px solid var(--rule);padding-left:14px}
+    .tl li{grid-template-columns:minmax(0,1fr);gap:4px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .code .o ellipse{stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/scenario-labs/skills">Scenario Agent Skills<span>scenario-labs/skills</span></a>
+    <nav aria-label="Primary">
+      <a href="#loop">The loop</a>
+      <a class="opt" href="#experts">Expert tools</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <h1 id="title" class="r">Price the run before you make it.</h1>
+        <p class="sub r d1">Skills that teach Claude Code, Cursor, Codex and 70+ other agents to make images, video, audio and 3D through Scenario.</p>
+        <div class="cta r d2">
+          <a class="btn primary" href="#install">Install the skills</a>
+          <a class="btn ghost" href="https://mcp.scenario.com/docs">Read the MCP docs</a>
+        </div>
+      </div>
+      <figure class="proof r d3" aria-labelledby="proof-cap">
+        <div class="page">
+<pre class="code table-scroll" aria-label="A marked-up model_run call"><span class="k">1</span>  model_schema_get(model_id)
+<span class="k">2</span>
+<span class="k">3</span>  model_run({
+<span class="k">4</span>    model_id,
+<span class="k">5</span>    parameters: { <span class="u">schema fields</span> },
+<span class="k">6</span>    <span class="o">dry_run: true<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse cx="50" cy="20" rx="48" ry="18"/></svg></span>
+<span class="k">7</span>  })
+<span class="k">8</span>  <span class="k">&rarr;</span> creativeUnitsCost</pre>
+          <ol class="notes" aria-label="Margin notes">
+            <li><b>Line 1.</b> Always before model_run. Check runs_as and caps.</li>
+            <li><b>Line 5.</b> Fields marked cost_impact move the price.</li>
+            <li><b>Line 6.</b> No job is created. This prices the exact payload.</li>
+            <li><b>Line 8.</b> Budget by it.</li>
+          </ol>
+        </div>
+        <figcaption id="proof-cap">A schematic call, marked up from the core scenario skill. Unless you say cost doesn't matter, the agent prices first with a dry run; the parameters differ by model and come from its schema.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="loop" id="loop" aria-labelledby="loop-h">
+    <div class="wrap">
+      <h2 id="loop-h">The loop every skill builds on.</h2>
+      <p class="lede">The core scenario skill connects the agent to the Scenario MCP and teaches one generation loop.</p>
+      <ol class="verbs">
+        <li><b>Discover</b><span class="g">Find the model</span></li>
+        <li><b>Schema</b><code>model_schema_get</code></li>
+        <li class="price"><b>Run</b><code>dry_run, then model_run</code></li>
+        <li><b>Wait</b><span class="g">For the job</span></li>
+        <li><b>Display</b><span class="g">Show the result</span></li>
+        <li><b>Download</b><span class="g">Keep the asset</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="thrift" aria-labelledby="thrift-h">
+    <div class="wrap">
+      <h2 id="thrift-h">Skills that check before they spend.</h2>
+      <p class="lede">Four of the skills put a check, a cap or a cheap draft in front of the expensive run.</p>
+      <ul class="tl">
+        <li><code>scenario-quality-gate</code><span>Pass, warn or fail verdicts on images, with free stored reads and dry-run pricing.</span></li>
+        <li><code>scenario-refine-loop</code><span>A rubric first, batched critique verdicts, the cheapest targeted fix and round caps.</span></li>
+        <li><code>scenario-model-comparison</code><span>Bake-offs on one brief, with a dry-run cost matrix and pre-registered criteria.</span></li>
+        <li><code>scenario-seedance-drafts</code><span>Cheap 480p takes reviewed and ranked, and only the picks finalized to 1080p.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="experts" id="experts" aria-labelledby="experts-h">
+    <div class="wrap">
+      <h2 id="experts-h">Expert tools for the apps on your machine.</h2>
+      <p class="lede">Teams of skills that drive content-creation software and game engines, distilled from expert tutorials, conference talks and official documentation.</p>
+      <ul class="apps">
+        <li>ZBrush</li><li>Blender</li><li>Maya</li><li>3ds Max</li><li>Unreal Engine</li><li>Unity</li><li>Godot</li><li>Roblox Studio</li><li>After Effects</li>
+      </ul>
+      <p class="after">They need the application, not the Scenario MCP server, and each family's README records how it was built and how far it was verified.</p>
+    </div>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <h2 id="install-h">Install, connect, pin.</h2>
+      <p class="lede">Skills follow the Agent Skills format.</p>
+<pre class="table-scroll"><span class="c"># one skill, or run without --skill to pick from the menu</span>
+npx skills add scenario-labs/skills --skill scenario
+
+<span class="c"># connect the Scenario MCP server</span>
+claude mcp add --transport http scenario https://mcp.scenario.com/mcp
+
+<span class="c"># pin a reviewed release instead of main</span>
+npx skills@1.7.4 add scenario-labs/skills#&lt;commit&gt; --skill &lt;name&gt;</pre>
+      <p class="fine">Any MCP client can add https://mcp.scenario.com/mcp and sign in with a Scenario account, or use an API key.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Loop, dry-run rule, skill descriptions and commands from the Scenario Agent Skills README and the core scenario skill, read December 21, 2026. MIT.</p>
+    <p><a href="https://github.com/scenario-labs/skills">github.com/scenario-labs/skills</a></p>
+  </div>
+</footer>
+</body>
+</html>

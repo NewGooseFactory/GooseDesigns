@@ -1,9 +1,10 @@
 ﻿# Style — neon-noir
 
-13 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+14 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-21](../days/2026-12-21/) | [NVIDIA/garak](https://github.com/NVIDIA/garak) | fail-pink | Print an illustrative scan report the way the README describes one, a row per probe module with its OK count, and spend the page's one neon on the single FAIL | One lit FAIL in a column of PASS teaches how to read the report before you've run it | [png](../days/2026-12-21/01-garak.png) |
 | [2026-10-11](../days/2026-10-11/) | [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11) | dsky-green | Split the two programs by file name into Command Module only, shared and Lunar Module only, and spend the one neon on the line saying it still takes pull requests | The shared core and the vehicle-specific edges tell the mission's story from the file list alone | [png](../days/2026-10-11/02-apollo-11.png) |
 | [2026-10-01](../days/2026-10-01/) | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | detector-pink | Separate the checks that need a model from the ones that do not, and give the deterministic count the solid card | Giving the deterministic number the solid card is what stops 61 from reading as marketing | [png](../days/2026-10-01/03-impeccable.png) |
 | [2026-09-23](../days/2026-09-23/) | [strands-agents/harness-sdk](https://github.com/strands-agents/harness-sdk) | coral | List the jobs a hand-rolled agent loop grows into, since that is the actual purchase decision | Six honest jobs beat one adjective; the reader recognises their own backlog | [png](../days/2026-09-23/02-strands.png) |

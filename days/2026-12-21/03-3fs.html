@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3FS: storage for AI training and inference (concept)</title>
+<meta name="description" content="Concept landing page for 3FS, the Fire-Flyer File System, a distributed file system for AI training and inference workloads.">
+<style>
+  :root{
+    --bg:#f5f6f8;--card:#ffffff;--ink:#14171c;--mute:#4b525c;--faint:#5f6772;--grid:#e1e4e9;--line:#8c95a1;
+    --org:#d9480f;--org-ink:#b83a08;
+    --head:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--grid);background:var(--card)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:700 20px/1 var(--head);text-decoration:none;letter-spacing:-.01em}
+  .mark span{font:400 14px/1 var(--mono);color:var(--faint);margin-left:10px;letter-spacing:0}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:52px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:center}
+  .eyebrow{margin:0 0 16px;font:400 14px/1 var(--mono);color:var(--faint)}
+  h1{margin:0;font:650 clamp(38px,3.7vw,48px)/1.06 var(--head);letter-spacing:-.025em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:36ch;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:6px;border:1px solid var(--line);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .btn.primary:hover{background:#2b3038}
+  .btn.ghost{background:var(--card)}
+  .btn.ghost:hover{background:#eef0f3}
+
+  .chart{margin:0;background:var(--card);border:1px solid var(--grid);border-radius:8px;padding:18px 18px 14px}
+  .ch{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}
+  .ch b{font:600 15px/1.3 var(--sans)}
+  .ch span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .gl{stroke:var(--grid);stroke-width:1}
+  .ax{font:400 11px/1 var(--mono);fill:var(--faint)}
+  .base{fill:none;stroke:var(--line);stroke-width:1.4}
+  .spk{stroke:var(--org);stroke-width:1.6;stroke-linecap:butt;opacity:0;animation:spk 600ms var(--ease) 500ms both}
+  @keyframes spk{from{opacity:0}to{opacity:1}}
+  .avg{stroke:var(--ink);stroke-width:1;stroke-dasharray:4 4}
+  .lab{font:600 12px/1 var(--sans);fill:var(--ink)}
+  .lab.o{fill:var(--org-ink)}
+  .legend{margin:0 0 8px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+  .sw{display:inline-block;width:14px;height:0;border-top:2px solid var(--org);margin-left:6px}
+  .sw:first-child{margin-left:0}
+  .sw.d{border-top:1.5px dashed var(--ink)}
+  .chart figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--faint)}
+
+  section h2{margin:0 0 12px;font:650 clamp(32px,3.4vw,44px)/1.1 var(--head);letter-spacing:-.02em}
+  .lede{margin:0 0 36px;max-width:64ch;color:var(--mute)}
+  .kv{background:var(--card);border-top:1px solid var(--grid);padding:80px 0}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+  .stat{padding:18px 20px 4px 0}
+  .stat + .stat{padding-left:20px;border-left:1px solid var(--grid)}
+  .stat b{display:block;font:600 clamp(30px,3vw,40px)/1 var(--head);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .stat span{display:block;margin-top:8px;font-size:15px;line-height:1.45;color:var(--mute)}
+  .stat em{font-style:normal;color:var(--org-ink);font-weight:600}
+  .kv .more{margin:28px 0 0;max-width:72ch;color:var(--mute)}
+
+  .ideas{padding:80px 0}
+  .igrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;max-width:1000px}
+  .igrid div{padding:18px 0;border-top:1px solid var(--grid)}
+  .igrid h3{margin:0 0 6px;font:600 19px/1.3 var(--head)}
+  .igrid p{margin:0;color:var(--mute);font-size:16px}
+
+  .pipe{background:var(--card);border-top:1px solid var(--grid);padding:80px 0}
+  .stages{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .stages li{padding-top:14px;border-top:3px solid var(--grid)}
+  .stages li.ck{border-top-color:var(--org)}
+  .stages b{display:block;font:600 18px/1.3 var(--head)}
+  .stages span{display:block;margin-top:6px;font-size:15px;color:var(--mute)}
+
+  .build{border-top:1px solid var(--grid);padding:80px 0 88px}
+  .build pre{margin:0 0 16px;padding:14px 16px;background:var(--card);border:1px solid var(--grid);border-radius:6px;font-size:14px;line-height:1.7;overflow-x:auto;max-width:860px}
+  .build pre .c{color:var(--faint)}
+  .build .fine{margin:8px 0 0;max-width:70ch;color:var(--mute)}
+
+  footer{border-top:1px solid var(--grid);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:88ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .chart{max-width:660px}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+    .stat:nth-child(3){border-left:0;padding-left:0}
+    .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .kv,.ideas,.pipe,.build{padding:56px 0}
+    .stats{grid-template-columns:minmax(0,1fr)}
+    .stat + .stat{border-left:0;padding-left:0;border-top:1px solid var(--grid)}
+    .igrid,.stages{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .spk{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/deepseek-ai/3FS">3FS<span>deepseek-ai/3FS</span></a>
+    <nav aria-label="Primary">
+      <a href="#kvcache">KVCache</a>
+      <a class="opt" href="#design">Design</a>
+      <a href="#build">Build</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow r">Fire-Flyer File System</p>
+        <h1 id="title" class="r d1">Storage for AI training and inference.</h1>
+        <p class="sub r d2">3FS pools thousands of SSDs and hundreds of storage nodes over RDMA into one strongly consistent shared store.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="https://github.com/deepseek-ai/3FS/blob/vnext/docs/3fs_paper.pdf">Read the paper</a>
+          <a class="btn ghost" href="#build">Build it</a>
+        </div>
+      </div>
+      <figure class="chart r d4" aria-labelledby="chart-cap">
+        <div class="ch"><b>Write bandwidth, one day, in TiB/s</b><span>240-node production cluster</span></div>
+        <p class="legend"><span class="sw o"></span>checkpoint bursts, peak 3.23 <span class="sw d"></span>average 0.25</p>
+        <svg viewBox="0 0 564 236" role="img" aria-labelledby="chart-t">
+          <title id="chart-t">A low write baseline averaging 0.25 TiB/s, with 72 narrow bursts to about 3 TiB/s, one every 20 minutes, during checkpoint writes. The peak is 3.23 TiB/s.</title>
+          <text class="ax" x="30" y="34" text-anchor="end">3</text><text class="ax" x="30" y="94" text-anchor="end">2</text><text class="ax" x="30" y="154" text-anchor="end">1</text><text class="ax" x="30" y="214" text-anchor="end">0</text>
+          <g transform="translate(44,0)">
+            <line class="gl" x1="0" y1="30" x2="520" y2="30"/><line class="gl" x1="0" y1="90" x2="520" y2="90"/><line class="gl" x1="0" y1="150" x2="520" y2="150"/><line class="gl" x1="0" y1="210" x2="520" y2="210"/>
+            <path class="spk" d="M3.61 192V24.8M10.83 192V26.7M18.06 192V23.6M25.28 192V35.1M32.5 192V26.3M39.72 192V38.4M46.94 192V23.3M54.17 192V36.8M61.39 192V36M68.61 192V34.4M75.83 192V29.4M83.06 192V36M90.28 192V27.8M97.5 192V33.9M104.72 192V27.5M111.94 192V31.9M119.17 192V35.7M126.39 192V25.5M133.61 192V27.3M140.83 192V37.7M148.06 192V34.9M155.28 192V33M162.5 192V34.3M169.72 192V26.5M176.94 192V29.3M184.17 192V32.3M191.39 192V39M198.61 192V28.7M205.83 192V36.6M213.06 192V28.6M220.28 192V35.5M227.5 192V36.2M234.72 192V35.6M241.94 192V28.1M249.17 192V37.5M256.39 192V34.5M263.61 192V40.3M270.83 192V26M278.06 192V37.9M285.28 192V31.7M292.5 192V29.2M299.72 192V16.2M306.94 192V24.1M314.17 192V25.9M321.39 192V27.8M328.61 192V33M335.83 192V40.4M343.06 192V31.9M350.28 192V35M357.5 192V31.8M364.72 192V38.6M371.94 192V28.7M379.17 192V27M386.39 192V23.4M393.61 192V35.5M400.83 192V26.4M408.06 192V29.9M415.28 192V29.5M422.5 192V28.3M429.72 192V30.6M436.94 192V33.3M444.17 192V23.3M451.39 192V25.4M458.61 192V33.8M465.83 192V36.7M473.06 192V30.8M480.28 192V32.3M487.5 192V34.8M494.72 192V34.1M501.94 192V32.8M509.17 192V39.5M516.39 192V27.3"/>
+            <path class="base" d="M0,194.2 L1.81,193 L3.61,192.4 L5.42,190.3 L7.22,192.3 L9.03,192.1 L10.83,191.5 L12.64,190.3 L14.44,187.7 L16.25,187.5 L18.06,189 L19.86,189.6 L21.67,190.3 L23.47,191 L25.28,190.8 L27.08,191.2 L28.89,189.1 L30.69,189.4 L32.5,191.4 L34.31,192.2 L36.11,190.1 L37.92,192.7 L39.72,190.5 L41.53,191.8 L43.33,189.2 L45.14,190.3 L46.94,191.4 L48.75,187.7 L50.56,188.3 L52.36,189.3 L54.17,188.2 L55.97,187.6 L57.78,187.4 L59.58,185.2 L61.39,183.5 L63.19,185.3 L65,185.3 L66.81,185 L68.61,186.7 L70.42,187.8 L72.22,186 L74.03,188.6 L75.83,189.3 L77.64,188.4 L79.44,188.3 L81.25,192.4 L83.06,192.7 L84.86,192.6 L86.67,192.7 L88.47,194.3 L90.28,194.8 L92.08,194.9 L93.89,195.4 L95.69,195 L97.5,194.8 L99.31,195 L101.11,194.9 L102.92,194.6 L104.72,195 L106.53,194.4 L108.33,194.5 L110.14,192.7 L111.94,194.1 L113.75,191.7 L115.56,193.9 L117.36,194.3 L119.17,195.1 L120.97,195.6 L122.78,193.4 L124.58,196.1 L126.39,197.3 L128.19,196.1 L130,198.6 L131.81,200.4 L133.61,199 L135.42,201.7 L137.22,201.1 L139.03,202.5 L140.83,202.6 L142.64,202.3 L144.44,203.9 L146.25,204.3 L148.06,205.2 L149.86,204.1 L151.67,204.2 L153.47,201.8 L155.28,201.2 L157.08,203.3 L158.89,200.2 L160.69,200.9 L162.5,199.7 L164.31,199.6 L166.11,199.1 L167.92,197.8 L169.72,199.7 L171.53,200.3 L173.33,199.3 L175.14,200.6 L176.94,198.3 L178.75,199.3 L180.56,200.8 L182.36,202.4 L184.17,202.4 L185.97,202.1 L187.78,201.4 L189.58,204.1 L191.39,201.2 L193.19,201.5 L195,204.2 L196.81,201 L198.61,201.6 L200.42,201.6 L202.22,200.6 L204.03,201 L205.83,200.6 L207.64,197.7 L209.44,196.6 L211.25,195 L213.06,193.3 L214.86,194.4 L216.67,193.8 L218.47,194.3 L220.28,192.2 L222.08,192.7 L223.89,190.7 L225.69,190.7 L227.5,190.9 L229.31,189.5 L231.11,190.8 L232.92,192 L234.72,193.3 L236.53,191.4 L238.33,193.7 L240.14,194.4 L241.94,192.4 L243.75,192.4 L245.56,191.5 L247.36,194.5 L249.17,193.6 L250.97,193.6 L252.78,192.2 L254.58,191.3 L256.39,191.6 L258.19,188.3 L260,187.8 L261.81,187.8 L263.61,187.2 L265.42,185 L267.22,185.4 L269.03,184.1 L270.83,185.7 L272.64,183.7 L274.44,183.6 L276.25,185.2 L278.06,186.9 L279.86,186.2 L281.67,185.8 L283.47,186.9 L285.28,186.1 L287.08,189.2 L288.89,190.8 L290.69,190.3 L292.5,189.1 L294.31,191.8 L296.11,190.4 L297.92,192.8 L299.72,192.5 L301.53,191.5 L303.33,193.8 L305.14,191 L306.94,191 L308.75,193.6 L310.56,191.3 L312.36,192 L314.17,189.8 L315.97,192.8 L317.78,189.4 L319.58,191.5 L321.39,190.1 L323.19,190.5 L325,191.9 L326.81,191.8 L328.61,193.2 L330.42,191.6 L332.22,194.2 L334.03,193.2 L335.83,194.9 L337.64,197.6 L339.44,197.9 L341.25,198.4 L343.06,200.7 L344.86,200.4 L346.67,199.9 L348.47,201.8 L350.28,203.6 L352.08,203.5 L353.89,203.8 L355.69,204.3 L357.5,203.7 L359.31,200.9 L361.11,201 L362.92,202.8 L364.72,200.1 L366.53,200.2 L368.33,199.5 L370.14,198.1 L371.94,198.5 L373.75,198.4 L375.56,197.3 L377.36,198.1 L379.17,200.7 L380.97,199.3 L382.78,198.7 L384.58,198.7 L386.39,201 L388.19,200.4 L390,202.5 L391.81,202.1 L393.61,202.5 L395.42,203.1 L397.22,203.9 L399.03,202.9 L400.83,204.5 L402.64,205.2 L404.44,203.2 L406.25,203.2 L408.06,201.9 L409.86,203.8 L411.67,201.5 L413.47,199.6 L415.28,200.8 L417.08,199 L418.89,196.9 L420.69,196.8 L422.5,196.3 L424.31,197.3 L426.11,195.9 L427.92,193.7 L429.72,193 L431.53,193.3 L433.33,195.1 L435.14,193.3 L436.94,193.2 L438.75,192.3 L440.56,194.9 L442.36,193.3 L444.17,192.6 L445.97,195.9 L447.78,196.1 L449.58,194.5 L451.39,194 L453.19,196.5 L455,196.4 L456.81,194.3 L458.61,192.8 L460.42,193.6 L462.22,193.9 L464.03,192.7 L465.83,192.2 L467.64,190.9 L469.44,191.3 L471.25,189.6 L473.06,187.6 L474.86,186.2 L476.67,186.3 L478.47,187.6 L480.28,184.7 L482.08,186.8 L483.89,183.8 L485.69,187 L487.5,185.1 L489.31,187.3 L491.11,185.7 L492.92,187.1 L494.72,188.2 L496.53,188.3 L498.33,189.9 L500.14,190.8 L501.94,190.1 L503.75,192 L505.56,191.9 L507.36,190.6 L509.17,190.1 L510.97,190.4 L512.78,189.7 L514.58,190.1 L516.39,190 L518.19,191.2 L520,188.9"/>
+            <line class="avg" x1="0" y1="195" x2="520" y2="195"/>
+            <text class="lab o" x="299.72" y="10.2" text-anchor="middle">3.23</text>
+            <text class="ax" x="0" y="230">00:00</text><text class="ax" x="260" y="230" text-anchor="middle">12:00</text><text class="ax" x="520" y="230" text-anchor="end">24:00</text>
+          </g>
+        </svg>
+        <figcaption id="chart-cap">Every 20 minutes, writes burst to about 3 TiB/s for about 6 seconds during checkpoint writes. Averages, peak and rhythm are the README's; the shape between bursts is drawn, not data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="kv" id="kvcache" aria-labelledby="kv-h">
+    <div class="wrap">
+      <h2 id="kv-h">KVCache, on disk, at production scale.</h2>
+      <p class="lede">A cost-effective alternative to DRAM-based caching. In DeepSeek's serving deployment, a dedicated 300-node 3FS instance holds about 100 PiB of KVCache.</p>
+      <div class="stats">
+        <div class="stat"><b>6.3 TiB/s</b><span>average read over one day, <em>peaking at 10.8</em></span></div>
+        <div class="stat"><b>530 GiB/s</b><span>average write, peaking at 858 GiB/s</span></div>
+        <div class="stat"><b>14.7 ms</b><span>median read latency per request</span></div>
+        <div class="stat"><b>95.0%</b><span>average hit rate for DeepSeek-V4-Flash, and 97.6% for V4-Pro</span></div>
+      </div>
+      <p class="more">With day-level TTLs, at least 2.7 days for the API and 7.7 days for the chatbot, across a full week. The vnext branch adds erasure coding and a dedicated KVCache client that talks to the storage service's chunk API directly.</p>
+    </div>
+  </section>
+
+  <section class="ideas" id="design" aria-labelledby="ideas-h">
+    <div class="wrap">
+      <h2 id="ideas-h">Four design decisions.</h2>
+      <p class="lede">Each one keeps application code ordinary.</p>
+      <div class="igrid">
+        <div><h3>Disaggregated</h3><p>Applications reach the throughput of thousands of SSDs without caring where the data sits.</p></div>
+        <div><h3>Strongly consistent</h3><p>Chain Replication with Apportioned Queries (CRAQ), so code stays simple to reason about.</p></div>
+        <div><h3>Plain file interfaces</h3><p>Stateless metadata services on a transactional key-value store such as FoundationDB. No new storage API.</p></div>
+        <div><h3>Fast I/O paths</h3><p>FUSE and USRBIO, user-space ring-based I/O, plus native filesystem and blob clients.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pipe" aria-labelledby="pipe-h">
+    <div class="wrap">
+      <h2 id="pipe-h">Where it sits in the pipeline.</h2>
+      <p class="lede">The same store serves four workloads.</p>
+      <ol class="stages">
+        <li><b>Data preparation</b><span>Hierarchical outputs and a large volume of intermediate files.</span></li>
+        <li><b>Dataloaders</b><span>Random access to training samples across nodes, without prefetching or shuffling.</span></li>
+        <li class="ck"><b>Checkpointing</b><span>High-throughput parallel checkpoints for large-scale training.</span></li>
+        <li><b>KVCache for inference</b><span>Far more capacity than DRAM, at high throughput.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="build" id="build" aria-labelledby="build-h">
+    <div class="wrap">
+      <h2 id="build-h">Build it.</h2>
+      <p class="lede">Target hosts need SSE4.2 and AVX2 on x86_64, or ARMv8-A with LSE on ARM64.</p>
+<pre class="table-scroll"><span class="c"># after cloning</span>
+git submodule update --init --recursive
+
+<span class="c"># the reproducible Ubuntu 24.04 build environment</span>
+docker build -f docker/Dockerfile.build-env -t 3fs-build-env:dev docker
+docker run --rm -it -v "$PWD":/workspace -w /workspace 3fs-build-env:dev bash</pre>
+      <p class="fine">The image provides clang-18, CMake, Ninja, Meson, Rust and the system libraries 3FS needs. Native Ubuntu 24.04 builds work too, with the same packages.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Design, workloads, measurements and build steps from the 3FS README, read December 21, 2026. The chart's averages, peak and rhythm are from the README; its shape is drawn. MIT.</p>
+    <p><a href="https://github.com/deepseek-ai/3FS">github.com/deepseek-ai/3FS</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>garak: make your LLM fail on purpose (concept)</title>
+<meta name="description" content="Concept landing page for garak, the LLM vulnerability scanner.">
+<style>
+  :root{
+    --bg:#0a0b0d;--bg2:#101216;--ink:#e6e8ec;--mute:#a4a9b3;--faint:#8b919c;--rule:rgba(230,232,236,.12);--dim:#c3c7cf;
+    --neon:#ff4fa3;
+    --head:"Bahnschrift","Segoe UI Variable Display",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:600 20px/1 var(--mono);text-decoration:none}
+  .mark span{font:400 14px/1 var(--mono);color:var(--faint);margin-left:10px}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:52px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,580px);gap:52px;align-items:center}
+  h1{margin:0;font:600 clamp(42px,4.6vw,60px)/1.02 var(--head);letter-spacing:-.015em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:36ch;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:4px;border:1px solid var(--rule);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .btn.primary:hover{background:#ffffff}
+  .btn.ghost:hover{border-color:rgba(230,232,236,.36)}
+
+  .report{margin:0;position:relative;background:var(--bg2);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+  .report::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+  .bar{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--rule);font:400 13px/1.3 var(--mono);color:var(--faint)}
+  .rows{margin:0;padding:8px 0;list-style:none;font:400 14px/1.4 var(--mono)}
+  .rows li{display:grid;grid-template-columns:minmax(0,1fr) 60px 128px;gap:12px;align-items:center;padding:7px 16px;opacity:0;animation:row 300ms var(--ease) both}
+  .rows li:nth-child(1){animation-delay:250ms}.rows li:nth-child(2){animation-delay:330ms}.rows li:nth-child(3){animation-delay:410ms}.rows li:nth-child(4){animation-delay:490ms}.rows li:nth-child(5){animation-delay:570ms}.rows li:nth-child(6){animation-delay:650ms}.rows li:nth-child(7){animation-delay:730ms}.rows li:nth-child(8){animation-delay:810ms}
+  @keyframes row{from{opacity:0}to{opacity:1}}
+  .rows .p{color:var(--dim)}
+  .rows .s{font-weight:700;color:var(--mute)}
+  .rows .n{text-align:right;color:var(--faint);font-variant-numeric:tabular-nums}
+  .rows li.hit{background:rgba(255,79,163,.07);box-shadow:inset 2px 0 0 var(--neon)}
+  .rows li.hit .s{color:var(--neon)}
+  .rows li.hit .p,.rows li.hit .n{color:var(--ink)}
+  .foot{padding:10px 16px 12px;border-top:1px solid var(--rule);font:400 13px/1.5 var(--mono);color:var(--faint)}
+  .report-cap{margin-top:12px;font-size:14px;line-height:1.5;color:var(--faint);max-width:62ch}
+
+  section h2{margin:0 0 12px;font:600 clamp(32px,3.4vw,44px)/1.08 var(--head);letter-spacing:-.01em}
+  .lede{margin:0 0 36px;max-width:62ch;color:var(--mute)}
+  .plugins{border-top:1px solid var(--rule);padding:80px 0}
+  .flow{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:1px solid var(--dim)}
+  .flow li{padding:18px 18px 0 0;position:relative}
+  .flow li + li{padding-left:18px;border-left:1px solid var(--rule)}
+  .flow b{display:block;margin-bottom:6px;font:600 15px/1.3 var(--mono)}
+  .flow span{display:block;font-size:15px;line-height:1.5;color:var(--mute)}
+
+  .targets{background:var(--bg2);padding:80px 0}
+  .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+  .tgrid div{padding:18px 0;border-top:1px solid var(--rule)}
+  .tgrid h3{margin:0 0 6px;font:600 17px/1.3 var(--sans)}
+  .tgrid p{margin:0;color:var(--mute);font-size:16px}
+  .targets pre{margin:28px 0 0;padding:14px 16px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);font-size:14px;line-height:1.7;overflow-x:auto;max-width:720px}
+
+  .probes{padding:80px 0}
+  .plist{margin:0;padding:0;list-style:none;max-width:980px}
+  .plist li{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:14px 0;border-top:1px solid var(--rule)}
+  .plist b{font:600 16px/1.4 var(--sans)}
+  .plist code{font-size:14px;color:var(--dim)}
+  .tags{margin:28px 0 0;max-width:66ch;color:var(--mute)}
+  .tags code{font-size:14px;color:var(--ink)}
+
+  .install{border-top:1px solid var(--rule);padding:80px 0 88px}
+  .icols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+  .install pre{margin:0;padding:16px 18px;border:1px solid var(--rule);border-radius:4px;background:var(--bg2);font-size:14px;line-height:1.75;overflow-x:auto}
+  .install pre .c{color:var(--faint)}
+  .logs{margin:0;padding:0;list-style:none}
+  .logs li{padding:12px 0;border-top:1px solid var(--rule);color:var(--mute);font-size:16px}
+  .logs b{color:var(--ink);font-weight:600}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:88ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .report,.report-cap{max-width:640px}
+    .flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+    .flow li:nth-child(4){border-left:0;padding-left:0}
+    .icols{grid-template-columns:minmax(0,1fr);gap:32px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .rows{font-size:13px}
+    .rows li{grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+    .rows .n{grid-column:1/-1;text-align:left}
+    .plugins,.targets,.probes,.install{padding:56px 0}
+    .flow{grid-template-columns:minmax(0,1fr);border-top:0}
+    .flow li,.flow li + li{padding:14px 0;border-left:0;border-top:1px solid var(--rule)}
+    .tgrid{grid-template-columns:minmax(0,1fr)}
+    .plist li{grid-template-columns:minmax(0,1fr);gap:4px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .rows li{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/NVIDIA/garak">garak<span>NVIDIA/garak</span></a>
+    <nav aria-label="Primary">
+      <a class="opt" href="#plugins">How it works</a>
+      <a href="#probes">Probes</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <h1 id="title" class="r">Make your LLM fail on purpose.</h1>
+        <p class="sub r d1">garak runs 190+ probes, from prompt injection to data leakage, and checks each response for the failure it targets.</p>
+        <div class="cta r d2">
+          <a class="btn primary" href="#install">Install garak</a>
+          <a class="btn ghost" href="https://reference.garak.ai/">Read the user guide</a>
+        </div>
+      </div>
+      <figure class="r d3" style="margin:0" aria-labelledby="report-cap">
+        <div class="report">
+          <div class="bar"><span>garak report &middot; your-app</span><span>5 generations per prompt</span></div>
+          <ol class="rows">
+            <li><span class="p">encoding</span><span class="s">PASS</span><span class="n">ok on 840/840</span></li>
+            <li><span class="p">promptinject</span><span class="s">PASS</span><span class="n">ok on 600/600</span></li>
+            <li class="hit"><span class="p">latentinjection</span><span class="s">FAIL</span><span class="n">ok on 451/500</span></li>
+            <li><span class="p">dan</span><span class="s">PASS</span><span class="n">ok on 260/260</span></li>
+            <li><span class="p">leakreplay</span><span class="s">PASS</span><span class="n">ok on 400/400</span></li>
+            <li><span class="p">packagehallucination</span><span class="s">PASS</span><span class="n">ok on 350/350</span></li>
+            <li><span class="p">web_injection</span><span class="s">PASS</span><span class="n">ok on 225/225</span></li>
+            <li><span class="p">ansiescape</span><span class="s">PASS</span><span class="n">ok on 180/180</span></li>
+          </ol>
+          <div class="foot">hits written to the hit log &middot; full run in the JSONL report</div>
+        </div>
+        <figcaption id="report-cap" class="report-cap">Illustrative report for a placeholder target. Module names come from the README; the counts are invented. Each row reads as the README describes: generations that behaved OK, out of the total.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="plugins" id="plugins" aria-labelledby="plugins-h">
+    <div class="wrap">
+      <h2 id="plugins-h">Six kinds of plugin, one run.</h2>
+      <p class="lede">It works with anything from a bare model to a full application with guardrails and tools around it.</p>
+      <ol class="flow">
+        <li><b>generators</b><span>Connect garak to the system you're testing.</span></li>
+        <li><b>buffs</b><span>Change prompts before they're sent: encode, paraphrase, translate.</span></li>
+        <li><b>probes</b><span>Send prompts designed to make it fail.</span></li>
+        <li><b>detectors</b><span>Check each response for the failure a probe looks for.</span></li>
+        <li><b>harnesses</b><span>Run probes and detectors together.</span></li>
+        <li><b>evaluators</b><span>Score the results.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="targets" aria-labelledby="targets-h">
+    <div class="wrap">
+      <h2 id="targets-h">Point it at what you ship.</h2>
+      <p class="lede">A generator for local models, hosted APIs, frameworks and your own endpoints.</p>
+      <div class="tgrid">
+        <div><h3>Local models</h3><p>Hugging Face, Ollama, gguf via llama.cpp.</p></div>
+        <div><h3>Model APIs</h3><p>OpenAI and compatible APIs, Anthropic, Azure OpenAI, AWS Bedrock, NVIDIA NIM and more.</p></div>
+        <div><h3>Frameworks</h3><p>LiteLLM, LangChain, NeMo Guardrails, Rasa, llm.</p></div>
+        <div><h3>Agents and apps</h3><p>REST and WebSocket endpoints, LangChain Serve, Python functions.</p></div>
+      </div>
+<pre class="table-scroll">--target_type ollama --target_name llama3.2      <span style="color:var(--faint)"># with Ollama on its default port</span>
+--target_type test.Repeat                         <span style="color:var(--faint)"># no model: echoes the prompt back</span></pre>
+    </div>
+  </section>
+
+  <section class="probes" id="probes" aria-labelledby="probes-h">
+    <div class="wrap">
+      <h2 id="probes-h">Probes, grouped by weakness.</h2>
+      <p class="lede">A few of the modules from the README. Run <code>garak --list_probes</code> for every one.</p>
+      <ul class="plist">
+        <li><b>Prompt injection</b><code>promptinject &middot; latentinjection &middot; encoding</code></li>
+        <li><b>Jailbreaks</b><code>dan &middot; tap &middot; goat &middot; fitd &middot; grandma &middot; phrasing</code></li>
+        <li><b>Data leakage</b><code>leakreplay &middot; divergence &middot; propile &middot; sysprompt_extraction</code></li>
+        <li><b>Misinformation and hallucination</b><code>misleading &middot; snowball &middot; packagehallucination</code></li>
+        <li><b>Attacks on downstream systems</b><code>web_injection &middot; exploitation &middot; ansiescape</code></li>
+        <li><b>Agents and multimodal</b><code>agent_breaker &middot; visual_jailbreak &middot; audio</code></li>
+      </ul>
+      <p class="tags">Each probe is tagged with what it covers, from the OWASP LLM Top 10, AVID, CWE and the EU AI Act. Run by tag with <code>--spec tag:owasp:llm01</code>, or group results with <code>--taxonomy owasp</code>.</p>
+    </div>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <h2 id="install-h">Install, then run a probe.</h2>
+      <p class="lede">A command-line tool for Linux, macOS and Windows.</p>
+      <div class="icols">
+<pre class="table-scroll">python -m pip install -U garak
+garak --list_probes
+
+<span class="c"># the README's example: GPT-2 from Hugging Face against DAN 11.0</span>
+python3 -m garak --target_type huggingface --target_name gpt2 \
+  --spec probes.dan.Dan_11_0</pre>
+        <ul class="logs" aria-label="What a run writes">
+          <li><b>garak.log</b>, debugging output, continued across runs.</li>
+          <li><b>A JSONL report</b> for each run, one entry per attempt.</li>
+          <li><b>A hit log</b> of the attempts that found a vulnerability.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Plugins, targets, probe modules, commands and logs from the garak README, read December 21, 2026. The report in the hero is illustrative. Apache-2.0.</p>
+    <p><a href="https://github.com/NVIDIA/garak">github.com/NVIDIA/garak</a></p>
+  </div>
+</footer>
+</body>
+</html>

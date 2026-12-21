@@ -1,9 +1,10 @@
 ﻿# Style — redline
 
-5 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+6 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-21](../days/2026-12-21/) | [scenario-labs/skills](https://github.com/scenario-labs/skills) | price-blue | Mark up a schematic model_run call like a proof, circling dry_run and noting in the margin what the core skill says about each line, so "price before spending" reads as an editor's correction | A circled flag and four margin notes make cost discipline feel like craft, not a billing warning | [png](../days/2026-12-21/02-scenario-skills.png) |
 | [2026-12-13](../days/2026-12-13/) | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | pencil-blue | Sell an auditor on the part most tools leave out, the section that keeps every finding the second check refuted, with the reason | Leading with the tool's limits, half per run and rejects kept, reads as more trustworthy than any coverage claim | [png](../days/2026-12-13/02-security-audit-skill.png) |
 | [2026-10-07](../days/2026-10-07/) | [morluto/rea](https://github.com/morluto/rea) | evidence-vermilion | Mark up a finding like a proof, tying each claim to the REA tool that supports it and circling the one it could not resolve as unknown | Circling the one unknown builds more trust than a capability list, because it shows the tool will not guess | [png](../days/2026-10-07/01-rea.png) |
 | [2026-09-29](../days/2026-09-29/) | [NVIDIA/OpenShell](https://github.com/NVIDIA/OpenShell) | containment-red | Draw the product as a marked-up policy diff, and let the flagged line be the only thing the page asks you to look at | A margin annotation holding two lines back is a more specific promise than the word governance | [png](../days/2026-09-29/01-openshell.png) |
