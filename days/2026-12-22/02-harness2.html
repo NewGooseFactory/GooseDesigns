@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harness²: improve the harness, not the weights (concept)</title>
+<meta name="description" content="Concept landing page for Harness², recursive agent harnessing for an open world, from Google Research.">
+<style>
+  :root{
+    --paper:#f7f4ee;--sheet:#fffdf9;--ink:#1c1b19;--mute:#55524b;--faint:#67635b;--rule:#d9d3c7;--fixed:#e9e4d9;
+    --green:#1f6a4b;--green-soft:#e2eee7;
+    --serif:"Century Schoolbook","Georgia",serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:700 22px/1 var(--serif);text-decoration:none}
+  .mark span{font:400 14px/1 var(--mono);color:var(--faint);margin-left:10px}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:52px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:48px;align-items:center}
+  .eyebrow{margin:0 0 18px;font:italic 400 18px/1.3 var(--serif);color:var(--mute)}
+  h1{margin:0;font:700 clamp(38px,3.6vw,46px)/1.1 var(--serif);letter-spacing:-.012em}
+  h1 em{font-style:normal;color:var(--green)}
+  .sub{margin:22px 0 0;max-width:36ch;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:3px;border:1.5px solid var(--ink);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#34322e}
+  .btn.ghost:hover{background:var(--sheet)}
+
+  .fig{margin:0}
+  .fig svg{display:block;width:100%;height:auto;background:var(--sheet);border:1px solid var(--rule)}
+  .band{fill:var(--paper)}
+  .frame{fill:none;stroke:var(--ink);stroke-width:1}
+  .dash{stroke:var(--rule);stroke-width:1;stroke-dasharray:4 4}
+  .node{fill:var(--sheet);stroke:var(--ink);stroke-width:1.2}
+  .arc{fill:none;stroke:var(--ink);stroke-width:1.2}
+  .arc.g{stroke:var(--green);stroke-width:1.8}
+  .arc.g.draw{stroke-dasharray:180;stroke-dashoffset:180;animation:draw 700ms var(--ease) 700ms forwards}
+  .arc.g.draw2{stroke-dasharray:220;stroke-dashoffset:220;animation:draw 700ms var(--ease) 1200ms forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .nl{font:400 15px/1 var(--serif);fill:var(--ink)}
+  .it{font:italic 400 16px/1 var(--serif);fill:var(--ink)}
+  .sm{font:400 12.5px/1 var(--sans);fill:var(--mute)}
+  .mo{font:400 11px/1 var(--mono);fill:var(--mute)}
+  .wt{fill:var(--fixed)}
+  .ad{fill:var(--green-soft);stroke:var(--green);stroke-width:1.5}
+  .adl{font:700 15px/1 var(--serif);fill:var(--green)}
+  .ads{font:400 12.5px/1 var(--sans);fill:var(--green)}
+  .fig figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--faint)}
+  .fig figcaption b{font-weight:600;color:var(--mute)}
+
+  section h2{margin:0 0 12px;font:700 clamp(32px,3.3vw,42px)/1.12 var(--serif);letter-spacing:-.008em}
+  .lede{margin:0 0 36px;max-width:62ch;color:var(--mute)}
+  .defs{background:var(--sheet);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:72px 0}
+  .dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+  .entry dt{font:700 30px/1.1 var(--serif)}
+  .entry dt span{font:italic 400 18px/1 var(--serif);color:var(--faint);margin-left:8px}
+  .entry dd{margin:14px 0 0;font:400 21px/1.5 var(--serif);max-width:34ch}
+
+  .parts{padding:80px 0}
+  .plist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;counter-reset:p}
+  .plist li{padding:14px 0 16px;border-top:1px solid var(--ink);counter-increment:p;font:400 20px/1.3 var(--serif)}
+  .plist li::before{content:counter(p,decimal-leading-zero);display:block;margin-bottom:8px;font:400 12px/1 var(--mono);color:var(--faint)}
+  .parts .after{margin:28px 0 0;max-width:64ch;color:var(--mute)}
+
+  .gains{background:var(--sheet);border-top:1px solid var(--rule);padding:80px 0}
+  .ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+  .g{border-top:2px solid var(--ink);padding-top:14px}
+  .g b{display:block;font:700 clamp(40px,4vw,54px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--green)}
+  .g b small{font:400 18px/1 var(--serif);color:var(--mute);margin-left:4px}
+  .g span{display:block;margin-top:10px;font-size:16px;color:var(--mute)}
+  .gains .after{margin:32px 0 0;max-width:70ch;color:var(--mute)}
+
+  .modes{padding:80px 0}
+  .mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+  .pull{margin:0;font:italic 400 clamp(24px,2.4vw,30px)/1.35 var(--serif)}
+  .opts{width:100%;border-collapse:collapse}
+  .opts th,.opts td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+  .opts th{font:400 14px/1.5 var(--mono);white-space:nowrap;width:1%}
+  .opts td{font-size:16px;color:var(--mute)}
+
+  .install{background:var(--sheet);border-top:1px solid var(--rule);padding:80px 0 88px}
+  .igrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+  .install pre{margin:0;padding:16px 18px;background:var(--paper);border:1px solid var(--rule);font-size:14px;line-height:1.75;overflow-x:auto}
+  .install .say{margin:14px 0 0;color:var(--mute)}
+  .aside{border-left:2px solid var(--ink);padding-left:18px}
+  .aside h3{margin:0 0 8px;font:700 19px/1.3 var(--serif)}
+  .aside p{margin:0;color:var(--mute);font-size:16px}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:90ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .fig{max-width:620px}
+    .plist{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mgrid,.igrid{grid-template-columns:minmax(0,1fr);gap:32px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .defs,.parts,.gains,.modes,.install{padding:56px 0}
+    .dgrid,.ggrid{grid-template-columns:minmax(0,1fr);gap:32px}
+    .entry dd{font-size:19px}
+    .opts th{white-space:normal}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .arc.g.draw,.arc.g.draw2{stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/google-research/harness2">Harness&sup2;<span>google-research/harness2</span></a>
+    <nav aria-label="Primary">
+      <a class="opt" href="#defs">Harness</a>
+      <a href="#gains">Results</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow r">Recursive agent harnessing for an open world</p>
+        <h1 id="title" class="r d1">Improve the <em>harness</em>, not the weights.</h1>
+        <p class="sub r d2">Harness&sup2; refines the system around a model, task by task, and keeps what it learns for the next one.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="https://arxiv.org/pdf/2610.14224">Read the paper</a>
+          <a class="btn ghost" href="#install">Run the local demo</a>
+        </div>
+      </div>
+      <figure class="fig r d4" aria-labelledby="fig-cap">
+        <svg viewBox="0 0 560 400" role="img" aria-labelledby="fig-t">
+          <title id="fig-t">Two levels of recursion. Inside, a task-level loop of Propose, Probe and Compose around fixed model weights. Compose produces an adopted harness, which the outer improvement harness keeps to guide future refinement.</title>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c1b19"/></marker>
+            <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6a4b"/></marker>
+          </defs>
+          <rect class="band" x="1" y="1" width="558" height="62"/>
+          <rect class="frame" x="0.5" y="0.5" width="559" height="399"/>
+          <text class="it" x="20" y="28">Harnessing-level recursion</text>
+          <text class="sm" x="20" y="48">The improvement harness keeps adopted harnesses and lessons for future tasks.</text>
+          <line class="dash" x1="1" y1="63" x2="559" y2="63"/>
+          <path class="arc" d="M230,66 L230,86" marker-end="url(#ah)"/>
+          <text class="sm" x="240" y="81">guides</text>
+          <path class="arc" d="M190.7,137.6 A105,105 0 0 0 126,249.6" marker-end="url(#ah)"/>
+          <path class="arc" d="M165.4,317.7 A105,105 0 0 0 294.6,317.7" marker-end="url(#ah)"/>
+          <path class="arc" d="M334,249.6 A105,105 0 0 0 269.3,137.6" marker-end="url(#ah)"/>
+          <circle class="node" cx="230" cy="130" r="40"/><text class="nl" x="230" y="135" text-anchor="middle">Propose</text>
+          <circle class="node" cx="139.1" cy="287.5" r="40"/><text class="nl" x="139.1" y="292.5" text-anchor="middle">Probe</text>
+          <circle class="node" cx="320.9" cy="287.5" r="40"/><text class="nl" x="320.9" y="292.5" text-anchor="middle">Compose</text>
+          <rect class="wt" x="182" y="216" width="96" height="40"/>
+          <text class="mo" x="230" y="232" text-anchor="middle">model weights</text>
+          <text class="mo" x="230" y="247" text-anchor="middle">fixed</text>
+          <path class="arc g draw" d="M362,287.5 L390,287.5" marker-end="url(#ag)"/>
+          <rect class="ad" x="394" y="262" width="156" height="52"/>
+          <text class="adl" x="405" y="284">Adopted harness</text>
+          <text class="ads" x="405" y="302">and lessons</text>
+          <path class="arc g draw2" d="M472,260 L472,67" marker-end="url(#ag)"/><text class="ads" x="480" y="170">kept</text>
+          <text class="it" x="20" y="384">Task-level recursion, on the same task</text>
+        </svg>
+        <figcaption id="fig-cap"><b>Figure 1.</b> Drawn from the README's description. Each step proposes edits, probes their effects on the same task, and composes a refined harness from the contrasts, without ground-truth feedback.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="defs" id="defs" aria-labelledby="defs-h">
+    <div class="wrap">
+      <h2 id="defs-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Two definitions</h2>
+      <dl class="dgrid">
+        <div class="entry"><dt>harness<span>n.</span></dt><dd>The system around a model that enables it to act as an agent: prompts, tools, memory, skills, orchestration, and more.</dd></div>
+        <div class="entry"><dt>harnessing<span>n.</span></dt><dd>The process of optimizing that system.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="parts" aria-labelledby="parts-h">
+    <div class="wrap">
+      <h2 id="parts-h">Eight parts you can edit.</h2>
+      <p class="lede">Harness&sup2; exposes these components around the model.</p>
+      <ol class="plist">
+        <li>System prompt</li><li>Guardrails</li><li>Memory</li><li>Tool guidance</li>
+        <li>Subagents</li><li>Skills</li><li>Scripts</li><li>Plugins</li>
+      </ol>
+      <p class="after">Together they control context construction, the tool interface, delegation, and behavior inside the tool loop.</p>
+    </div>
+  </section>
+
+  <section class="gains" id="gains" aria-labelledby="gains-h">
+    <div class="wrap">
+      <h2 id="gains-h">One step, measured.</h2>
+      <p class="lede">A single Harness&sup2; step improves GLM-5 and Gemini 3.5 Flash over their base harnesses, across three professional benchmarks and four model and harness configurations. The largest gains:</p>
+      <div class="ggrid">
+        <div class="g"><b>11.5<small>points</small></b><span>on WorkBuddy-Bench</span></div>
+        <div class="g"><b>4.5<small>points</small></b><span>on JobBench</span></div>
+        <div class="g"><b>11.8<small>pp</small></b><span>on LAB's partial pass rate</span></div>
+      </div>
+      <p class="after">Raising the task-level recursion budget brings further gains.</p>
+    </div>
+  </section>
+
+  <section class="modes" aria-labelledby="modes-h">
+    <div class="wrap">
+      <div class="mgrid">
+        <div>
+          <h2 id="modes-h">Wider, or deeper.</h2>
+          <p class="pull">Parallel recursion explores wider; sequential recursion refines deeper.</p>
+        </div>
+        <table class="opts">
+          <tbody>
+            <tr><th scope="row">--k 1</th><td>One Propose, Probe, Compose step.</td></tr>
+            <tr><th scope="row">--k K --mode parallel</th><td>Probe K general and K domain-specific candidates, then produce K compositions.</td></tr>
+            <tr><th scope="row">--k K --mode sequential</th><td>Refine the harness through K successive steps.</td></tr>
+            <tr><th scope="row">--substrate cx</th><td>Use Codex instead of the default OpenCode executor.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <h2 id="install-h">Try it without a model key.</h2>
+      <p class="lede">Linux, Python 3.12 and uv, from the repository root.</p>
+      <div class="igrid">
+        <div>
+<pre class="table-scroll">uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install -e '.[render]'
+harness2-demo --output runs/demo --k 2</pre>
+          <p class="say">The local demo runs both recursion modes with deterministic editors and real Python executions. It needs no model credentials.</p>
+        </div>
+        <div class="aside">
+          <h3>Before you evaluate</h3>
+          <p>Executor network access is unrestricted, and Codex runs with its sandbox disabled. Public rubrics may be online, so configure network restrictions first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Definitions, components, results, options and commands from the Harness&sup2; README, read December 22, 2026; Figure 1 is drawn from its description. Not an officially supported Google product. Apache 2.0.</p>
+    <p><a href="https://github.com/google-research/harness2">github.com/google-research/harness2</a></p>
+  </div>
+</footer>
+</body>
+</html>

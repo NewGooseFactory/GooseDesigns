@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reverse API Engineer: turn websites into APIs (concept)</title>
+<meta name="description" content="Concept landing page for Reverse API Engineer, which turns a website's network traffic into a typed API client.">
+<style>
+  :root{
+    --bg:#0c0c10;--bg2:#121218;--bg3:#17171f;--ink:#ececf1;--mute:#ababb8;--dim:#8d8d9b;--line:#25252e;
+    --violet:#a78bfa;--violet-ink:#150d2b;--violet-soft:rgba(167,139,250,.11);
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:4px}
+  code,pre,.m{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:600 17px/1 var(--mono);text-decoration:none}
+  .mark span{color:var(--violet)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:48px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:48px;align-items:center}
+  h1{margin:0;font:600 clamp(40px,4.2vw,54px)/1.06 var(--mono);letter-spacing:-.04em}
+  h1 span{color:var(--violet)}
+  .sub{margin:22px 0 0;max-width:36ch;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:6px;border:1px solid var(--line);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--violet);border-color:var(--violet);color:var(--violet-ink)}
+  .btn.primary:hover{background:#b9a2fb}
+  .btn.ghost{color:var(--ink)}
+  .btn.ghost:hover{border-color:#4a4a58}
+
+  .cap{margin:0}
+  .panel{border:1px solid var(--line);border-radius:8px;background:var(--bg2);overflow:hidden}
+  .ph{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;border-bottom:1px solid var(--line);font:400 13px/1.3 var(--mono);color:var(--dim)}
+  .ph b{font-weight:600;color:var(--mute)}
+  .reqs{margin:0;padding:6px 0;list-style:none;font:400 13.5px/1.35 var(--mono)}
+  .reqs li{display:grid;grid-template-columns:22px 84px minmax(0,1fr) 36px;gap:10px;align-items:center;padding:5px 14px;color:var(--dim)}
+  .reqs .ix{font-weight:700;font-size:11px;text-align:center}
+  .reqs .st{text-align:right}
+  .reqs .p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .reqs li.data{color:var(--ink);animation:lit 500ms var(--ease) both}
+  .reqs li.data .ix{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:4px;background:var(--violet);color:var(--violet-ink)}
+  .reqs li.data .ty{color:var(--violet)}
+  .reqs li.d1{animation-delay:500ms}.reqs li.d2{animation-delay:650ms}.reqs li.d3{animation-delay:800ms}
+  @keyframes lit{from{background:transparent}to{background:var(--violet-soft)}}
+  .reqs li.data{background:var(--violet-soft)}
+  .code{border-top:1px solid var(--line);background:var(--bg3);padding:12px 14px 14px;overflow-x:auto}
+  .code .fn{display:block;margin-bottom:8px;font:400 12.5px/1.3 var(--mono);color:var(--dim)}
+  .code ol{margin:0;padding:0;list-style:none;font:400 13.5px/1.9 var(--mono)}
+  .code li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:center;opacity:0;animation:in 400ms var(--ease) both}
+  .code li:nth-child(1){animation-delay:1000ms}.code li:nth-child(2){animation-delay:1100ms}.code li:nth-child(3){animation-delay:1200ms}
+  @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .code .ix{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:4px;border:1px solid var(--violet);color:var(--violet);font-weight:700;font-size:11px;text-align:center}
+  .code .k{color:var(--mute)}
+  .code .t{color:var(--violet)}
+  .code .sig{white-space:nowrap}
+  .cap figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--dim);max-width:64ch}
+
+  section h2{margin:0 0 12px;font:600 clamp(30px,3.2vw,40px)/1.12 var(--mono);letter-spacing:-.035em}
+  .lede{margin:0 0 36px;max-width:62ch;color:var(--mute)}
+  .steps{border-top:1px solid var(--line);padding:80px 0}
+  .slist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #3a3a46}
+  .slist li{padding:18px 22px 0 0}
+  .slist li + li{padding-left:22px;border-left:1px solid var(--line)}
+  .slist .n{display:block;margin-bottom:10px;font:600 13px/1 var(--mono);color:var(--violet)}
+  .slist p{margin:0;font-size:16px;color:var(--mute)}
+  .slist b{color:var(--ink);font-weight:600}
+  .langs{margin:32px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .langs span{padding:6px 12px;border:1px solid var(--line);border-radius:6px;font:400 14px/1.2 var(--mono);color:var(--mute)}
+
+  .modes{background:var(--bg2);border-top:1px solid var(--line);padding:80px 0}
+  .mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+  .term{margin:0;padding:18px 20px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px;line-height:1.8;overflow-x:auto}
+  .term .pr{color:var(--violet)}
+  .term .c{color:var(--dim)}
+  .mt{margin:0}
+  .mt div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .mt div:first-child{border-top:1px solid #3a3a46}
+  .mt dt{font:600 15px/1.5 var(--mono)}
+  .mt dd{margin:0;font-size:16px;color:var(--mute)}
+  .key{margin:16px 0 0;font-size:15px;color:var(--dim)}
+  .mt kbd{font:600 13px/1 var(--mono);padding:3px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;color:var(--ink)}
+
+  .install{border-top:1px solid var(--line);padding:80px 0 88px}
+  .igrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+  .igrid h3{margin:0 0 10px;font:600 18px/1.3 var(--sans)}
+  .igrid pre{margin:0 0 12px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);font-size:14px;line-height:1.7;overflow-x:auto}
+  .igrid p{margin:0;font-size:16px;color:var(--mute)}
+  .igrid .q{color:var(--ink)}
+  .install .fine{margin:32px 0 0;max-width:74ch;font-size:15px;color:var(--dim)}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--dim)}
+  footer p{margin:0 0 6px;max-width:88ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .cap{max-width:640px}
+    .slist{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+    .slist li:nth-child(3){border-left:0;padding-left:0}
+    .mgrid{grid-template-columns:minmax(0,1fr);gap:32px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .reqs li{grid-template-columns:22px minmax(0,1fr) 32px}
+    .reqs .ty{display:none}
+    .steps,.modes,.install{padding:56px 0}
+    .slist{grid-template-columns:minmax(0,1fr);border-top:0}
+    .slist li,.slist li + li{padding:16px 0;border-left:0;border-top:1px solid var(--line)}
+    .mt div{grid-template-columns:minmax(0,1fr);gap:4px}
+    .igrid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .code li{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/kalil0321/reverse-api-engineer">reverse-api-<span>engineer</span></a>
+    <nav aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a class="opt" href="#modes">Modes</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <h1 id="title" class="r">Turn websites into <span>APIs.</span></h1>
+        <p class="sub r d1">Browse, or let an agent browse, and get a typed client for the endpoints the site actually uses.</p>
+        <div class="cta r d2">
+          <a class="btn primary" href="#install">Install</a>
+          <a class="btn ghost" href="https://reverseapi.dev/demo/desktop-dark.mp4">Watch the 46-second demo</a>
+        </div>
+      </div>
+      <figure class="cap r d3" aria-labelledby="cap-cap">
+        <div class="panel">
+          <div class="ph"><span><b>Network</b> &middot; careers.example.com</span><span>10 requests &rarr; HAR</span></div>
+          <ol class="reqs" aria-label="Captured requests, illustrative">
+            <li><span class="ix"></span><span class="ty">document</span><span class="p">GET /careers</span><span class="st">200</span></li>
+            <li><span class="ix"></span><span class="ty">stylesheet</span><span class="p">GET /static/app.css</span><span class="st">200</span></li>
+            <li><span class="ix"></span><span class="ty">script</span><span class="p">GET /static/app.js</span><span class="st">200</span></li>
+            <li class="data d1"><span class="ix">1</span><span class="ty">fetch</span><span class="p">GET /api/jobs?location=Austin&amp;page=1</span><span class="st">200</span></li>
+            <li><span class="ix"></span><span class="ty">font</span><span class="p">GET /fonts/sans.woff2</span><span class="st">200</span></li>
+            <li><span class="ix"></span><span class="ty">image</span><span class="p">GET /img/hero.webp</span><span class="st">200</span></li>
+            <li class="data d2"><span class="ix">2</span><span class="ty">fetch</span><span class="p">GET /api/locations?prefix=Aus</span><span class="st">200</span></li>
+            <li><span class="ix"></span><span class="ty">beacon</span><span class="p">POST /collect</span><span class="st">204</span></li>
+            <li class="data d3"><span class="ix">3</span><span class="ty">fetch</span><span class="p">GET /api/jobs/48213</span><span class="st">200</span></li>
+            <li><span class="ix"></span><span class="ty">script</span><span class="p">GET /tag-manager.js</span><span class="st">200</span></li>
+          </ol>
+          <div class="code table-scroll">
+            <span class="fn">careers_jobs_api/api_client.py</span>
+            <ol aria-label="Generated client methods, illustrative">
+              <li><span class="ix">1</span><span class="sig"><span class="k">def</span> search_jobs(location: <span class="t">str</span>, page: <span class="t">int</span> = 1) -&gt; <span class="t">list[Job]</span></span></li>
+              <li><span class="ix">2</span><span class="sig"><span class="k">def</span> suggest_locations(prefix: <span class="t">str</span>) -&gt; <span class="t">list[Location]</span></span></li>
+              <li><span class="ix">3</span><span class="sig"><span class="k">def</span> get_job(job_id: <span class="t">int</span>) -&gt; <span class="t">Job</span></span></li>
+            </ol>
+          </div>
+        </div>
+        <figcaption id="cap-cap">Illustrative capture of a placeholder site. The HAR keeps every request the page made; your model reads that traffic and writes the client for the calls behind your goal.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="steps" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">No DevTools, no copied cURL.</h2>
+      <p class="lede">How it works, in the README's four steps.</p>
+      <ol class="slist">
+        <li><span class="n">01</span><p><b>You give it a website and a goal,</b> like "fetch all Apple jobs".</p></li>
+        <li><span class="n">02</span><p><b>A browser visits the site,</b> driven by you or by an AI agent.</p></li>
+        <li><span class="n">03</span><p><b>Network traffic is captured</b> to a HAR file.</p></li>
+        <li><span class="n">04</span><p><b>Your configured model reads the traffic</b> and writes a working API client.</p></li>
+      </ol>
+      <div class="langs" aria-label="Output languages"><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>Go</span><span>Java</span><span>C#</span><span>PHP</span><span>Ruby</span><span>C</span><span>PowerShell</span></div>
+    </div>
+  </section>
+
+  <section class="modes" id="modes" aria-labelledby="modes-h">
+    <div class="wrap">
+      <h2 id="modes-h">Three modes, one keystroke apart.</h2>
+      <p class="lede">The quick start from the README, then the modes it cycles through.</p>
+      <div class="mgrid">
+<pre class="term table-scroll"><span class="pr">$</span> reverse-api-engineer
+<span class="pr">&gt;</span> fetch all apple jobs from their careers page
+
+<span class="c"># Browser opens. Navigate, interact, close when done.</span>
+<span class="c"># &rarr; ./scripts/apple_jobs_api/</span>
+<span class="c">#   api_client.py, README.md, example_usage.py</span></pre>
+        <div>
+          <dl class="mt">
+            <div><dt>manual</dt><dd>You drive the browser; AI generates the client from captured traffic.</dd></div>
+            <div><dt>agent</dt><dd>An AI agent drives capture on its own, through Playwright, Chrome MCP or the agent-browser CLI.</dd></div>
+            <div><dt>engineer</dt><dd>Re-run generation on a previous capture that has a HAR.</dd></div>
+          </dl>
+          <p class="key">Cycle them with <kbd>Shift</kbd> + <kbd>Tab</kbd>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <h2 id="install-h">Install it, or hand it to your agent.</h2>
+      <p class="lede">Works with Claude Code, Codex, Cursor and OpenCode.</p>
+      <div class="igrid">
+        <div>
+          <h3>The CLI</h3>
+<pre class="table-scroll">uv tool install reverse-api-engineer
+<span style="color:var(--dim)"># or: pip install reverse-api-engineer</span></pre>
+          <p>Agent mode is the default and needs no extra Python packages. Manual mode ships in the optional manual extra.</p>
+        </div>
+        <div>
+          <h3>The skill</h3>
+<pre class="table-scroll">npx skills add kalil0321/reverse-api-engineer</pre>
+          <p>Then ask your agent for what you need, for example <span class="q">"get me a typed client for the job search on this careers page"</span>.</p>
+        </div>
+      </div>
+      <p class="fine">Supported on Linux, Apple Silicon macOS and 64-bit Windows. Settings live in ~/.reverse-api/config.json and can be edited with /settings in the CLI.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Steps, modes, languages, quick start and install from the Reverse API Engineer README, read December 22, 2026. The network capture and client in the hero are illustrative. Release v0.18.0, MIT.</p>
+    <p><a href="https://github.com/kalil0321/reverse-api-engineer">github.com/kalil0321/reverse-api-engineer</a></p>
+  </div>
+</footer>
+</body>
+</html>
