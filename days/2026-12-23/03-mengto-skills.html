@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Skills by Meng To: skills pulled from finished work (concept)</title>
+<meta name="description" content="Concept landing page for Meng To's open-source agent skills, drawn from his landing pages, games and films.">
+<style>
+  :root{
+    --bg:#0d0d0b;--bg2:#131310;--ink:#e9e7df;--mute:#aaa79c;--faint:#8d8a80;--rule:#2a2924;
+    --green:#8fd694;--green-ink:#0b1a0c;
+    --mono:"Cascadia Mono","Consolas",ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--mono);font-variant-ligatures:none}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font-weight:700;font-size:16px;text-decoration:none}
+  .mark span{color:var(--faint);font-weight:400}
+  .top nav{display:flex;gap:26px;font-size:14px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:36px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,580px);gap:48px;align-items:center}
+  .issue{margin:0 0 16px;font-size:13px;color:var(--green)}
+  h1{margin:0;font-weight:700;font-size:clamp(36px,3.7vw,48px);line-height:1.08;letter-spacing:-.045em}
+  .sub{margin:22px 0 0;max-width:40ch;font-size:16px;line-height:1.65;color:var(--mute)}
+  .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border:1px solid var(--mute);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .btn.primary:hover{background:#ffffff}
+  .btn.ghost:hover{background:var(--bg2)}
+
+  .toc{margin:0}
+  .page{border:1px solid var(--rule);background:var(--bg2);padding:14px 18px 12px}
+  .rule{display:block;color:var(--faint);overflow:hidden;white-space:nowrap;font-size:13px;line-height:1}
+  .th{display:flex;justify-content:space-between;gap:16px;margin:0 0 10px;font-size:13px;color:var(--mute)}
+  .th b{color:var(--ink);letter-spacing:.12em}
+  .toc ol{margin:8px 0;padding:0;list-style:none}
+  .toc li{padding:3px 0;opacity:0;animation:line 260ms var(--ease) both}
+  .toc li:nth-child(1){animation-delay:250ms}.toc li:nth-child(2){animation-delay:300ms}.toc li:nth-child(3){animation-delay:350ms}.toc li:nth-child(4){animation-delay:400ms}.toc li:nth-child(5){animation-delay:450ms}.toc li:nth-child(6){animation-delay:500ms}.toc li:nth-child(7){animation-delay:550ms}.toc li:nth-child(8){animation-delay:600ms}.toc li:nth-child(9){animation-delay:650ms}.toc li:nth-child(10){animation-delay:700ms}
+  @keyframes line{from{opacity:0}to{opacity:1}}
+  .ln{display:grid;grid-template-columns:28px auto minmax(0,1fr) 28px 54px;gap:8px;align-items:baseline;font-size:14px}
+  .ln .no{color:var(--faint)}
+  .ln .nm{font-weight:700}
+  .ln .dots{overflow:hidden;white-space:nowrap;color:var(--faint)}
+  .ln .dots::after{content:" . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."}
+  .ln .ct{text-align:right;color:var(--mute)}
+  .ln .tr{font-size:12px;color:var(--faint);text-align:right}
+  .toc li.live .tr{color:var(--green);font-weight:700}
+  .sk{display:block;margin:0 0 0 36px;font-size:12px;line-height:1.4;color:var(--mute)}
+  .tf{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:13px;color:var(--mute)}
+  .tf b{color:var(--ink)}
+  .toc figcaption{margin-top:10px;font-size:13px;line-height:1.55;color:var(--faint);max-width:66ch}
+
+  section h2{margin:0 0 12px;font-weight:700;font-size:clamp(26px,2.8vw,34px);line-height:1.15;letter-spacing:-.035em}
+  .lede{margin:0 0 32px;max-width:64ch;color:var(--mute)}
+  .made{border-top:1px solid var(--rule);padding:76px 0}
+  .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+  .mgrid article{padding:18px 0;border-top:1px dashed var(--rule)}
+  .mgrid h3{margin:0 0 6px;font-size:16px}
+  .mgrid h3 a{color:var(--green);text-underline-offset:4px}
+  .mgrid blockquote{margin:0;color:var(--mute);font-size:14.5px;line-height:1.65}
+  .mgrid p{margin:8px 0 0;font-size:13px;color:var(--faint)}
+
+  .notes{background:var(--bg2);border-top:1px solid var(--rule);padding:76px 0}
+  .nlist{margin:0;padding:0;list-style:none;max-width:900px}
+  .nlist li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px dashed var(--rule);align-items:baseline}
+  .nlist b{font-size:24px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .nlist span{color:var(--mute);font-size:15px}
+
+  .history{padding:76px 0}
+  .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+  .hgrid h3{margin:0 0 8px;font-size:17px}
+  .hgrid p{margin:0;color:var(--mute);font-size:15px}
+  .hgrid .file{display:inline-block;margin-top:12px;padding:4px 10px;border:1px solid var(--green);color:var(--green);font-size:13px}
+
+  .use{background:var(--bg2);border-top:1px solid var(--rule);padding:76px 0 84px}
+  .use pre{margin:0;padding:16px 18px;border:1px solid var(--rule);background:var(--bg);font-size:14px;line-height:1.8;overflow-x:auto;max-width:820px;color:var(--mute)}
+  .use pre b{color:var(--ink);font-weight:600}
+  .use .fine{margin:22px 0 0;max-width:70ch;color:var(--mute);font-size:15px}
+
+  footer{border-top:1px solid var(--rule);padding:26px 0 40px;font-size:13px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:96ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .toc{max-width:640px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:16px;font-size:13px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:32px 0 52px}
+    .page{padding:14px}
+    .ln{grid-template-columns:24px minmax(0,1fr) 22px 44px}
+    .ln .dots{display:none}
+    .sk{margin-left:32px}
+    .made,.notes,.history,.use{padding:52px 0}
+    .mgrid,.hgrid{grid-template-columns:minmax(0,1fr)}
+    .nlist li{grid-template-columns:minmax(0,1fr);gap:2px}
+    pre{white-space:pre-wrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .toc li{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/MengTo/Skills">MengTo/Skills <span>agent skills</span></a>
+    <nav aria-label="Primary">
+      <a href="#made">How they were made</a>
+      <a class="opt" href="#history">History</a>
+      <a href="#use">Use</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <p class="issue r">Agent Skills, by Meng To</p>
+        <h1 id="title" class="r d1">Skills pulled from finished work.</h1>
+        <p class="sub r d2">The techniques behind Meng To's landing pages, games and films, as SKILL.md files for your coding agent.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="https://github.com/MengTo/Skills">Browse the skills</a>
+          <a class="btn ghost" href="https://threeui.com/exuvia">Try a finished page</a>
+        </div>
+      </div>
+      <figure class="toc r d4" aria-labelledby="toc-cap">
+        <div class="page">
+          <p class="th"><b>CONTENTS</b><span>project &middot; skills &middot; live</span></p>
+          <span class="rule" aria-hidden="true">================================================================================</span>
+          <ol>
+            <li class="live"><div class="ln"><span class="no">01</span><span class="nm">Exuvia</span><span class="dots"></span><span class="ct">2</span><span class="tr">try</span></div><span class="sk">Project Scan UI &middot; Rain on Controls</span></li>
+            <li class="live"><div class="ln"><span class="no">02</span><span class="nm">Folvra</span><span class="dots"></span><span class="ct">2</span><span class="tr">try</span></div><span class="sk">Animate Ink Landscapes &middot; Reveal Ink on Hover</span></li>
+            <li class="live"><div class="ln"><span class="no">03</span><span class="nm">Saltmere</span><span class="dots"></span><span class="ct">2</span><span class="tr">try</span></div><span class="sk">Hover Particle Dissolve &middot; Interactive Topography</span></li>
+            <li class="live"><div class="ln"><span class="no">04</span><span class="nm">Cloud Pass</span><span class="dots"></span><span class="ct">2</span><span class="tr">try</span></div><span class="sk">Endless Riding Parallax &middot; Scroll Fisheye Dolly Zoom</span></li>
+            <li><div class="ln"><span class="no">05</span><span class="nm">Rain Hollow</span><span class="dots"></span><span class="ct">3</span><span class="tr">game</span></div><span class="sk">Game Bosses &middot; Video to Animations &middot; Procedural Dungeons</span></li>
+            <li class="live"><div class="ln"><span class="no">06</span><span class="nm">Room 07</span><span class="dots"></span><span class="ct">5</span><span class="tr">try</span></div><span class="sk">A cyberpunk room, readable books, cartridges, consoles, a sign</span></li>
+            <li><div class="ln"><span class="no">07</span><span class="nm">Alderford</span><span class="dots"></span><span class="ct">3</span><span class="tr">game</span></div><span class="sk">Game VFX &middot; Character Rig &middot; AAA Realism Persistence</span></li>
+            <li><div class="ln"><span class="no">08</span><span class="nm">Halcyon</span><span class="dots"></span><span class="ct">3</span><span class="tr">game</span></div><span class="sk">Pixel game &middot; Pixel game shaders &middot; Animated pixel backgrounds</span></li>
+            <li><div class="ln"><span class="no">09</span><span class="nm">Tideworks</span><span class="dots"></span><span class="ct">3</span><span class="tr">game</span></div><span class="sk">A driving town &middot; A car garage &middot; A liquid-chrome wordmark</span></li>
+            <li><div class="ln"><span class="no">10</span><span class="nm">Cinder Flight</span><span class="dots"></span><span class="ct">5</span><span class="tr">page</span></div><span class="sk">Liquid glass, wax seals, portraits, groves, origami lettering</span></li>
+          </ol>
+          <span class="rule" aria-hidden="true">================================================================================</span>
+          <p class="tf"><span>ten of the README's projects</span><span><b>120</b> SKILL.md files linked</span></p>
+        </div>
+        <figcaption id="toc-cap">Set from the README's own sections. Green marks the projects whose finished page the README links, so the technique arrives with something you can open.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="made" id="made" aria-labelledby="made-h">
+    <div class="wrap">
+      <h2 id="made-h">How the cover pages were made.</h2>
+      <p class="lede">In his words, from the README.</p>
+      <div class="mgrid">
+        <article><h3><a href="https://threeui.com/exuvia">Exuvia</a></h3><blockquote>"I used GPT-6.2 Astra on Extra High to code a 3D robot that follows the cursor and scans the interface. Rain collects on the glass buttons and drips off."</blockquote><p>Project Scan UI &middot; Rain on Controls</p></article>
+        <article><h3><a href="https://threeui.com/folvra">Folvra</a></h3><blockquote>"The layers let me animate the drawings and reveal their ink on hover."</blockquote><p>Animate Ink Landscapes &middot; Reveal Ink on Hover</p></article>
+        <article><h3><a href="https://threeui.com/saltmere">Saltmere</a></h3><blockquote>"I had a working prototype in 30 minutes. The finished page took about 20 hours of agent time over four days."</blockquote><p>Hover Particle Dissolve &middot; Interactive Topography</p></article>
+        <article><h3><a href="https://threeui.com/cloud-pass">Cloud Pass</a></h3><blockquote>"Short stretches of road repeat while the distant hills move slowly. A scroll-controlled fisheye widens the view around the rider."</blockquote><p>Endless Riding Parallax &middot; Scroll Fisheye Dolly Zoom</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-h">
+    <div class="wrap">
+      <h2 id="notes-h">Field notes.</h2>
+      <p class="lede">The README is specific about the time things took.</p>
+      <ul class="nlist">
+        <li><b>30 min</b><span>to a working prototype of Saltmere.</span></li>
+        <li><b>~20 hours</b><span>of agent time over four days to finish it.</span></li>
+        <li><b>7 days</b><span>to build Alderford, an isometric ARPG.</span></li>
+        <li><b>4 fights</b><span>with different ways to win, in the Game Bosses skill.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="history" id="history" aria-labelledby="history-h">
+    <div class="wrap">
+      <h2 id="history-h">Keep the history, not just the code.</h2>
+      <p class="lede">Alderford was already playable at its first Git commit, so two workflow skills go back for what the commit doesn't hold.</p>
+      <div class="hgrid">
+        <div><h3>Create Project History</h3><p>Save the prompts, corrections, tools, models, assets and sources behind a project.</p><span class="file">HISTORY.md</span></div>
+        <div><h3>Plan a YouTube Tutorial</h3><p>Turn those decisions into five hands-on chapters, with previews from real captures and spoken dialogue.</p><span class="file">Tutorial.MD</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="use" id="use" aria-labelledby="use-h">
+    <div class="wrap">
+      <h2 id="use-h">How to use one.</h2>
+      <p class="lede">No installer required. Point your agent at the file and the thing you want.</p>
+<pre class="table-scroll"><b>Give a linked SKILL.md</b> to Codex, Claude Code or Cursor
+<b>with the page or scene</b> you want to build.</pre>
+      <p class="fine">Rain Hollow and Room 07 also have guides for installing their skills together. Meng To teaches courses on building apps and games with AI tools at DesignCode.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Chapters, skills, quotes and timings from the MengTo/Skills README, read December 23, 2026; the count of linked SKILL.md files is taken from it. MIT.</p>
+    <p><a href="https://github.com/MengTo/Skills">github.com/MengTo/Skills</a></p>
+  </div>
+</footer>
+</body>
+</html>

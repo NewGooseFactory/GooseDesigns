@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI UX Pro Max: tell it the product, get the design system (concept)</title>
+<meta name="description" content="Concept landing page for UI UX Pro Max, an AI skill that gives coding agents design intelligence.">
+<style>
+  :root{
+    --paper:#f6f3ec;--sheet:#fffdf8;--ink:#1b1a17;--mute:#55524b;--faint:#67635b;--rule:#d8d2c5;
+    --red:#b8231b;--red-soft:#f6e1dc;
+    --display:"Bodoni MT","Didot","Georgia",serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--ink)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:700 24px/1 var(--display);text-decoration:none}
+  .mark span{font:400 14px/1 var(--mono);color:var(--faint);margin-left:10px}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:48px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:48px;align-items:center}
+  .eyebrow{margin:0 0 16px;font:400 14px/1.3 var(--mono);color:var(--red)}
+  h1{margin:0;font:700 clamp(38px,3.6vw,46px)/1.04 var(--display);letter-spacing:-.01em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:36ch;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:1.5px solid var(--ink);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#34322d}
+  .btn.ghost:hover{background:var(--sheet)}
+
+  .plate{margin:0}
+  .sheet{background:var(--sheet);border:1px solid var(--ink);padding:18px 20px 16px}
+  .sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+  .sh b{font:700 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .sh span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .req{margin:12px 0 4px;font:italic 400 22px/1.3 var(--display)}
+  .row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--rule)}
+  .row:first-of-type{border-top:0}
+  .k{font:700 12px/1.7 var(--mono);letter-spacing:.08em;color:var(--faint)}
+  .v{font-size:15px;line-height:1.5}
+  .v small{display:block;color:var(--mute);font-size:14px}
+  .sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .sw div{font:400 11.5px/1.35 var(--mono);color:var(--mute)}
+  .sw i{display:block;height:34px;margin-bottom:6px;border:1px solid rgba(27,26,23,.18);opacity:0;animation:chip 400ms var(--ease) both}
+  .sw div:nth-child(1) i{animation-delay:300ms}.sw div:nth-child(2) i{animation-delay:360ms}.sw div:nth-child(3) i{animation-delay:420ms}.sw div:nth-child(4) i{animation-delay:480ms}.sw div:nth-child(5) i{animation-delay:540ms}
+  @keyframes chip{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sw b{display:block;font-weight:700;color:var(--ink)}
+  .avoid{display:flex;flex-wrap:wrap;gap:6px 14px}
+  .avoid s{text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--ink)}
+  .row.av{background:var(--red-soft);margin:0 -20px;padding:11px 20px}
+  .row.av .k{color:var(--red)}
+  .plate figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--faint);max-width:62ch}
+
+  section h2{margin:0 0 12px;font:700 clamp(32px,3.4vw,44px)/1.08 var(--display);letter-spacing:-.005em}
+  .lede{margin:0 0 36px;max-width:62ch;color:var(--mute)}
+  .how{background:var(--sheet);border-top:1px solid var(--ink);padding:80px 0}
+  .flow{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr);gap:0;border-top:2px solid var(--ink)}
+  .flow > li{padding:18px 22px 0 0}
+  .flow > li + li{padding-left:22px;border-left:1px solid var(--rule)}
+  .flow .n{display:block;margin-bottom:8px;font:700 13px/1 var(--mono);color:var(--red)}
+  .flow h3{margin:0 0 8px;font:700 22px/1.15 var(--display)}
+  .flow p{margin:0;font-size:15px;color:var(--mute)}
+  .counts{margin:8px 0 0;padding:0;list-style:none}
+  .counts li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:baseline;padding:5px 0;border-top:1px solid var(--rule);font-size:15px;color:var(--mute)}
+  .counts b{font:700 22px/1 var(--display);font-variant-numeric:lining-nums tabular-nums;color:var(--ink);text-align:right}
+
+  .check{padding:80px 0}
+  .cgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+  .big{margin:0;font:400 clamp(24px,2.4vw,30px)/1.3 var(--display)}
+  .clist{margin:0;padding:0;list-style:none;columns:2;column-gap:36px}
+  .clist li{break-inside:avoid;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--rule);font-size:16px}
+  .clist li::before{content:"";width:14px;height:14px;margin-top:4px;border:1.5px solid var(--ink)}
+
+  .install{background:var(--sheet);border-top:1px solid var(--ink);padding:80px 0 88px}
+  .igrid{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--ink)}
+  .igrid > div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .igrid h3{margin:0;font:700 20px/1.2 var(--display)}
+  .igrid pre{margin:0;padding:12px 14px;border:1px solid var(--rule);background:var(--paper);font-size:13.5px;line-height:1.7;overflow-x:auto}
+  .install .fine{margin:28px 0 0;max-width:72ch;font-size:15px;color:var(--faint)}
+
+  footer{border-top:1px solid var(--ink);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:90ch}
+
+  .r{animation:rise 600ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .plate{max-width:620px}
+    .flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+    .flow > li:nth-child(3){border-left:0;padding-left:0}
+    .cgrid{grid-template-columns:minmax(0,1fr);gap:28px}
+    .igrid > div{grid-template-columns:150px minmax(0,1fr);gap:20px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .sheet{padding:16px}
+    .row{grid-template-columns:minmax(0,1fr);gap:4px}
+    .row.av{margin:0 -16px;padding:11px 16px}
+    .sw{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .how,.check,.install{padding:56px 0}
+    .flow{grid-template-columns:minmax(0,1fr);border-top:0}
+    .flow > li,.flow > li + li{padding:16px 0;border-left:0;border-top:1px solid var(--rule)}
+    .clist{columns:1}
+    .igrid > div{grid-template-columns:minmax(0,1fr);gap:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .sw i{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max<span>nextlevelbuilder</span></a>
+    <nav aria-label="Primary">
+      <a href="#how">How it reasons</a>
+      <a class="opt" href="#check">Checklist</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow r">Design intelligence for coding agents</p>
+        <h1 id="title" class="r d1">Tell it the product. Get the design system.</h1>
+        <p class="sub r d2">Searches 194 product types, 194 palettes and 74 font pairings, then gives your agent a design system and its anti-patterns.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#install">Install the skill</a>
+          <a class="btn ghost" href="#how">See how it reasons</a>
+        </div>
+      </div>
+      <figure class="plate r d4" aria-labelledby="plate-cap">
+        <div class="sheet">
+          <div class="sh"><b>Specimen</b><span>example output, from the README</span></div>
+          <p class="req">"Build a landing page for my beauty spa"</p>
+          <div class="row"><span class="k">PATTERN</span><span class="v">Hero-Centric + Social Proof<small>Hero, Services, Testimonials, Booking, Contact. CTA above the fold, repeated after testimonials.</small></span></div>
+          <div class="row"><span class="k">STYLE</span><span class="v">Soft UI Evolution<small>Soft shadows, subtle depth, calming, premium feel, organic shapes</small></span></div>
+          <div class="row"><span class="k">COLORS</span><div class="v sw">
+            <div><i style="background:#E8B4B8"></i><b>Primary</b>#E8B4B8</div>
+            <div><i style="background:#A8D5BA"></i><b>Secondary</b>#A8D5BA</div>
+            <div><i style="background:#D4AF37"></i><b>CTA</b>#D4AF37</div>
+            <div><i style="background:#FFF5F5"></i><b>Background</b>#FFF5F5</div>
+            <div><i style="background:#2D3436"></i><b>Text</b>#2D3436</div>
+          </div></div>
+          <div class="row"><span class="k">TYPE</span><span class="v">Cormorant Garamond / Montserrat<small>Elegant, calming, sophisticated</small></span></div>
+          <div class="row av"><span class="k">AVOID</span><span class="v avoid"><s>Bright neon colors</s><s>Harsh animations</s><s>Dark mode</s><s>AI purple/pink gradients</s></span></div>
+        </div>
+        <figcaption id="plate-cap">Set from the README's example for a spa. The font pairing is named, not rendered; the swatches use the README's hex values.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">From one sentence to a system.</h2>
+      <p class="lede">How design system generation works, in the README's four steps.</p>
+      <ol class="flow">
+        <li><span class="n">01</span><h3>Your request</h3><p>"Build a landing page for my beauty spa."</p></li>
+        <li><span class="n">02</span><h3>Five searches</h3><p>Run in parallel across:</p>
+          <ul class="counts">
+            <li><b>194</b>product categories</li>
+            <li><b>80</b>searchable styles, 51 active</li>
+            <li><b>194</b>color palettes</li>
+            <li><b>34</b>landing page patterns</li>
+            <li><b>74</b>font pairings</li>
+          </ul></li>
+        <li><span class="n">03</span><h3>A reasoning engine</h3><p>Matches the product to category rules, ranks style priorities with BM25, filters the industry's anti-patterns and applies decision rules in JSON.</p></li>
+        <li><span class="n">04</span><h3>The design system</h3><p>Pattern, style, colors, typography and effects, plus anti-patterns and a pre-delivery checklist.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="check" id="check" aria-labelledby="check-h">
+    <div class="wrap">
+      <div class="cgrid">
+        <div>
+          <h2 id="check-h">Every system ships with a checklist.</h2>
+          <p class="big">Anti-patterns are chosen per industry, and every generated system ends with a pre-delivery checklist. This one is the spa's.</p>
+        </div>
+        <ul class="clist">
+          <li>No emojis as icons; use SVG icons</li>
+          <li>cursor-pointer on every clickable element</li>
+          <li>Interaction timing follows the platform, component and user preference</li>
+          <li>Light mode text contrast of 4.5:1 at least</li>
+          <li>Focus states visible for keyboard navigation</li>
+          <li>prefers-reduced-motion respected</li>
+          <li>Text, chips and badges reflow without clipping</li>
+          <li>Responsive at 375, 768, 1024 and 1440px</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <h2 id="install-h">Install it three ways.</h2>
+      <p class="lede">Claude Code, Cursor, Codex, Copilot, Gemini CLI and many more assistants.</p>
+      <div class="igrid">
+        <div><h3>Claude Code</h3>
+<pre class="table-scroll">/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill</pre></div>
+        <div><h3>The CLI</h3>
+<pre class="table-scroll">npm install -g ui-ux-pro-max-cli
+uipro init --ai claude</pre></div>
+        <div><h3>GitHub CLI</h3>
+<pre class="table-scroll">gh skill install nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max</pre></div>
+      </div>
+      <p class="fine">The CLI's init takes one assistant at a time, from claude, cursor and codex to copilot, gemini and opencode. A separate premium version adds brand and asset skills.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Example output, counts, steps, checklist and install commands from the UI UX Pro Max README, read December 23, 2026. Release v2.15.0. MIT.</p>
+    <p><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">github.com/nextlevelbuilder/ui-ux-pro-max-skill</a></p>
+  </div>
+</footer>
+</body>
+</html>

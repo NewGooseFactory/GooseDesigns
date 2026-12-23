@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transitions.dev: give your agent a sense of timing (concept)</title>
+<meta name="description" content="Concept landing page for Transitions.dev, a library of crafted CSS transitions and an agent skill.">
+<style>
+  :root{
+    --bg:#0b0f15;--bg2:#10151d;--ink:#eaf0f6;--mute:#a9b4c2;--faint:#8b96a5;--rule:rgba(234,240,246,.12);--ghost:rgba(234,240,246,.22);
+    --mint:#7ee0b5;--mint-ink:#062016;
+    --head:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+    --modal-open-dur:250ms;--modal-ease:cubic-bezier(0.22, 1, 0.36, 1);--modal-scale:0.96;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{font:600 19px/1 var(--head);letter-spacing:-.01em;text-decoration:none}
+  .mark span{color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:52px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:52px;align-items:center}
+  h1{margin:0;font:600 clamp(42px,4.4vw,58px)/1.04 var(--head);letter-spacing:-.03em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:34ch;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:10px;border:1px solid var(--rule);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--modal-ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
+  .btn.primary:hover{background:#97e8c4}
+  .btn.ghost{color:var(--ink)}
+  .btn.ghost:hover{border-color:rgba(234,240,246,.34)}
+
+  .stage{margin:0}
+  .scene{position:relative;height:420px;border:1px solid var(--rule);border-radius:18px;background:var(--bg2);overflow:hidden}
+  .page{position:absolute;inset:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:28px 1fr 1fr;gap:14px}
+  .page i{display:block;border-radius:10px;background:rgba(234,240,246,.05);border:1px solid rgba(234,240,246,.06)}
+  .page i.bar{grid-column:1/-1;border-radius:7px}
+  .page i.tall{grid-row:span 2}
+  .page i.tint{background:rgba(126,224,181,.10);border-color:rgba(126,224,181,.14)}
+  .veil{position:absolute;inset:0;background:rgba(6,9,13,.45)}
+  .onion{position:absolute;left:50%;top:50%;width:330px;height:214px;margin:-128px 0 0 -165px;z-index:2;pointer-events:none}
+  .onion b{position:absolute;inset:0;border:1px dashed var(--ghost);border-radius:16px}
+  .onion b:nth-child(1){transform:scale(0.96);opacity:.9}
+  .onion b:nth-child(2){transform:scale(0.976);opacity:.7}
+  .onion b:nth-child(3){transform:scale(0.9906);opacity:.5}
+  .modal{position:absolute;left:50%;top:50%;width:330px;height:214px;margin:-128px 0 0 -165px;padding:18px 20px;border-radius:16px;background:rgba(234,240,246,.08);border:1px solid rgba(234,240,246,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 48px -24px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);animation:open var(--modal-open-dur) var(--modal-ease) 500ms both}
+  @keyframes open{from{transform:scale(var(--modal-scale));opacity:0}to{transform:none;opacity:1}}
+  .modal h2{margin:0 0 10px;font:600 17px/1.2 var(--head)}
+  .modal dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font:400 13px/1.45 var(--mono)}
+  .modal dt{color:var(--mute)}
+  .modal dd{margin:0;color:var(--ink);text-align:right}
+  .modal dd.m{color:var(--mint)}
+  .ticks{position:absolute;left:22px;right:22px;bottom:16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;font:400 12px/1.35 var(--mono);color:var(--faint)}
+  .ticks div{border-top:2px solid rgba(234,240,246,.14);padding-top:6px}
+  .ticks div.on{border-top-color:var(--mint);color:var(--ink)}
+  .ticks b{display:block;font-weight:600;color:var(--ink)}
+  .stage figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--faint);max-width:62ch}
+
+  section h2.sec{margin:0 0 12px;font:600 clamp(32px,3.4vw,44px)/1.08 var(--head);letter-spacing:-.025em}
+  .lede{margin:0 0 36px;max-width:62ch;color:var(--mute)}
+  .curve{border-top:1px solid var(--rule);padding:80px 0}
+  .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+  .plot{margin:0}
+  .plot svg{display:block;width:100%;height:auto}
+  .ax{stroke:rgba(234,240,246,.18);stroke-width:1}
+  .lin{stroke:rgba(234,240,246,.25);stroke-width:1;stroke-dasharray:4 5}
+  .crv{fill:none;stroke:var(--mint);stroke-width:2.5}
+  .pt{fill:var(--bg);stroke:var(--mint);stroke-width:2}
+  .lb{font:400 12px/1 var(--mono);fill:var(--mute)}
+  .lb.b{fill:var(--ink);font-weight:600}
+  .cgrid p.big{margin:0;font:400 clamp(22px,2.2vw,28px)/1.4 var(--head);letter-spacing:-.01em}
+  .cgrid p.more{margin:18px 0 0;color:var(--mute);max-width:56ch}
+
+  .tokens{background:var(--bg2);border-top:1px solid var(--rule);padding:80px 0}
+  .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+  .tgrid h3{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--mute);font:600 16px/1.3 var(--sans)}
+  .tgrid ul{margin:0;padding:0;list-style:none}
+  .tgrid li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--mute)}
+  .tgrid li b{font:600 14px/1.45 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+
+  .named{padding:80px 0}
+  .nlist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;counter-reset:n}
+  .nlist li{padding:13px 0;border-top:1px solid var(--rule);counter-increment:n}
+  .nlist li::before{content:counter(n,decimal-leading-zero);margin-right:12px;font:400 12px/1 var(--mono);color:var(--faint)}
+  .nlist b{font-weight:600}
+  .nlist span{display:block;margin-top:2px;font-size:15px;color:var(--mute)}
+
+  .install{background:var(--bg2);border-top:1px solid var(--rule);padding:80px 0 88px}
+  .igrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+  .igrid h3{margin:0 0 10px;font:600 18px/1.3 var(--sans)}
+  .igrid pre{margin:0 0 10px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);font-size:13.5px;line-height:1.7;overflow-x:auto}
+  .igrid p{margin:0;font-size:15px;color:var(--mute)}
+  .install .guard{margin:32px 0 0;max-width:70ch;color:var(--mute)}
+  .install .guard code{color:var(--ink);font-size:15px}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:90ch}
+
+  .r{animation:rise 600ms var(--modal-ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .stage{max-width:620px}
+    .cgrid{grid-template-columns:minmax(0,1fr);gap:36px}
+    .tgrid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+    .nlist{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .igrid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .scene{height:380px}
+    .onion,.modal{width:290px;height:206px;margin:-122px 0 0 -145px}
+    .ticks{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .ticks div:nth-child(2),.ticks div:nth-child(4){display:none}
+    .curve,.tokens,.named,.install{padding:56px 0}
+    .tgrid,.nlist{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://github.com/Jakubantalik/transitions.dev">Transitions<span>.dev</span></a>
+    <nav aria-label="Primary">
+      <a class="opt" href="#curve">The curve</a>
+      <a href="#tokens">Tokens</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <h1 id="title" class="r">Give your agent a sense of timing.</h1>
+        <p class="sub r d1">Crafted CSS transitions as copy-ready snippets, and as a skill your coding agent can apply directly.</p>
+        <div class="cta r d2">
+          <a class="btn primary" href="https://transitions.dev/">Browse the transitions</a>
+          <a class="btn ghost" href="#install">Add the skill</a>
+        </div>
+      </div>
+      <figure class="stage r d3" aria-labelledby="stage-cap">
+        <div class="scene" role="img" aria-label="A frosted modal over a page, with dashed outlines at its earlier scales and a timeline of its opening">
+          <div class="page" aria-hidden="true"><i class="bar"></i><i class="tall tint"></i><i></i><i></i><i></i><i></i></div>
+          <div class="veil" aria-hidden="true"></div>
+          <div class="onion" aria-hidden="true"><b></b><b></b><b></b></div>
+          <div class="modal">
+            <h2>Modal open / close</h2>
+            <dl>
+              <dt>--modal-open-dur</dt><dd>250ms</dd>
+              <dt>--modal-close-dur</dt><dd>150ms</dd>
+              <dt>--modal-scale</dt><dd>0.96</dd>
+              <dt>--modal-ease</dt><dd class="m">0.22, 1, 0.36, 1</dd>
+            </dl>
+          </div>
+          <div class="ticks" aria-hidden="true">
+            <div><b>0ms</b>scale 0.96</div>
+            <div><b>25ms</b>40% open</div>
+            <div class="on"><b>62.5ms</b>76% open</div>
+            <div><b>125ms</b>96% open</div>
+            <div><b>250ms</b>open</div>
+          </div>
+        </div>
+        <figcaption id="stage-cap">The modal's own values from the skill. The dashed outlines and the timeline are plotted from them: the whole move is four percent of scale, and three quarters of it happens in the first 62.5 milliseconds.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="curve" id="curve" aria-labelledby="curve-h">
+    <div class="wrap">
+      <div class="cgrid">
+        <figure class="plot">
+          <svg viewBox="0 0 440 300" role="img" aria-labelledby="plot-t">
+            <title id="plot-t">The curve cubic-bezier(0.22, 1, 0.36, 1) over 250 milliseconds, rising steeply then settling. Marked points: 40 percent at 25 milliseconds, 76 percent at 62.5, 96 percent at 125.</title>
+            <line class="ax" x1="40" y1="260" x2="420" y2="260"/><line class="ax" x1="40" y1="20" x2="40" y2="260"/>
+            <line class="lin" x1="40" y1="260" x2="420" y2="20"/>
+            <path class="crv" d="M40,260 C123.6,20 176.8,20 420,20"/>
+            <circle class="pt" cx="78" cy="163.8" r="5"/><circle class="pt" cx="135" cy="76.4" r="5"/><circle class="pt" cx="230" cy="29.4" r="5"/>
+            <text class="lb b" x="88" y="176">40%</text><text class="lb b" x="145" y="90">76%</text><text class="lb b" x="236" y="46">96%</text>
+            <text class="lb" x="40" y="282">0</text><text class="lb" x="66" y="282">25</text><text class="lb" x="120" y="282">62.5</text><text class="lb" x="218" y="282">125</text><text class="lb" x="392" y="282">250 ms</text>
+            <text class="lb" x="8" y="24">100%</text><text class="lb" x="20" y="264">0</text>
+          </svg>
+        </figure>
+        <div>
+          <h2 class="sec" id="curve-h">Three quarters there in a quarter of the time.</h2>
+          <p class="big">The modal, dropdown and panel open on the same smooth-out curve, cubic-bezier(0.22, 1, 0.36, 1).</p>
+          <p class="more">Plotted from those numbers, a 250ms open is 76% done after 62.5ms and spends the rest settling. The dashed line is what linear timing would do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tokens" id="tokens" aria-labelledby="tokens-h">
+    <div class="wrap">
+      <h2 class="sec" id="tokens-h">Small numbers, on purpose.</h2>
+      <p class="lede">The shared motion tokens every snippet reads from, in the skill's root block.</p>
+      <div class="tgrid">
+        <div><h3>Durations</h3><ul>
+          <li><b>40ms</b>per-item stagger</li><li><b>150ms</b>modal and dropdown close</li><li><b>250ms</b>modal and dropdown open</li><li><b>400ms</b>panel open</li><li><b>500ms</b>emphasis moments</li></ul></div>
+        <div><h3>Scales</h3><ul>
+          <li><b>0.96</b>modal open and close</li><li><b>0.97</b>dropdown open</li><li><b>0.98</b>tooltip open</li><li><b>0.99</b>dropdown close</li></ul></div>
+        <div><h3>Distances</h3><ul>
+          <li><b>4px</b>text swap</li><li><b>6px</b>small shake</li><li><b>8px</b>badge, page slide</li><li><b>12px</b>text reveal</li><li><b>30px</b>check badge</li></ul></div>
+        <div><h3>Blur</h3><ul>
+          <li><b>2px</b>panel reveal, icon and text swap</li><li><b>3px</b>page slide, text reveal</li><li><b>8px</b>success check</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="named" aria-labelledby="named-h">
+    <div class="wrap">
+      <h2 class="sec" id="named-h">A dozen of them, by name.</h2>
+      <p class="lede">The first twelve in the README's table, each with a copy button that emits a self-contained snippet.</p>
+      <ol class="nlist">
+        <li><b>Card resize</b><span>Smooth card resize.</span></li>
+        <li><b>Number pop-in</b><span>Digit flip with blur and stagger.</span></li>
+        <li><b>Notification badge</b><span>Diagonal slide with spring pop-in.</span></li>
+        <li><b>Text states swap</b><span>Text swap with blur.</span></li>
+        <li><b>Menu dropdown</b><span>Origin-aware open and close.</span></li>
+        <li><b>Modal open / close</b><span>Modal transition with scale.</span></li>
+        <li><b>Panel reveal</b><span>Panel open and close.</span></li>
+        <li><b>Page side-by-side</b><span>Forward and back page transition.</span></li>
+        <li><b>Icon swap</b><span>Scale and blur icon swap.</span></li>
+        <li><b>Success check</b><span>Fade, rotate, blur, Y-bob and path draw.</span></li>
+        <li><b>Avatar group hover</b><span>Neighbours follow with a falloff.</span></li>
+        <li><b>Error state shake</b><span>Shake on error, then back to neutral.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <h2 class="sec" id="install-h">Paste it, pull it, or hand it over.</h2>
+      <p class="lede">Each snippet ships semantic custom properties, rules namespaced under t- classes and a reduced-motion guard.</p>
+      <div class="igrid">
+        <div><h3>The CLI</h3>
+<pre class="table-scroll">npx transitions-dev add card-resize
+npx transitions-dev add --free
+npx transitions-dev list</pre>
+          <p>Free transitions need no account. Pro ones unlock after a passwordless sign-in.</p></div>
+        <div><h3>The agent skill</h3>
+<pre class="table-scroll">npx skills add Jakubantalik/transitions.dev</pre>
+          <p>For Cursor, Claude Code, Codex and others, generated from the showcase so the snippets always match it.</p></div>
+        <div><h3>Refine</h3>
+<pre class="table-scroll">npx transitions-refine live</pre>
+          <p>Ask your agent to align a running transition to the motion tokens, then apply the suggestions you pick as reversible overrides.</p></div>
+      </div>
+      <p class="guard">The <code>prefers-reduced-motion</code> guard at the bottom of every snippet is required. Keep it.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Tokens, modal values, transitions and install commands from the Transitions.dev README and skill files, read December 23, 2026; the curve points are computed from those values. Use the transitions in your own projects, but don't redistribute the library as a competing kit; the tooling is MIT.</p>
+    <p><a href="https://github.com/Jakubantalik/transitions.dev">github.com/Jakubantalik/transitions.dev</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,9 +1,10 @@
 ﻿# Style — specimen
 
-11 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+12 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-23](../days/2026-12-23/) | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | avoid-red | Set the README's own example output, one spa prompt turned into a pattern, a style, five colors, a type pairing and an AVOID list, as a specimen plate, and spend the red only on the anti-patterns struck through | Striking through what the agent must not do sells "design intelligence" better than the palette does | [png](../days/2026-12-23/01-ui-ux-pro-max-skill.png) |
 | [2026-12-15](../days/2026-12-15/) | [openai/plugins](https://github.com/openai/plugins) | manifest-cobalt | Pin the one plugin that carries every surface as a specimen plate, and count how many of the 65 plugins ship each part | The census makes "optional" concrete, only the manifest is universal and hooks appear exactly once | [png](../days/2026-12-15/02-openai-plugins.png) |
 | [2026-10-09](../days/2026-10-09/) | [twostraws/SwiftUI-Agent-Skill](https://github.com/twostraws/SwiftUI-Agent-Skill) | fix-blue | Print six of the skill's own rules as a specimen sheet, the call a model tends to write struck through above the call the skill asks for | A struck-through specimen makes an invisible class of mistake visible, which is exactly what the skill sells | [png](../days/2026-10-09/02-swiftui-agent-skill.png) |
 | [2026-09-28](../days/2026-09-28/) | [cs341-illinois/coursebook](https://github.com/cs341-illinois/coursebook) | ink-crimson | Make the scholarly apparatus the hero, and prove it with the same paragraph printed twice | Printing the same sentence with and without its apparatus is a better argument for rigour than the word rigour | [png](../days/2026-09-28/03-coursebook.png) |
