@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini DemoLab: the skills behind Gemini's demos (concept)</title>
+<meta name="description" content="Concept landing page for Gemini DemoLab, a library of creative, frontend and experimental agent skills from the Gemini team.">
+<style>
+  :root{
+    --paper:#f3efe6;--sheet:#fbf9f4;--ink:#141414;--mute:#46433d;--faint:#5f5b53;--rule:rgba(20,20,20,.16);
+    --red:#c63a20;--yellow:#efc02c;--blue:#1c4b9b;
+    --display:"Century Gothic","Futura","Avenir Next",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:2px solid var(--ink)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .mark svg{display:block;flex:none}
+  .mark b{font:700 20px/1 var(--display);letter-spacing:-.01em}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:44px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:64px;align-items:center}
+  .kick{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+  .kick i{width:10px;height:10px;border-radius:50%;background:var(--blue);flex:none}
+  h1{margin:0;font:700 clamp(38px,3.6vw,46px)/1.06 var(--display);letter-spacing:-.02em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:31em;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:2px solid var(--ink);font:700 15px/1 var(--display);letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#333}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint)}
+
+  .plate{margin:0}
+  .board{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--ink);background:var(--sheet)}
+  .cell{position:relative;padding:16px 18px 18px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .cell:nth-child(odd){border-right:0}
+  .cell:nth-child(n+4){border-bottom:0}
+  .shape{height:112px;display:grid;place-items:center;margin-bottom:12px}
+  .shape svg{position:relative;z-index:1;display:block;width:104px;height:104px;opacity:0;animation:place 420ms var(--ease) both}
+  .cell:nth-child(2) svg{animation-delay:220ms}.cell:nth-child(3) svg{animation-delay:300ms}.cell:nth-child(4) svg{animation-delay:380ms}.cell:nth-child(5) svg{animation-delay:460ms}
+  @keyframes place{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+  .pair{position:absolute;left:25%;right:25%;top:71px;height:2px;background:var(--ink);transform-origin:left center;animation:pair 420ms var(--ease) 640ms both}
+  .pair em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:3px 8px;border:2px solid var(--ink);background:var(--sheet);font:400 12px/1.2 var(--mono);font-style:normal;white-space:nowrap}
+  @keyframes pair{from{transform:scaleX(0)}to{transform:none}}
+  .cell code{display:block;font-size:13px;line-height:1.3}
+  .res{margin:8px 0 0;font:700 24px/1.1 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .res small{display:block;margin-top:6px;font:400 13px/1.4 var(--sans);letter-spacing:0;color:var(--mute)}
+  .plate figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--faint)}
+
+  section{padding:80px 0}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:40px}
+  h2{margin:0;font:700 clamp(30px,3.2vw,40px)/1.1 var(--display);letter-spacing:-.02em;text-wrap:balance}
+  .lede{margin:0;max-width:40em;color:var(--mute)}
+  .skills{border-top:2px solid var(--ink)}
+  .slist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+  .slist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--rule)}
+  .slist svg{display:block;width:32px;height:32px;margin-top:4px}
+  .slist h3{margin:0 0 6px;font:700 19px/1.3 var(--display)}
+  .slist h3 code{font:400 15px/1 var(--mono);color:var(--faint);margin-left:8px}
+  .slist p{margin:0;color:var(--mute);font-size:16px}
+  .files{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .files li{display:block;padding:2px 8px;border:1px solid var(--rule);background:var(--sheet);font:400 12.5px/1.6 var(--mono);color:var(--ink)}
+
+  .results{background:var(--sheet);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .rtable{width:100%;border-collapse:collapse;font-size:16px}
+  .rtable th,.rtable td{text-align:left;vertical-align:top;padding:16px 16px 16px 0;border-top:1px solid var(--rule)}
+  .rtable thead th{border-top:2px solid var(--ink);font:700 12px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-top:12px;padding-bottom:12px}
+  .rtable tbody th{width:24%;font:400 15px/1.5 var(--mono)}
+  .rtable tbody th i{display:inline-block;width:10px;height:10px;margin-right:10px;vertical-align:1px}
+  .rtable td.n{width:40%;font:700 17px/1.45 var(--display)}
+  .rtable td{color:var(--mute)}
+  .rtable td.n{color:var(--ink)}
+  .also{margin:20px 0 0;max-width:62em;font-size:15px;color:var(--mute)}
+
+  .install .rows{border-top:2px solid var(--ink)}
+  .irow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .irow h3{margin:0;font:700 17px/1.3 var(--display)}
+  .irow pre{margin:0;padding:10px 14px;background:var(--sheet);border:1px solid var(--rule);font-size:13.5px;line-height:1.7;overflow-x:auto}
+
+  footer{border-top:2px solid var(--ink);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:72ch}
+
+  .r{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .plate{max-width:560px}
+    .lead{grid-template-columns:minmax(0,1fr);gap:14px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .cell{padding:12px 12px 14px}
+    .shape{height:84px;margin-bottom:8px}
+    .shape svg{width:76px;height:76px}
+    .pair{top:53px}
+    .res{font-size:20px}
+    section{padding:56px 0}
+    .slist{grid-template-columns:minmax(0,1fr)}
+    .rtable thead{display:none}
+    .rtable,.rtable tbody,.rtable tr,.rtable th,.rtable td{display:block;width:auto}
+    .rtable tr{padding:14px 0;border-top:1px solid var(--rule)}
+    .rtable th,.rtable td{border:0;padding:2px 0}
+    .rtable tbody th,.rtable td.n{width:auto}
+    .irow{grid-template-columns:minmax(0,1fr);gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .shape svg{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#title" aria-label="Gemini DemoLab, top of page">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1c4b9b"/><rect x="16" y="1" width="13" height="13" fill="#c63a20"/><polygon points="8,16 15,29 1,29" fill="#141414"/><rect x="16" y="16" width="13" height="13" fill="#efc02c"/></svg>
+      <b>DemoLab</b><span>google-gemini</span>
+    </a>
+    <nav aria-label="Sections"><a class="opt" href="#skills">Skills</a><a href="#results">Results</a><a href="#install">Install</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <p class="kick r"><i aria-hidden="true"></i>Agent skills from the Gemini team</p>
+        <h1 id="title" class="r d1">The skills behind Gemini's demos.</h1>
+        <p class="sub r d2">Four creative, frontend and experimental skills for your coding agent, loaded right when a task needs them, without bloating every prompt.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#install">Install a skill</a>
+          <a class="btn ghost" href="#results">See the results</a>
+        </div>
+        <p class="fine r d4">Apache 2.0. Not an officially supported Google product.</p>
+      </div>
+      <figure class="plate r d2" aria-labelledby="plate-cap">
+        <div class="board">
+          <span class="pair" aria-hidden="true"><em>companion</em></span>
+          <div class="cell">
+            <div class="shape"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#1c4b9b"/></svg></div>
+            <code>deep-research</code>
+            <p class="res">&gt;90%<small>preferred by judges in blind evaluations</small></p>
+          </div>
+          <div class="cell">
+            <div class="shape"><svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,4 116,112 4,112" fill="#141414"/></svg></div>
+            <code>research-visuals</code>
+            <p class="res">78 of 80<small>comparisons won, paired with deep-research</small></p>
+          </div>
+          <div class="cell">
+            <div class="shape"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="6" y="6" width="108" height="108" fill="#c63a20"/></svg></div>
+            <code>gemini-frontend-design</code>
+            <p class="res">67% / 75%<small>preferred over no skill, and over popular third-party skills</small></p>
+          </div>
+          <div class="cell">
+            <div class="shape"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="40" y="5" width="74" height="56" fill="none" stroke="#141414" stroke-width="3"/><rect x="23" y="29" width="74" height="56" fill="#fbf9f4" stroke="#141414" stroke-width="3"/><rect x="6" y="53" width="74" height="56" fill="#efc02c" stroke="#141414" stroke-width="3"/></svg></div>
+            <code>nano-banana-parallax</code>
+            <p class="res">4 checks<small>layout, unobstructed subjects, WCAG contrast, Playwright QA</small></p>
+          </div>
+        </div>
+        <figcaption id="plate-cap">Each skill with its own result, as the README reports it. Nano Banana Parallax has no preference figure, so its cell lists what it was tested for.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="skills" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="skills-h">Two for research, two for building.</h2>
+        <p class="lede">The four skills in the README. Each one is a folder, and the references and scripts it needs travel inside it.</p>
+      </div>
+      <ul class="slist">
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1c4b9b"/></svg>
+          <div><h3>Deep research<code>deep-research</code></h3>
+          <p>Conduct deep, multi-agent research on complex topics by spawning parallel subagents that independently search, verify primary sources, and synthesize cited reports.</p>
+          <ul class="files" aria-label="Files"><li>SKILL.md</li></ul></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,1 31,30 1,30" fill="#141414"/></svg>
+          <div><h3>Research visuals<code>research-visuals</code></h3>
+          <p>The companion to deep-research. It turns verified evidence into subtractive charts, diagrams, hardware cutaways, illustrations and maps with HTML/SVG and Gemini Nano Banana 3, keeping tables native.</p>
+          <ul class="files" aria-label="Files"><li>SKILL.md</li><li>references/nano-banana-3.md</li><li>scripts/nb3.py</li></ul></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" fill="#c63a20"/></svg>
+          <div><h3>Gemini frontend design<code>gemini-frontend-design</code></h3>
+          <p>Design and build polished websites and web apps tailored to the brief: opening screen format, layout, color, typography, custom imagery, copy and motion.</p>
+          <ul class="files" aria-label="Files"><li>SKILL.md</li></ul></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="1" width="20" height="15" fill="none" stroke="#141414" stroke-width="2"/><rect x="6" y="8" width="20" height="15" fill="#f3efe6" stroke="#141414" stroke-width="2"/><rect x="1" y="15" width="20" height="15" fill="#efc02c" stroke="#141414" stroke-width="2"/></svg>
+          <div><h3>Nano Banana parallax<code>nano-banana-parallax</code></h3>
+          <p>Build scroll-driven 4K multi-plane 2.5D parallax storytelling sites using Nano Banana 3's native transparency, a Node.js and sharp RGBA pipeline, and Playwright pixel-contrast QA.</p>
+          <ul class="files" aria-label="Files"><li>SKILL.md</li><li>references/prompt-recipes.md</li><li>scripts/layer_pipeline.mjs</li><li>scripts/qa_capture.mjs</li></ul></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="results" id="results" aria-labelledby="results-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="results-h">What the README measured.</h2>
+        <p class="lede">Four results, each beside the test behind it. These are the Gemini team's own numbers, quoted as published.</p>
+      </div>
+      <table class="rtable">
+        <thead><tr><th scope="col">Skill</th><th scope="col">Result</th><th scope="col">How it was tested</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><i style="background:#1c4b9b;border-radius:50%" aria-hidden="true"></i>deep-research</th><td class="n">Judges preferred its output more than 90% of the time.</td><td>Hundreds of blind evaluations with Gemini 4 models.</td></tr>
+          <tr><th scope="row"><i style="background:#c63a20" aria-hidden="true"></i>gemini-frontend-design</th><td class="n">Preferred over no skill 67% of the time, and over popular third-party frontend design skills 75% of the time.</td><td>The team's user preference evaluations.</td></tr>
+          <tr><th scope="row"><i style="background:#141414" aria-hidden="true"></i>research-visuals</th><td class="n">Won 78 of 80 directed comparisons against deep-research alone with rendered Mermaid diagrams: 38-0-2 in swapped pairs, a 97.5% win rate.</td><td>A 40-topic blind multimodal AI-judge evaluation with Gemini 4 models.</td></tr>
+          <tr><th scope="row"><i style="background:#efc02c;outline:1px solid #141414" aria-hidden="true"></i>nano-banana-parallax</th><td class="n">No preference figure.</td><td>Tested for layout consistency, unobstructed subjects, WCAG contrast and automated Playwright QA.</td></tr>
+        </tbody>
+      </table>
+      <p class="also">Research visuals also beat its earlier 57-line version 54-17-7 across 39 matched topics, kept DeepSearchQA subset accuracy at 5/5, and emitted no visuals on explicit text-only prompts.</p>
+    </div>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="install-h">Install one skill, or the whole plugin.</h2>
+        <p class="lede">The README recommends installing a specific skill. Swap in the name you need.</p>
+      </div>
+      <div class="rows">
+        <div class="irow"><h3>Skills CLI</h3><pre class="table-scroll">npx skills add google-gemini/demolab --skill deep-research</pre></div>
+        <div class="irow"><h3>Context7</h3><pre class="table-scroll">npx ctx7 skills install /google-gemini/demolab deep-research</pre></div>
+        <div class="irow"><h3>Antigravity</h3><pre class="table-scroll">agy plugin install https://github.com/google-gemini/demolab</pre></div>
+        <div class="irow"><h3>Claude Code</h3><pre class="table-scroll">/plugin marketplace add google-gemini/demolab
+/plugin install demolab@demolab</pre></div>
+        <div class="irow"><h3>Cursor</h3><pre class="table-scroll">/add-plugin google-gemini/demolab</pre></div>
+        <div class="irow"><h3>Codex</h3><pre class="table-scroll">codex plugin marketplace add https://github.com/google-gemini/demolab
+codex plugin add demolab@demolab</pre></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Skills, files, results and install commands from the Gemini DemoLab README and repository, read December 24, 2026. Apache 2.0; the README notes it is not an officially supported Google product.</p>
+    <p><a href="https://github.com/google-gemini/demolab">github.com/google-gemini/demolab</a></p>
+  </div>
+</footer>
+</body>
+</html>

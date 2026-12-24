@@ -1,9 +1,10 @@
 ﻿# Style — swiss
 
-24 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+25 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-24](../days/2026-12-24/) | [pydantic/monty](https://github.com/pydantic/monty) | hairline-red | Set the README's three start times on one linear scale, so Monty's under-1ms is a one-pixel red line beside a 1,500ms bar, and say on the page that even one pixel overstates it | A bar you can barely see is a more honest boast than a bigger number | [png](../days/2026-12-24/03-monty.png) |
 | [2026-12-20](../days/2026-12-20/) | [immich-app/immich](https://github.com/immich-app/immich) | backup-red | Count the README's 30-row feature table by where each feature runs, phone only, both or web only, and set the counts 4, 22 and 4 as the hero's numerals | Three counts give the shape of the product faster than thirty rows of Yes and No | [png](../days/2026-12-20/03-immich.png) |
 | [2026-12-14](../days/2026-12-14/) | [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | mirror-red | Let the name's subtraction carry the argument by setting "screen copy" at poster scale with the dropped letters in grey, then spec the app by what it leaves out | Greying the letters the name drops states the product's philosophy before a single feature is listed | [png](../days/2026-12-14/03-scrcpy.png) |
 | [2026-10-15](../days/2026-10-15/) | [lightseekorg/tokenspeed](https://github.com/lightseekorg/tokenspeed) | neutral-red | Split the hero and the grid along the engine's own seam, C++ control plane against Python execution plane, with red reserved for the control side | Letting the architecture set the grid explains the engine before any benchmark appears | [png](../days/2026-10-15/03-tokenspeed.png) |

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox Runtime: poke only the holes you need (concept)</title>
+<meta name="description" content="Concept landing page for Anthropic's Sandbox Runtime (srt), which enforces filesystem and network restrictions on any process at the OS level, without a container.">
+<style>
+  :root{
+    --bg:#11100e;--ink:#ece6da;--mute:#b9b0a0;--faint:#9d9484;--rule:rgba(236,230,218,.14);
+    --ochre:#e3a83c;--ochre-ink:#1c1406;
+    --display:"Gill Sans Nova","Gill Sans MT","Gill Sans",Calibri,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:700 20px/1 var(--display);letter-spacing:.01em}
+  .mark span{font:400 14px/1 var(--mono);color:var(--mute)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:44px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,580px);gap:56px;align-items:center}
+  .kick{margin:0 0 18px;font:600 13px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+  h1{margin:0;font:700 clamp(38px,3.6vw,46px)/1.05 var(--display);letter-spacing:-.01em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:30em;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:1px solid rgba(236,230,218,.4);font:600 16px/1 var(--display);letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .btn.primary:hover{background:#fff}
+  .btn.ghost:hover{border-color:var(--ink)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint)}
+
+  .cross{margin:0}
+  .cross .viewport{border:1px solid var(--rule)}
+  .cross svg{display:block;width:100%;height:auto}
+  .lab{font:400 13px var(--mono);fill:var(--ink)}
+  .lab.sm{font-size:12px;fill:var(--mute)}
+  .lab.st{font-size:12px;fill:var(--ochre)}
+  .bn{font:700 13px var(--display);letter-spacing:.1em;fill:var(--ink)}
+  .bs{font:400 11.5px var(--mono);fill:var(--mute)}
+  .core{stroke:var(--ink);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;animation:drill 520ms var(--ease) both}
+  .c1{animation-delay:300ms}.c2{animation-delay:400ms}.c3{animation-delay:500ms}.c4{animation-delay:600ms}
+  @keyframes drill{to{stroke-dashoffset:0}}
+  .cap,.end,.out{opacity:0;animation:show 240ms ease-out both}
+  .k1{animation-delay:820ms}.k2{animation-delay:920ms}.k3{animation-delay:1020ms}.k4{animation-delay:1120ms}
+  @keyframes show{to{opacity:1}}
+  .cross figcaption{margin-top:12px;font-size:14px;line-height:1.55;color:var(--faint);max-width:62ch}
+
+  section{padding:80px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:40px}
+  h2{margin:0;font:700 clamp(30px,3.1vw,40px)/1.1 var(--display);letter-spacing:-.01em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+  .rule{padding:22px 28px 6px 0}
+  .rule + .rule{padding-left:28px;border-left:1px solid var(--rule)}
+  .rule h3{margin:0 0 4px;font:700 22px/1.2 var(--display)}
+  .rule .pat{margin:0 0 12px;font:400 14px/1.4 var(--mono);color:var(--ochre)}
+  .rule p{margin:0;color:var(--mute);font-size:16px}
+
+  .policy{background:#161411}
+  .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+  .pgrid h3{margin:0 0 10px;font:600 15px/1.3 var(--mono);color:var(--mute)}
+  pre.code{margin:0;padding:16px 18px;border:1px solid var(--rule);background:var(--bg);font-size:13.5px;line-height:1.65;overflow-x:auto;color:var(--ink)}
+  pre.code .dim{color:var(--faint)}
+  pre.code .hot{color:var(--ochre)}
+  .result{margin:24px 0 0;padding:14px 18px;border-left:3px solid var(--ochre);background:var(--bg);font:400 14px/1.6 var(--mono);color:var(--ochre);overflow-x:auto}
+
+  .shut{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+  .groups{margin:0;padding:0;list-style:none}
+  .groups li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--rule);align-items:baseline}
+  .groups b{font:600 15px/1.4 var(--display);letter-spacing:.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips code{padding:1px 8px;border:1px solid var(--rule);font-size:13.5px;line-height:1.7}
+
+  .plats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+  .plat{padding:22px 28px 4px 0}
+  .plat + .plat{padding-left:28px;border-left:1px solid var(--rule)}
+  .plat h3{margin:0 0 10px;font:700 20px/1.2 var(--display)}
+  .plat h3 small{font:400 13px var(--mono);color:var(--mute);margin-left:6px}
+  .plat p{margin:0 0 10px;color:var(--mute);font-size:16px}
+
+  .irow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .irows{border-top:1px solid var(--ink)}
+  .irow h3{margin:0;font:700 18px/1.3 var(--display)}
+  .irow pre{margin:0;padding:10px 14px;border:1px solid var(--rule);background:#161411;font-size:13.5px;line-height:1.7;overflow-x:auto}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:76ch}
+
+  .r{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .cross{max-width:640px}
+    .lead,.shut{grid-template-columns:minmax(0,1fr);gap:14px}
+    .pgrid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .cross .viewport{overflow-x:auto}
+    .cross svg{min-width:600px}
+    section{padding:56px 0}
+    .rules,.plats{grid-template-columns:minmax(0,1fr)}
+    .rule,.plat,.rule + .rule,.plat + .plat{padding:18px 0 6px;border-left:0}
+    .rule + .rule,.plat + .plat{border-top:1px solid var(--rule)}
+    .groups li{grid-template-columns:minmax(0,1fr);gap:6px}
+    .irow{grid-template-columns:minmax(0,1fr);gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .core{stroke-dashoffset:0}
+    .cap,.end,.out{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#title" aria-label="Sandbox Runtime, top of page"><b>Sandbox Runtime</b><span>srt</span></a>
+    <nav aria-label="Sections"><a class="opt" href="#fences">Fences</a><a class="opt" href="#policy">Policy</a><a href="#install">Install</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">Anthropic Sandbox Runtime</p>
+        <h1 id="title" class="r d1">Poke only the holes you need.</h1>
+        <p class="sub r d2">srt wraps an agent, a local MCP server or any command in your OS's own sandbox and a filtering proxy, so it starts with minimal access. No container required.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#install">Install srt</a>
+          <a class="btn ghost" href="#policy">Read the policy</a>
+        </div>
+        <p class="fine r d4">A beta research preview, built for Claude Code. Apache 2.0.</p>
+      </div>
+      <figure class="cross r d2" aria-labelledby="cross-cap">
+        <div class="viewport">
+        <svg viewBox="0 0 640 370" role="img" aria-label="Cross-section of four commands drilling through the sandbox layers. cat README.md reaches your files. cat ~/.ssh/id_rsa stops in the OS sandbox: operation not permitted. curl anthropic.com reaches the internet. curl example.com stops at the host proxy: connection blocked by network allowlist.">
+          <defs>
+            <pattern id="p-os" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 5h7" stroke="#ece6da" stroke-opacity=".09"/></pattern>
+            <pattern id="p-px" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#ece6da" fill-opacity=".1"/></pattern>
+            <pattern id="p-fs" width="20" height="12" patternUnits="userSpaceOnUse"><path d="M0 .5h20M0 6.5h20M10 .5v6M.5 6.5v6" stroke="#ece6da" stroke-opacity=".05"/></pattern>
+          </defs>
+          <rect x="0" y="0" width="640" height="80" fill="#1b1916"/>
+          <rect x="0" y="80" width="640" height="90" fill="#27231e"/>
+          <rect x="0" y="80" width="640" height="90" fill="url(#p-os)"/>
+          <rect x="0" y="170" width="330" height="200" fill="#2f2a24"/>
+          <rect x="0" y="170" width="330" height="200" fill="url(#p-fs)"/>
+          <rect x="330" y="170" width="310" height="90" fill="#36302a"/>
+          <rect x="330" y="170" width="310" height="90" fill="url(#p-px)"/>
+          <rect x="330" y="260" width="310" height="110" fill="#1f1c18"/>
+          <path d="M0 80.5h640M0 170.5h640M330 260.5h310" stroke="#ece6da" stroke-opacity=".18"/>
+          <path d="M330.5 170v200" stroke="#ece6da" stroke-opacity=".4" stroke-dasharray="6 5"/>
+
+          <text class="lab sm" x="100" y="25" text-anchor="middle">cat</text><text class="lab" x="100" y="43" text-anchor="middle">README.md</text>
+          <text class="lab sm" x="222" y="25" text-anchor="middle">cat</text><text class="lab" x="222" y="43" text-anchor="middle">~/.ssh/id_rsa</text>
+          <text class="lab sm" x="470" y="25" text-anchor="middle">curl</text><text class="lab" x="470" y="43" text-anchor="middle">anthropic.com</text>
+          <text class="lab sm" x="585" y="25" text-anchor="middle">curl</text><text class="lab" x="585" y="43" text-anchor="middle">example.com</text>
+
+          <text class="bn" x="338" y="104">OS SANDBOX</text>
+          <text class="bs" x="338" y="123">sandbox-exec</text>
+          <text class="bs" x="338" y="139">bubblewrap</text>
+          <text class="bn" x="322" y="196" text-anchor="end">YOUR FILES</text>
+          <text class="bn" x="338" y="196">HOST PROXY</text>
+          <text class="bs" x="338" y="215">HTTP + SOCKS5</text>
+          <text class="bs" x="338" y="231">your allowlist</text>
+          <text class="bn" x="338" y="286">INTERNET</text>
+
+          <line class="core c1" x1="100" y1="54" x2="100" y2="298" pathLength="1"/>
+          <line class="core c2" x1="222" y1="54" x2="222" y2="122" pathLength="1"/>
+          <line class="core c3" x1="470" y1="54" x2="470" y2="298" pathLength="1"/>
+          <line class="core c4" x1="585" y1="54" x2="585" y2="206" pathLength="1"/>
+
+          <circle class="end k1" cx="100" cy="300" r="5" fill="#ece6da"/>
+          <g class="out k1"><text class="lab" x="100" y="326" text-anchor="middle"># Anthropic Sandb...</text><text class="lab sm" x="100" y="344" text-anchor="middle">current directory: allowed</text></g>
+          <rect class="cap k2" x="207" y="121" width="30" height="5" fill="#e3a83c"/>
+          <text class="lab st out k2" x="222" y="148" text-anchor="middle">Operation not permitted</text>
+          <circle class="end k3" cx="470" cy="300" r="5" fill="#ece6da"/>
+          <g class="out k3"><text class="lab" x="470" y="326" text-anchor="middle">&lt;html&gt;...&lt;/html&gt;</text><text class="lab sm" x="470" y="344" text-anchor="middle">request succeeds</text></g>
+          <rect class="cap k4" x="570" y="205" width="30" height="5" fill="#e3a83c"/>
+          <g class="out k4"><text class="lab st" x="630" y="230" text-anchor="end">Connection blocked</text><text class="lab st" x="630" y="246" text-anchor="end">by network allowlist</text></g>
+        </svg>
+        </div>
+        <figcaption id="cross-cap">The README's four basic usage examples, drawn as cores. Each command drills down until a layer stops it: the OS sandbox checks file access, and network requests can only reach the host proxy, which checks your allowlist. Ochre marks a stop.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="fences" aria-labelledby="fences-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="fences-h">Two fences, both required.</h2>
+        <p class="lede">Without file isolation, a compromised process could exfiltrate SSH keys or other sensitive files. Without network isolation, it could escape the sandbox and gain unrestricted network access. The rules apply to the entire process tree.</p>
+      </div>
+      <div class="rules">
+        <div class="rule"><h3>Read</h3><p class="pat">deny, then allow</p><p>Allowed everywhere by default. Deny a broad region such as <code>/Users</code>, then re-allow paths inside it such as <code>.</code></p></div>
+        <div class="rule"><h3>Write</h3><p class="pat">allow only</p><p>Denied everywhere by default. Allow paths explicitly, such as <code>.</code> and <code>/tmp</code>. An empty allow list means no writes.</p></div>
+        <div class="rule"><h3>Network</h3><p class="pat">allow only</p><p>Denied by default. Allow domains explicitly; an empty <code>allowedDomains</code> list means no network access at all.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="policy" id="policy" aria-labelledby="policy-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="policy-h">One word wraps a server. One file sets the holes.</h2>
+        <p class="lede">The README's example sandboxes the filesystem MCP server: change its command to <code>srt</code>, then list what it may touch in <code>~/.srt-settings.json</code>.</p>
+      </div>
+      <div class="pgrid">
+        <div>
+          <h3>.mcp.json</h3>
+<pre class="code table-scroll">{
+  "mcpServers": {
+    "filesystem": {
+      "command": "srt",
+      "args": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem"
+      ]
+    }
+  }
+}</pre>
+        </div>
+        <div>
+          <h3>~/.srt-settings.json</h3>
+<pre class="code table-scroll">{
+  "filesystem": {
+    "denyRead": [],
+    "allowWrite": ["."],
+    <span class="hot">"denyWrite": ["~/sensitive-folder"]</span>
+  },
+  "network": {
+    "allowedDomains": [],
+    "deniedDomains": []
+  }
+}</pre>
+        </div>
+      </div>
+      <p class="result table-scroll">&gt; Write a file to ~/sensitive-folder<br>Error: EPERM: operation not permitted, open '/Users/ollie/sensitive-folder/test.txt'</p>
+    </div>
+  </section>
+
+  <section id="always" aria-labelledby="always-h">
+    <div class="wrap shut">
+      <div>
+        <h2 id="always-h">Some doors stay shut anyway.</h2>
+        <p class="lede" style="margin-top:14px">These paths are always blocked from writes, even inside an allowed write path, as defense in depth against sandbox escapes and configuration tampering.</p>
+<pre class="code table-scroll" style="margin-top:24px">$ srt 'echo "malicious" &gt;&gt; .bashrc'
+<span class="hot">/bin/bash: .bashrc: Operation not permitted</span></pre>
+      </div>
+      <ul class="groups">
+        <li><b>Shell</b><span class="chips"><code>.bashrc</code><code>.bash_profile</code><code>.zshrc</code><code>.zprofile</code><code>.profile</code></span></li>
+        <li><b>Git</b><span class="chips"><code>.gitconfig</code><code>.gitmodules</code><code>.git/hooks/</code><code>.git/config</code></span></li>
+        <li><b>Editors</b><span class="chips"><code>.vscode/</code><code>.idea/</code></span></li>
+        <li><b>Claude</b><span class="chips"><code>.claude/commands/</code><code>.claude/agents/</code></span></li>
+        <li><b>Other</b><span class="chips"><code>.ripgreprc</code><code>.mcp.json</code></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="platforms" aria-labelledby="plat-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="plat-h">The same rules, on each OS's own primitives.</h2>
+        <p class="lede">Each platform's native isolation does the enforcing, and the filtering proxies run on the host.</p>
+      </div>
+      <div class="plats">
+        <div class="plat"><h3>macOS</h3><p><code>sandbox-exec</code> with dynamically generated Seatbelt profiles. The profile allows one localhost port, where the proxies listen.</p><p>Violations stream from the system's sandbox log in real time.</p></div>
+        <div class="plat"><h3>Linux</h3><p><code>bubblewrap</code> with the network namespace removed, so traffic reaches the host proxies only over Unix domain sockets.</p><p>Trace denials with <code>strace</code>.</p></div>
+        <div class="plat"><h3>Windows<small>alpha</small></h3><p>A dedicated <code>srt-sandbox</code> local user account, a Windows Filtering Platform egress fence keyed on its SID, and a write-restricted token.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="install-h">Install it, then wrap anything.</h2>
+        <p class="lede">With no settings file, srt runs with built-in defaults: no network access, no writes outside the default write paths, and unrestricted reads.</p>
+      </div>
+      <div class="irows">
+        <div class="irow"><h3>Install</h3><pre class="table-scroll">npm install -g @anthropic-ai/sandbox-runtime</pre></div>
+        <div class="irow"><h3>Run a command</h3><pre class="table-scroll">srt echo "hello world"</pre></div>
+        <div class="irow"><h3>Debug logging</h3><pre class="table-scroll">srt --debug curl https://example.com</pre></div>
+        <div class="irow"><h3>Custom settings</h3><pre class="table-scroll">srt --settings /path/to/srt-settings.json npm install</pre></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Commands, rules, paths and platform notes from the sandbox-runtime README, read December 24, 2026. A beta research preview; APIs and configuration formats may change. Apache 2.0.</p>
+    <p><a href="https://github.com/anthropics/sandbox-runtime">github.com/anthropics/sandbox-runtime</a></p>
+  </div>
+</footer>
+</body>
+</html>
