@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLflow: debug, evaluate, monitor, optimize (concept)</title>
+<meta name="description" content="Concept landing page for MLflow, the open source AI engineering platform for agents, LLMs and ML models.">
+<style>
+  :root{
+    --bg:#f6f7f9;--sheet:#fff;--ink:#101828;--mute:#475467;--faint:#5d6b7e;--rule:#e2e6ed;--rule2:#c9d0db;
+    --llm:#2f6fde;--tool:#6b7a90;--ret:#b8892f;--agent:#1d2939;
+    --coral:#c2412f;--coral-soft:#fbeae7;
+    --head:"Arial Nova",Arial,"Helvetica Neue",sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--llm);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule2);background:var(--sheet)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:700 21px/1 var(--head);letter-spacing:-.01em}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:44px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:56px;align-items:center}
+  .kick{margin:0 0 16px;font:400 14px/1.3 var(--mono);color:var(--faint)}
+  h1{margin:0;font:700 clamp(40px,4vw,52px)/1.04 var(--head);letter-spacing:-.025em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:30em;font-size:18.5px;line-height:1.55;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:8px;border:1px solid var(--rule2);font:700 16px/1 var(--head);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:#26324a}
+  .btn.ghost{background:var(--sheet)}
+  .btn.ghost:hover{border-color:var(--mute)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint)}
+
+  .trace{margin:0}
+  .card{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;box-shadow:0 22px 44px -32px rgba(16,24,40,.4)}
+  .card header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule)}
+  .card header b{font:400 14px/1.2 var(--mono)}
+  .card header span{font:400 12.5px/1.2 var(--mono);color:var(--faint)}
+  .axis,.span{display:grid;grid-template-columns:168px minmax(0,1fr) 56px;gap:12px;align-items:center;padding:0 18px}
+  .axis{height:30px;border-bottom:1px solid var(--rule)}
+  .ticks{position:relative;height:100%}
+  .ticks i{position:absolute;top:0;bottom:0;border-left:1px dashed var(--rule2);font:normal 400 11px/30px var(--mono);color:var(--faint);padding-left:4px}
+  .span{height:34px;border-bottom:1px solid var(--rule)}
+  .span .nm{font:400 13px/1.2 var(--mono);white-space:nowrap;overflow:hidden}
+  .span .nm em{font-style:normal;color:var(--faint)}
+  .span .tr{position:relative;height:100%}
+  .span .bar{position:absolute;top:10px;height:14px;border-radius:3px;transform-origin:left center;animation:grow 560ms var(--ease) both}
+  .span .du{font:400 12.5px/1 var(--mono);color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+  .s1 .bar{background:var(--agent);animation-delay:200ms}
+  .s2 .bar{background:var(--ret);animation-delay:280ms}
+  .s3 .bar,.s5 .bar{background:var(--llm)}
+  .s3 .bar{animation-delay:360ms}.s5 .bar{animation-delay:520ms}
+  .s4 .bar{background:var(--tool);animation-delay:440ms}
+  .s5 .flag{position:absolute;top:6px;width:2px;height:22px;background:var(--coral);opacity:0;animation:show 200ms ease-out 1000ms both}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+  @keyframes show{to{opacity:1}}
+  .assess{padding:12px 18px 14px;display:grid;gap:8px}
+  .assess .row{display:grid;grid-template-columns:168px 62px minmax(0,1fr);gap:12px;align-items:baseline;font-size:14px}
+  .assess .k{font:400 13px/1.3 var(--mono)}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;font:400 12.5px/1.5 var(--mono);text-align:center}
+  .pill.pass{background:#eef2f7;color:var(--mute)}
+  .pill.fail{background:var(--coral-soft);color:#a93624}
+  .assess .why{color:var(--mute)}
+  .assess .row.f .why{color:var(--ink)}
+  .key{display:flex;flex-wrap:wrap;gap:14px;padding:10px 18px 12px;border-top:1px solid var(--rule);font:400 12.5px/1.3 var(--mono);color:var(--mute)}
+  .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  .trace figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--faint);max-width:64ch}
+
+  section{padding:80px 0;border-top:1px solid var(--rule2)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:40px}
+  h2{margin:0;font:700 clamp(30px,3.1vw,40px)/1.1 var(--head);letter-spacing:-.02em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .part{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:20px}
+  .part svg{display:block;width:100%;height:44px;margin-bottom:14px}
+  .part h3{margin:0 0 8px;font:700 19px/1.25 var(--head)}
+  .part p{margin:0;color:var(--mute);font-size:15.5px}
+
+  .steps{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+  .step{background:var(--sheet);border:1px solid var(--rule2);border-radius:12px;padding:18px;display:flex;flex-direction:column;min-width:0}
+  .step .n{font:400 12.5px/1 var(--mono);color:var(--faint);margin-bottom:10px}
+  .step h3{margin:0 0 12px;font:700 18px/1.25 var(--head)}
+  .step pre{margin:0;padding:12px 14px;border-radius:8px;background:#f2f4f7;border:1px solid var(--rule);font-size:13px;line-height:1.65;overflow-x:auto}
+  .then{margin:22px 0 0;color:var(--mute)}
+  .wiz{margin-top:28px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start;padding-top:20px;border-top:1px solid var(--rule2)}
+  .wiz h3{margin:0;font:700 18px/1.3 var(--head)}
+  .wiz pre{margin:0 0 10px;padding:10px 14px;border-radius:8px;background:var(--sheet);border:1px solid var(--rule2);font-size:13.5px;line-height:1.7;overflow-x:auto}
+  .wiz p{margin:0;color:var(--mute);font-size:15.5px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{padding:4px 12px;border-radius:999px;border:1px solid var(--rule2);background:var(--sheet);font-size:14.5px}
+  .also{margin:24px 0 0;max-width:62em;color:var(--mute);font-size:16px}
+
+  footer{border-top:1px solid var(--rule2);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:76ch}
+
+  .r{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .trace{max-width:640px}
+    .lead{grid-template-columns:minmax(0,1fr);gap:14px}
+    .parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .steps{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:17.5px}
+    .axis,.span{grid-template-columns:118px minmax(0,1fr) 44px;gap:8px;padding:0 12px}
+    .span .nm em{display:none}
+    .assess{padding:12px}
+    .assess .row{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+    .assess .why{grid-column:1 / -1}
+    section{padding:56px 0}
+    .parts{grid-template-columns:minmax(0,1fr)}
+    .wiz{grid-template-columns:minmax(0,1fr);gap:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .s5 .flag{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#title" aria-label="MLflow, top of page"><b>MLflow</b><span>mlflow/mlflow</span></a>
+    <nav aria-label="Sections"><a class="opt" href="#parts">Platform</a><a class="opt" href="#start">Quick start</a><a href="#reach">Integrations</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">The open source AI engineering platform</p>
+        <h1 id="title" class="r d1">Debug, evaluate, monitor, optimize.</h1>
+        <p class="sub r d2">For agents, LLMs and ML models: traces built on OpenTelemetry, 50+ built-in metrics and LLM judges, versioned prompts, and an AI Gateway for cost and model access. Self-host all of it.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#start">Start the server</a>
+          <a class="btn ghost" href="#parts">See the four parts</a>
+        </div>
+        <p class="fine r d4">Apache 2.0. Over 60 million monthly downloads, per the README.</p>
+      </div>
+      <figure class="trace r d2" aria-labelledby="trace-cap">
+        <div class="card">
+          <header><b>trace &middot; agent.run</b><span>3.20 s &middot; illustrative</span></header>
+          <div class="axis" aria-hidden="true"><span></span><div class="ticks"><i style="left:0">0s</i><i style="left:31.25%">1s</i><i style="left:62.5%">2s</i><i style="left:93.75%">3s</i></div><span></span></div>
+          <div class="span s1"><span class="nm">agent.run</span><div class="tr"><span class="bar" style="left:0;width:100%"></span></div><span class="du">3.20s</span></div>
+          <div class="span s2"><span class="nm">&nbsp;&nbsp;retrieve_docs <em>ret</em></span><div class="tr"><span class="bar" style="left:1.56%;width:13.44%"></span></div><span class="du">0.43s</span></div>
+          <div class="span s3"><span class="nm">&nbsp;&nbsp;responses.create <em>llm</em></span><div class="tr"><span class="bar" style="left:15.63%;width:43.75%"></span></div><span class="du">1.40s</span></div>
+          <div class="span s4"><span class="nm">&nbsp;&nbsp;lookup_order <em>tool</em></span><div class="tr"><span class="bar" style="left:60.94%;width:10.94%"></span></div><span class="du">0.35s</span></div>
+          <div class="span s5"><span class="nm">&nbsp;&nbsp;responses.create <em>llm</em></span><div class="tr"><span class="bar" style="left:73.44%;width:25%"></span><span class="flag" style="left:98.44%"></span></div><span class="du">0.80s</span></div>
+          <div class="assess">
+            <div class="row f"><span class="k">correctness</span><span class="pill fail">fail</span><span class="why">The answer gives a delivery date the tool never returned.</span></div>
+            <div class="row"><span class="k">safety</span><span class="pill pass">pass</span><span class="why">LLM judge, on the same output.</span></div>
+          </div>
+          <div class="key" aria-hidden="true"><span><i style="background:var(--agent)"></i>agent</span><span><i style="background:var(--ret)"></i>retriever</span><span><i style="background:var(--llm)"></i>llm</span><span><i style="background:var(--tool)"></i>tool</span><span><i style="background:var(--coral)"></i>judged output</span></div>
+        </div>
+        <figcaption id="trace-cap">An illustrative trace with its assessments attached. The judge's verdict sits on the same screen as the span that produced the answer, so the failure and its cause are one click apart.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="parts" aria-labelledby="parts-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="parts-h">Four parts, one platform.</h2>
+        <p class="lede">Everything you need to build, debug, evaluate and deploy LLM applications and AI agents, in Python, TypeScript, Java or any other language. Native OpenTelemetry and MCP integration.</p>
+      </div>
+      <div class="parts">
+        <div class="part"><svg viewBox="0 0 200 44" aria-hidden="true"><rect x="0" y="4" width="200" height="7" rx="2" fill="#1d2939"/><rect x="8" y="17" width="40" height="7" rx="2" fill="#b8892f"/><rect x="50" y="17" width="88" height="7" rx="2" fill="#2f6fde"/><rect x="140" y="30" width="22" height="7" rx="2" fill="#6b7a90"/><rect x="164" y="30" width="34" height="7" rx="2" fill="#2f6fde"/></svg><h3>Observability</h3><p>Capture complete traces of your LLM apps and agents. Built on OpenTelemetry, for any provider and framework. Monitor quality, costs and safety.</p></div>
+        <div class="part"><svg viewBox="0 0 200 44" aria-hidden="true"><rect x="0" y="22" width="28" height="22" rx="2" fill="#c9d0db"/><rect x="34" y="14" width="28" height="30" rx="2" fill="#c9d0db"/><rect x="68" y="10" width="28" height="34" rx="2" fill="#c9d0db"/><rect x="102" y="24" width="28" height="20" rx="2" fill="#c2412f"/><rect x="136" y="6" width="28" height="38" rx="2" fill="#c9d0db"/><rect x="170" y="4" width="28" height="40" rx="2" fill="#2f6fde"/></svg><h3>Evaluation</h3><p>Run systematic evaluations, track quality over time, and catch regressions before production, with 50+ built-in metrics and LLM judges, or your own.</p></div>
+        <div class="part"><svg viewBox="0 0 200 44" aria-hidden="true"><path d="M8 22H192" stroke="#c9d0db" stroke-width="2"/><circle cx="12" cy="22" r="7" fill="#fff" stroke="#6b7a90" stroke-width="2"/><circle cx="68" cy="22" r="7" fill="#fff" stroke="#6b7a90" stroke-width="2"/><circle cx="124" cy="22" r="7" fill="#fff" stroke="#6b7a90" stroke-width="2"/><circle cx="184" cy="22" r="8" fill="#2f6fde"/></svg><h3>Prompts and optimization</h3><p>Version, test and deploy prompts with full lineage, and optimize them automatically with state-of-the-art algorithms.</p></div>
+        <div class="part"><svg viewBox="0 0 200 44" aria-hidden="true"><rect x="0" y="16" width="40" height="12" rx="3" fill="#1d2939"/><path d="M40 22C90 22 100 6 150 6M40 22H150M40 22C90 22 100 38 150 38" fill="none" stroke="#c9d0db" stroke-width="2"/><rect x="150" y="0" width="50" height="12" rx="3" fill="#2f6fde"/><rect x="150" y="16" width="50" height="12" rx="3" fill="#6b7a90"/><rect x="150" y="32" width="50" height="12" rx="3" fill="#6b7a90"/></svg><h3>AI Gateway</h3><p>One OpenAI-compatible API for every provider: routing, rate limits, fallbacks, credentials, guardrails and traffic splitting for A/B tests.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="start-h">From zero to a trace in three steps.</h2>
+        <p class="lede">No complex setup or major code changes. Then explore traces and metrics in the MLflow UI at <code>http://localhost:5000</code>.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3>Start the server</h3><pre class="table-scroll">uvx mlflow server</pre></div>
+        <div class="step"><span class="n">02</span><h3>Enable logging</h3><pre class="table-scroll">import mlflow
+
+mlflow.set_tracking_uri("http://localhost:5000")
+mlflow.openai.autolog()</pre></div>
+        <div class="step"><span class="n">03</span><h3>Run your code</h3><pre class="table-scroll">from openai import OpenAI
+
+client = OpenAI()
+client.responses.create(
+    model="gpt-5.4-mini",
+    input="Hello!",
+)</pre></div>
+      </div>
+      <div class="wiz">
+        <h3>Or let your agent wire it</h3>
+        <div><pre class="table-scroll">curl -LsSf https://mlflow.org/wizard/setup.sh | sh</pre><p>Run it from your project's Git repository with Claude Code, Codex or OpenCode installed. The wizard connects you to an MLflow server or Databricks workspace, then launches your coding agent to add tracing to your app.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reach" aria-labelledby="reach-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="reach-h">One-line tracing for more than 60 frameworks.</h2>
+        <p class="lede">A sample of the agent frameworks the README lists, alongside OpenTelemetry.</p>
+      </div>
+      <div class="chips"><span>OpenTelemetry</span><span>LangChain</span><span>LangGraph</span><span>OpenAI Agent</span><span>DSPy</span><span>PydanticAI</span><span>Google ADK</span><span>Microsoft Agent</span><span>CrewAI</span><span>LlamaIndex</span><span>AutoGen</span><span>Strands</span><span>Semantic Kernel</span><span>Haystack</span><span>Smolagents</span><span>Bedrock AgentCore</span></div>
+      <p class="also">Self-host the complete platform, tracing, evaluation, prompt management and the AI Gateway, on Docker, Kubernetes or any cloud. For model training, MLflow keeps experiment tracking, model evaluation, the model registry and deployment.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Parts, quick start, wizard and integrations from the MLflow README, read December 25, 2026. The trace, its spans and its assessments are illustrative. Apache 2.0.</p>
+    <p><a href="https://github.com/mlflow/mlflow">github.com/mlflow/mlflow</a></p>
+  </div>
+</footer>
+</body>
+</html>

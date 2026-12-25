@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon: enjoy the news itself (concept)</title>
+<meta name="description" content="Concept landing page for Horizon, an AI-powered news radar that scores, filters and deduplicates your feeds into a daily briefing.">
+<style>
+  :root{
+    --paper:#f1f3e9;--sheet:#fbfcf7;--ink:#1a2017;--mute:#454d40;--faint:#5b6355;--rule:#d3dac8;--rule2:#a7b29a;
+    --cobalt:#1f4fbf;
+    --serif:"Georgia Pro",Georgia,"Times New Roman",serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule2)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:600 21px/1 var(--serif);letter-spacing:-.01em}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:44px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:56px;align-items:center}
+  .kick{margin:0 0 16px;font:400 14px/1.3 var(--mono);color:var(--faint)}
+  h1{margin:0;font:600 clamp(38px,3.6vw,48px)/1.06 var(--serif);font-stretch:condensed;letter-spacing:-.01em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:30em;font-size:19px;line-height:1.55;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:1px solid var(--ink);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--sheet)}
+  .btn.primary:hover{background:#333b2e}
+  .btn.ghost:hover{background:var(--ink);color:var(--sheet)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint)}
+
+  .book{margin:0}
+  .page{background:var(--sheet);border:1px solid var(--rule2);box-shadow:0 1px 0 var(--rule2),0 18px 40px -30px rgba(26,32,23,.45)}
+  .page header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:3px double var(--rule2)}
+  .page header b{font:600 15px/1.2 var(--serif)}
+  .page header span{font:400 12px/1 var(--mono);color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+  .led{width:100%;border-collapse:collapse;font-size:14px}
+  .led th{font:400 11.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
+  .led td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:baseline}
+  .led th + th,.led td + td{border-left:1px solid var(--rule)}
+  .led .sc{width:62px;text-align:right;font:400 14px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+  .led .src{width:110px;color:var(--mute);white-space:nowrap}
+  .led .pf{width:112px;font:400 12.5px/1.3 var(--mono);color:var(--mute);white-space:nowrap}
+  .led .st{width:72px;font:400 12.5px/1.3 var(--mono);white-space:nowrap}
+  .led tr.k .st{color:var(--cobalt)}
+  .led tr.m td{color:var(--faint)}
+  .led tr.m .st{color:var(--faint)}
+  .led tr.d td{color:var(--faint)}
+  .led tr.d .it s{text-decoration-color:rgba(26,32,23,.5)}
+  .led tbody tr{opacity:0;animation:post 360ms var(--ease) both}
+  .led tbody tr:nth-child(1){animation-delay:260ms}.led tbody tr:nth-child(2){animation-delay:300ms}.led tbody tr:nth-child(3){animation-delay:340ms}.led tbody tr:nth-child(4){animation-delay:380ms}.led tbody tr:nth-child(5){animation-delay:420ms}.led tbody tr:nth-child(6){animation-delay:460ms}.led tbody tr:nth-child(7){animation-delay:500ms}.led tbody tr:nth-child(8){animation-delay:540ms}.led tbody tr:nth-child(9){animation-delay:580ms}
+  @keyframes post{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .led tr.cut td{padding:0;border-bottom:0;border-left:0;height:22px;position:relative}
+  .cutline{position:relative;height:22px}
+  .cutline::before,.cutline::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--cobalt);transform-origin:left center;animation:rule 520ms var(--ease) 700ms both}
+  .cutline::before{top:8px}.cutline::after{top:12.5px}
+  .cutline span{position:absolute;z-index:1;right:10px;top:1px;padding:0 6px;background:var(--sheet);font:400 11.5px/20px var(--mono);color:var(--cobalt);letter-spacing:.04em}
+  @keyframes rule{from{transform:scaleX(0)}to{transform:none}}
+  .page footer{display:flex;justify-content:space-between;gap:12px;padding:10px 18px 12px;border-top:3px double var(--rule2);font:400 12.5px/1.4 var(--mono);color:var(--mute)}
+  .page footer b{color:var(--cobalt);font-weight:400}
+  .book figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--faint);max-width:64ch}
+
+  section{padding:80px 0;border-top:1px solid var(--rule2)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:40px}
+  h2{margin:0;font:600 clamp(30px,3.1vw,40px)/1.12 var(--serif);font-stretch:condensed;letter-spacing:-.01em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .ptable{width:100%;border-collapse:collapse;background:var(--sheet);border:1px solid var(--rule2)}
+  .ptable th,.ptable td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--rule)}
+  .ptable thead th{font:400 11.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);border-bottom:3px double var(--rule2)}
+  .ptable tbody th{font:400 14px/1.5 var(--mono);color:var(--cobalt);white-space:nowrap;width:18%}
+  .ptable td{color:var(--mute);font-size:16px}
+  .ptable td:first-of-type{color:var(--ink);width:24%}
+
+  .flow{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--ink)}
+  .flow li{padding:16px 14px 6px 0}
+  .flow li + li{padding-left:14px;border-left:1px solid var(--rule)}
+  .flow .n{display:block;font:400 12px/1 var(--mono);color:var(--faint);margin-bottom:10px}
+  .flow h3{margin:0 0 6px;font:600 18px/1.2 var(--serif)}
+  .flow p{margin:0;font-size:14.5px;line-height:1.5;color:var(--mute)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .chips span{padding:3px 10px;border:1px solid var(--rule2);background:var(--sheet);font:400 13px/1.6 var(--mono)}
+  .chips b{font:400 12px/2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-right:6px}
+
+  .irow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .irows{border-top:1px solid var(--ink)}
+  .irow h3{margin:0;font:600 18px/1.3 var(--serif)}
+  .irow pre{margin:0;padding:10px 14px;background:var(--sheet);border:1px solid var(--rule);font-size:13.5px;line-height:1.7;overflow-x:auto}
+
+  footer.foot{border-top:1px solid var(--rule2);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer.foot p{margin:0 0 8px;max-width:76ch}
+
+  .r{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .book{max-width:640px}
+    .lead{grid-template-columns:minmax(0,1fr);gap:14px}
+    .flow{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}
+    .flow li:nth-child(5){border-left:0;padding-left:0}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:18px}
+    .led .src,.led th.src{display:none}
+    .led .pf,.led th.pf{display:none}
+    section{padding:56px 0}
+    .ptable thead{display:none}
+    .ptable,.ptable tbody,.ptable tr,.ptable th,.ptable td{display:block;width:auto}
+    .ptable tr{padding:12px 16px;border-bottom:1px solid var(--rule)}
+    .ptable th,.ptable td{border:0;padding:2px 0}
+    .ptable tbody th,.ptable td:first-of-type{width:auto}
+    .flow{grid-template-columns:minmax(0,1fr)}
+    .flow li,.flow li + li{padding:14px 0 4px;border-left:0;border-top:1px solid var(--rule)}
+    .irow{grid-template-columns:minmax(0,1fr);gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .led tbody tr{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#title" aria-label="Horizon, top of page"><b>Horizon</b><span>Thysrael</span></a>
+    <nav aria-label="Sections"><a class="opt" href="#profiles">Profiles</a><a class="opt" href="#pipeline">Pipeline</a><a href="#start">Start</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">Your own AI-powered news radar</p>
+        <h1 id="title" class="r d1">Enjoy the news itself.</h1>
+        <p class="sub r d2">Leave the rest to Horizon. It collects, filters and deduplicates your feeds, scores every item against a rubric you write, and briefs you daily in English or Chinese.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#start">Set up Horizon</a>
+          <a class="btn ghost" href="#profiles">See the profiles</a>
+        </div>
+        <p class="fine r d4">Open source, MIT. Works with Claude, GPT, Gemini, DeepSeek, Ollama and more.</p>
+      </div>
+      <figure class="book r d2" aria-labelledby="book-cap">
+        <div class="page">
+          <header><b>Intake, last 24 hours</b><span>illustrative</span></header>
+          <table class="led">
+            <thead><tr><th class="sc" scope="col">Score</th><th class="src" scope="col">Source</th><th scope="col">Item</th><th class="pf" scope="col">Profile</th><th class="st" scope="col">Entry</th></tr></thead>
+            <tbody>
+              <tr class="k"><td class="sc">9.1</td><td class="src">Hacker News</td><td class="it">An open-weights model release</td><td class="pf">tech-news</td><td class="st">kept</td></tr>
+              <tr class="k"><td class="sc">8.4</td><td class="src">RSS</td><td class="it">A long post on agent evals</td><td class="pf">tech-blog</td><td class="st">kept</td></tr>
+              <tr class="m"><td class="sc">8.0</td><td class="src">Reddit</td><td class="it">The same release, again</td><td class="pf">tech-news</td><td class="st">merged</td></tr>
+              <tr class="k"><td class="sc">7.6</td><td class="src">GitHub</td><td class="it">A runtime's release notes</td><td class="pf">tech-news</td><td class="st">kept</td></tr>
+              <tr class="k"><td class="sc">7.2</td><td class="src">OpenBB</td><td class="it">A chipmaker's quarter</td><td class="pf">finance-news</td><td class="st">kept</td></tr>
+              <tr class="cut" aria-label="Threshold 7.0"><td colspan="5"><div class="cutline"><span>threshold 7.0</span></div></td></tr>
+              <tr class="d"><td class="sc">6.6</td><td class="src">X</td><td class="it"><s>A framework renamed</s></td><td class="pf">tech-news</td><td class="st">dropped</td></tr>
+              <tr class="d"><td class="sc">5.1</td><td class="src">Telegram</td><td class="it"><s>A channel repost</s></td><td class="pf">tech-news</td><td class="st">dropped</td></tr>
+              <tr class="d"><td class="sc">3.8</td><td class="src">Google News</td><td class="it"><s>A ranked listicle</s></td><td class="pf">tech-news</td><td class="st">dropped</td></tr>
+            </tbody>
+          </table>
+          <footer><span>8 items in</span><span><b>4 kept</b> &middot; 1 merged &middot; 3 dropped</span></footer>
+        </div>
+        <figcaption id="book-cap">An illustrative day, posted like a ledger. Scores run 0 to 10 against each profile's rubric; the 7.0 threshold is the README's example. Repeated coverage merges into the item it repeats.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="profiles" aria-labelledby="profiles-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="profiles-h">One briefing, different ways to read.</h2>
+        <p class="lede">A profile is a reusable set of editorial rules: what belongs, what's worth keeping, and what to write. Want your own criteria? Copy a profile folder and edit Markdown, no Python changes required.</p>
+      </div>
+      <table class="ptable">
+        <thead><tr><th scope="col">Profile</th><th scope="col">What you follow</th><th scope="col">What you get</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">tech-news</th><td>Technology news</td><td>Concrete events and background, with past coverage, impact and community discussion when useful.</td></tr>
+          <tr><th scope="row">tech-blog</th><td>Engineering deep dives</td><td>Problem background, solution, and transferable takeaways.</td></tr>
+          <tr><th scope="row">finance-news</th><td>Financial news</td><td>Market or company summary and background, with direct impact when useful.</td></tr>
+          <tr><th scope="row">ai-creator</th><td>AI creator material</td><td>A summary, with timely hooks and content angles when useful.</td></tr>
+          <tr><th scope="row">flightsim-news</th><td>Flight simulation</td><td>Releases and background, with what it means for simmers and community discussion.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pipeline" aria-labelledby="pipeline-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="pipeline-h">Seven steps from feed to briefing.</h2>
+        <p class="lede">Profiles define the editorial treatment, and <code>config.json</code> holds your preferences. Run the whole pipeline from the CLI, or call single stages from an AI assistant over MCP.</p>
+      </div>
+      <ol class="flow">
+        <li><span class="n">01</span><h3>Route</h3><p>Each item goes to one profile, pinned, chosen from a list, or picked by AI.</p></li>
+        <li><span class="n">02</span><h3>Score</h3><p>A 0 to 10 rubric, written per profile.</p></li>
+        <li><span class="n">03</span><h3>Filter</h3><p>Items under the profile's cutoff fall away.</p></li>
+        <li><span class="n">04</span><h3>Dedupe</h3><p>Repeated coverage of one topic merges.</p></li>
+        <li><span class="n">05</span><h3>Balance</h3><p>Quotas stop one noisy topic crowding out the rest.</p></li>
+        <li><span class="n">06</span><h3>Enrich</h3><p>Past briefings, web background and community discussion, where they add clarity.</p></li>
+        <li><span class="n">07</span><h3>Deliver</h3><p>Markdown, a daily Pages site, email, webhooks or WeChat.</p></li>
+      </ol>
+      <div class="chips" aria-label="Sources"><b>Sources</b><span>Hacker News</span><span>RSS and Atom</span><span>Reddit</span><span>Telegram</span><span>X</span><span>GitHub</span><span>OpenBB</span><span>GDELT</span><span>Google News</span></div>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="start-h">Let your agent set it up, or run three commands.</h2>
+        <p class="lede">The interactive wizard asks about your interests and writes <code>data/config.json</code>. Briefings land in <code>data/summaries/</code>.</p>
+      </div>
+      <div class="irows">
+        <div class="irow"><h3>Agent skill</h3><pre class="table-scroll">npx skills add Thysrael/Horizon --skill horizon -g</pre></div>
+        <div class="irow"><h3>Install</h3><pre class="table-scroll">git clone https://github.com/Thysrael/Horizon.git
+cd Horizon
+uv sync</pre></div>
+        <div class="irow"><h3>Configure</h3><pre class="table-scroll">uv run horizon-wizard</pre></div>
+        <div class="irow"><h3>Run</h3><pre class="table-scroll">uv run horizon --hours 24</pre></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Profiles, pipeline steps, sources, delivery channels and commands from the Horizon README, read December 25, 2026. The intake ledger is illustrative; its 7.0 threshold matches the README's example config. MIT.</p>
+    <p><a href="https://github.com/Thysrael/Horizon">github.com/Thysrael/Horizon</a></p>
+  </div>
+</footer>
+</body>
+</html>

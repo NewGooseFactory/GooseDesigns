@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH Go: DSH and your other agents, in one app (concept)</title>
+<meta name="description" content="Concept landing page for DSH Go, a community client for DeepSeek Harness and other coding agents on phones and desktops.">
+<style>
+  :root{
+    --bg:#0c1015;--surf:#10161d;--ink:#e6edf3;--mute:#a7b3bf;--faint:#8794a2;--rule:#1e2731;--rule2:#2c3946;
+    --cyan:#47d3e5;--cyan-ink:#041417;
+    --display:"Bahnschrift","DIN Alternate","Segoe UI",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .mark svg{display:block;flex:none}
+  .mark b{font:600 20px/1 var(--display);letter-spacing:.01em}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:44px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,580px);gap:56px;align-items:center}
+  .kick{margin:0 0 16px;font:600 13px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+  h1{margin:0;font:600 clamp(38px,3.7vw,48px)/1.06 var(--display);letter-spacing:-.01em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:31em;font-size:18.5px;line-height:1.55;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--rule2);font:600 16px/1 var(--display);letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--cyan);color:var(--cyan-ink);border-color:var(--cyan)}
+  .btn.primary:hover{background:#6fe0ee}
+  .btn.ghost:hover{border-color:var(--mute)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint)}
+
+  .hive{margin:0}
+  .hive .frame{border:1px solid var(--rule);border-radius:14px;background:var(--surf);padding:14px 10px 8px}
+  .hive svg{display:block;width:100%;height:auto}
+  .cell{fill:none;stroke:#18212b;stroke-width:1}
+  .dev polygon{fill:none;stroke:#3a4757;stroke-width:1;stroke-dasharray:3 4}
+  .dev text{font:600 11px var(--display);letter-spacing:.08em;fill:var(--faint)}
+  .ag polygon{fill:#141c25;stroke:var(--rule2);stroke-width:1}
+  .ag text{font:400 11.5px var(--mono);fill:var(--ink)}
+  .room polygon{stroke:var(--cyan);stroke-width:2}
+  .room text{fill:var(--cyan)}
+  .link{fill:none;stroke:var(--cyan);stroke-width:1.5;stroke-dasharray:4 5;opacity:0;animation:show 400ms ease-out 900ms both}
+  .dev,.ag{opacity:0;animation:pop 360ms var(--ease) both}
+  .c1,.c2,.c3{animation-delay:260ms}.c4,.c5,.c6{animation-delay:360ms}.c7,.c8,.c9{animation-delay:460ms}.c10,.c11,.c12,.c13{animation-delay:560ms}
+  @keyframes pop{from{opacity:0}to{opacity:1}}
+  @keyframes show{to{opacity:.85}}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin:10px 8px 4px;font:400 13px/1.4 var(--mono);color:var(--mute)}
+  .legend .lg{display:inline-block;width:13px;height:15px;margin-right:8px;vertical-align:-3px}
+  .hive figcaption{margin-top:12px;font-size:14px;line-height:1.55;color:var(--faint);max-width:62ch}
+
+  section{padding:80px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:40px}
+  h2{margin:0;font:600 clamp(30px,3.1vw,40px)/1.1 var(--display);letter-spacing:-.01em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .mode{padding:20px;border:1px solid var(--rule2);border-radius:12px;background:var(--surf)}
+  .mode h3{margin:0 0 8px;font:600 19px/1.25 var(--display)}
+  .mode p{margin:0;color:var(--mute);font-size:15.5px}
+  .mode.on{border-color:var(--cyan)}
+  .mode.on h3{color:var(--cyan)}
+
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+  .split h3{margin:0 0 12px;font:600 20px/1.25 var(--display)}
+  .rows{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule2)}
+  .rows li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+  .rows b{font:600 15px/1.5 var(--display);color:var(--ink)}
+  .rows span{color:var(--mute)}
+
+  .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+  .feat div{padding:18px 0;border-top:1px solid var(--rule2)}
+  .feat h3{margin:0 0 6px;font:600 19px/1.25 var(--display)}
+  .feat p{margin:0;color:var(--mute);font-size:16px}
+
+  .plat{width:100%;border-collapse:collapse;font-size:15.5px}
+  .plat th,.plat td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--rule)}
+  .plat thead th{font:600 12px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border-top:1px solid var(--rule2)}
+  .plat tbody th{font:600 16px/1.4 var(--display);width:18%}
+  .plat td{color:var(--mute)}
+  .plat td.f{font:400 13.5px/1.6 var(--mono);color:var(--ink);width:30%}
+  .first{margin:22px 0 0;color:var(--mute)}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:76ch}
+
+  .r{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .hive{max-width:640px}
+    .lead,.split{grid-template-columns:minmax(0,1fr);gap:14px}
+    .split{gap:36px}
+    .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:32px 0 52px}
+    .hive .frame{overflow-x:auto}
+    .hive .frame > svg{min-width:520px}
+    .sub{font-size:17.5px}
+    section{padding:56px 0}
+    .modes,.feat{grid-template-columns:minmax(0,1fr)}
+    .rows li{grid-template-columns:minmax(0,1fr);gap:2px}
+    .plat thead{display:none}
+    .plat,.plat tbody,.plat tr,.plat th,.plat td{display:block;width:auto}
+    .plat tr{padding:12px 0;border-top:1px solid var(--rule)}
+    .plat th,.plat td{border:0;padding:2px 0}
+    .plat tbody th,.plat td.f{width:auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .dev,.ag{opacity:1}
+    .link{opacity:.85}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#title" aria-label="DSH Go, top of page"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><polygon points="11,1 21,6.5 21,17.5 11,23 1,17.5 1,6.5" fill="none" stroke="#47d3e5" stroke-width="2"/></svg><b>DSH Go</b><span>ccch1mneyyy</span></a>
+    <nav aria-label="Sections"><a class="opt" href="#hive">Hive</a><a class="opt" href="#reach">Local or remote</a><a href="#install">Install</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">A client for DeepSeek Harness</p>
+        <h1 id="title" class="r d1">DSH and your other agents, in one app.</h1>
+        <p class="sub r d2">Chat with DSH natively on your phone, or switch to Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Qwen Code, Goose, Pi and custom ACP agents in the same UI. Run DSH on the phone itself, or reach any machine over SSH.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#install">Download DSH Go</a>
+          <a class="btn ghost" href="#hive">Meet the hive</a>
+        </div>
+        <p class="fine r d4">A free, open-source community client. Android, iOS, HarmonyOS, Windows, macOS, Linux. AGPL-3.0.</p>
+      </div>
+      <figure class="hive r d2" aria-labelledby="hive-cap">
+        <div class="frame viewport">
+<svg viewBox="0 0 560 330" role="img" aria-label="Illustrative Agent Hive: a honeycomb map of four machines. Phone runs DSH and Pi. Windows PC runs Claude Code and Codex. Mac runs Antigravity and Gemini CLI. Linux runs OpenCode, Qwen Code and Goose. DSH, Codex and Qwen Code share one Split work room, linked as equals."><polygon class="cell" points="218.3,8 258.1,31 258.1,77 218.3,100 178.4,77 178.4,31"/><polygon class="cell" points="301.4,8 341.3,31 341.3,77 301.4,100 261.6,77 261.6,31"/><polygon class="cell" points="176.7,80 216.5,103 216.5,149 176.7,172 136.9,149 136.9,103"/><polygon class="cell" points="259.8,80 299.7,103 299.7,149 259.8,172 220,149 220,103"/><polygon class="cell" points="343,80 382.8,103 382.8,149 343,172 303.1,149 303.1,103"/><polygon class="cell" points="426.1,80 466,103 466,149 426.1,172 386.3,149 386.3,103"/><polygon class="cell" points="218.3,152 258.1,175 258.1,221 218.3,244 178.4,221 178.4,175"/><polygon class="cell" points="301.4,152 341.3,175 341.3,221 301.4,244 261.6,221 261.6,175"/><polygon class="cell" points="384.6,152 424.4,175 424.4,221 384.6,244 344.7,221 344.7,175"/><polygon class="cell" points="467.7,152 507.5,175 507.5,221 467.7,244 427.9,221 427.9,175"/><polygon class="cell" points="176.7,224 216.5,247 216.5,293 176.7,316 136.9,293 136.9,247"/><path class="link" d="M135.1 54 L509.3 126 L343 270 Z"/><g class="dev c1"><polygon points="52,8 91.8,31 91.8,77 52,100 12.2,77 12.2,31"/><text x="52" y="58" text-anchor="middle">PHONE</text></g><g class="ag room c2"><polygon points="135.1,8 175,31 175,77 135.1,100 95.3,77 95.3,31"/><text x="135.1" y="58.5" text-anchor="middle">DSH</text></g><g class="ag c3"><polygon points="384.6,8 424.4,31 424.4,77 384.6,100 344.7,77 344.7,31"/><text x="384.6" y="58.5" text-anchor="middle">Claude Code</text></g><g class="dev c4"><polygon points="467.7,8 507.5,31 507.5,77 467.7,100 427.9,77 427.9,31"/><text x="467.7" y="51" text-anchor="middle">WINDOWS</text><text x="467.7" y="65" text-anchor="middle">PC</text></g><g class="ag c5"><polygon points="93.6,80 133.4,103 133.4,149 93.6,172 53.7,149 53.7,103"/><text x="93.6" y="130.5" text-anchor="middle">Pi</text></g><g class="ag room c6"><polygon points="509.3,80 549.1,103 549.1,149 509.3,172 469.4,149 469.4,103"/><text x="509.3" y="130.5" text-anchor="middle">Codex</text></g><g class="dev c7"><polygon points="52,152 91.8,175 91.8,221 52,244 12.2,221 12.2,175"/><text x="52" y="202" text-anchor="middle">MAC</text></g><g class="ag c8"><polygon points="135.1,152 175,175 175,221 135.1,244 95.3,221 95.3,175"/><text x="135.1" y="202.5" text-anchor="middle">Antigravity</text></g><g class="ag c9"><polygon points="93.6,224 133.4,247 133.4,293 93.6,316 53.7,293 53.7,247"/><text x="93.6" y="274.5" text-anchor="middle">Gemini CLI</text></g><g class="ag c10"><polygon points="259.8,224 299.7,247 299.7,293 259.8,316 220,293 220,247"/><text x="259.8" y="274.5" text-anchor="middle">Goose</text></g><g class="ag room c11"><polygon points="343,224 382.8,247 382.8,293 343,316 303.1,293 303.1,247"/><text x="343" y="274.5" text-anchor="middle">Qwen Code</text></g><g class="ag c12"><polygon points="426.1,224 466,247 466,293 426.1,316 386.3,293 386.3,247"/><text x="426.1" y="274.5" text-anchor="middle">OpenCode</text></g><g class="dev c13"><polygon points="509.3,224 549.1,247 549.1,293 509.3,316 469.4,293 469.4,247"/><text x="509.3" y="274" text-anchor="middle">LINUX</text></g></svg>
+          <p class="legend"><span><svg class="lg" viewBox="0 0 14 16" aria-hidden="true"><polygon points="7,1 13,4.5 13,11.5 7,15 1,11.5 1,4.5" fill="none" stroke="#47d3e5" stroke-width="1.8"/></svg>in a Split work room</span><span><svg class="lg" viewBox="0 0 14 16" aria-hidden="true"><polygon points="7,1 13,4.5 13,11.5 7,15 1,11.5 1,4.5" fill="none" stroke="#5a6878" stroke-width="1.2" stroke-dasharray="2 2"/></svg>machine</span></p>
+        </div>
+        <figcaption id="hive-cap">An illustrative Agent Hive: nine of the agents the README names, spread across four machines on one honeycomb map. The three in cyan share a room and link as equals. There is no fixed boss.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="hive" aria-labelledby="hive-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="hive-h">Agent Hive: every agent on equal footing.</h2>
+        <p class="lede">Put the agents on your phone, Windows PC, Mac and Linux servers onto one honeycomb map. Start a room, choose how it works, and keep one queue for the commands waiting on you.</p>
+      </div>
+      <div class="modes">
+        <div class="mode on"><h3>Split work</h3><p>The room divides one task on a shared task board.</p></div>
+        <div class="mode"><h3>Think independently</h3><p>Everyone takes the problem on their own.</p></div>
+        <div class="mode"><h3>Per-seat permissions</h3><p>Each seat in a room gets its own permissions.</p></div>
+        <div class="mode"><h3>One queue</h3><p>Commands waiting on you collect in a single queue.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reach" aria-labelledby="reach-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="reach-h">On the phone, or on any machine you can reach.</h2>
+        <p class="lede">Enter an API key once under Model Channels to share it across compatible agents. Model requests go straight to the provider you configure.</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>Local</h3>
+          <ul class="rows">
+            <li><b>Android</b><span>Bundles DSH 0.3.0-rc.2 on Ubuntu.</span></li>
+            <li><b>iOS</b><span>NodeMobile, with optional Alpine Linux.</span></li>
+            <li><b>HarmonyOS</b><span>Node, with optional Linux.</span></li>
+            <li><b>Desktop</b><span>Bundled Node 22 and an encrypted LAN gateway on Windows, macOS and Linux.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Remote</h3>
+          <ul class="rows">
+            <li><b>SSH</b><span>Connect to a computer even if DSH is not installed on it.</span></li>
+            <li><b>DSH Remote</b><span>Switch to DSHarness Remote at any time.</span></li>
+            <li><b>LAN gateway</b><span>Scan a QR code from your phone to pair with the desktop app.</span></li>
+            <li><b>Phone control</b><span>Optional on-device automation. Passwords and payments stay blocked by default.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside" aria-labelledby="inside-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="inside-h">What else is inside.</h2>
+        <p class="lede">Don't need some of it? Simple mode hides Companion Room, Tavern, Pets, Whale Island or Community without deleting any data.</p>
+      </div>
+      <div class="feat">
+        <div><h3>Native chat</h3><p>Steer or queue messages mid-run, flip between the native UI and the official Web UI on one session, and use voice input or live calls.</p></div>
+        <div><h3>Plugins and MCP</h3><p>A built-in Plugin Market, connectors for Feishu, WeCom, DingTalk, Notion and Linear, and MCP server management that imports from Codex and Claude Code.</p></div>
+        <div><h3>Sharing</h3><p>Share cards and end-to-end encrypted web replays of a run.</p></div>
+        <div><h3>Six languages</h3><p>Native UI in English, Simplified Chinese, Japanese, Russian, Korean and Spanish.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="install-h">Install on whatever you carry.</h2>
+        <p class="lede">Downloads are on GitHub Releases and go.chimneys.ai. Build from source if you prefer.</p>
+      </div>
+      <table class="plat">
+        <thead><tr><th scope="col">Platform</th><th scope="col">Package</th><th scope="col">Note</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Android 8.0+</th><td class="f">arm64 APK</td><td>Updates in the app.</td></tr>
+          <tr><th scope="row">iOS 15.0+</th><td class="f">unsigned IPA</td><td>Self-sign, or build from source.</td></tr>
+          <tr><th scope="row">HarmonyOS 7.0</th><td class="f">unsigned HAP</td><td>Sideload; API 26 or later.</td></tr>
+          <tr><th scope="row">Windows x64</th><td class="f">installer or zip</td><td>Includes Node 22 and the VC++ runtime.</td></tr>
+          <tr><th scope="row">macOS 13+</th><td class="f">dmg, Apple silicon or Intel</td><td>Not notarized: choose Open Anyway after the first launch is blocked.</td></tr>
+          <tr><th scope="row">Linux x64</th><td class="f">AppImage or tar.gz</td><td>Single-file runnable, with Node 22 bundled.</td></tr>
+        </tbody>
+      </table>
+      <p class="first">On first launch, choose This phone, Remote host, or Tavern only. Remote-only and Tavern-only setups skip the local runtime.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Agents, Hive modes, runtimes, features and install notes from the DSH Go README, read December 25, 2026. The hive arrangement is illustrative. DSH Go is a community client built on DeepSeek Harness, not an official product. AGPL-3.0.</p>
+    <p><a href="https://github.com/ccch1mneyyy/dsh-Go">github.com/ccch1mneyyy/dsh-Go</a></p>
+  </div>
+</footer>
+</body>
+</html>

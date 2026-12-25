@@ -1,9 +1,10 @@
 ﻿# Style — ledger
 
-9 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+10 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-25](../days/2026-12-25/) | [Thysrael/Horizon](https://github.com/Thysrael/Horizon) | cutoff-cobalt | Post an illustrative day of intake as a ledger page sorted by score, and rule a cobalt double line at the README's 7.0 threshold so everything below it reads as struck off | A ruled line at 7.0 says "curation" more plainly than any adjective about relevance | [png](../days/2026-12-25/01-horizon.png) |
 | [2026-12-17](../days/2026-12-17/) | [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) | delta-green | Lead with the eval as a two-column ledger, without the skill and with it, so the case for skills is the gap between the columns rather than an adjective | Printing the without-skill column turns a pass rate into a reason to install | [png](../days/2026-12-17/01-gemini-skills.png) |
 | [2026-10-12](../days/2026-10-12/) | [boykopovar/AnyPS5](https://github.com/boykopovar/AnyPS5) | close-green | Read the same progress file on two days and set it as a ledger, with the growing denominator on its own row beside the headline percentage | Two dated columns tell a truer story than one percentage, because the libraries that slipped did so when more of them was found | [png](../days/2026-10-12/01-anyps5.png) |
 | [2026-10-05](../days/2026-10-05/) | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | fork-oxblood | Print the fork register of the port as the hero, so its divergences from upstream read as a ledger rather than a changelog | A register beats a changelog for a port, because the reader sees what was changed on purpose, with a reason, before anything else | [png](../days/2026-10-05/02-pstack.png) |
