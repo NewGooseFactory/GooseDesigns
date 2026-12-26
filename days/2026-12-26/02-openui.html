@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenUI: half the tokens (concept)</title>
+<meta name="description" content="Concept landing page for OpenUI, the open standard for generative UI, built around OpenUI Lang, a compact streaming-first language for model-generated UI.">
+<style>
+  :root{
+    --paper:#f2efe9;--sheet:#fbfaf7;--ink:#121212;--mute:#44413c;--faint:#5c5852;--rule:rgba(18,18,18,.14);
+    --green:#0b8a4c;--green-ink:#07703c;--g1:#8e8a82;--g2:#c4bfb6;
+    --disp:"Franklin Gothic","Franklin Gothic Demi Cond","Arial Narrow",sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(var(--ink),var(--ink)) bottom/100% 2px no-repeat content-box}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:600 condensed 24px/1 var(--disp);letter-spacing:.01em}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:26px 0 64px}
+  .kick{margin:0 0 6px;font:400 14px/1.3 var(--mono);color:var(--faint)}
+  h1{margin:0;font:600 condensed clamp(96px,13.2vw,176px)/.86 var(--disp);letter-spacing:-.02em}
+  h1 span{color:var(--green)}
+  .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;margin-top:30px;padding-top:24px;border-top:2px solid var(--ink);align-items:start}
+  .sub{margin:0;max-width:30em;font-size:18.5px;line-height:1.55;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:2px solid var(--ink);font:600 condensed 20px/1 var(--disp);letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#2b2b2b}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint)}
+
+  .bench{margin:0}
+  .bench header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+  .bench header b{font:600 condensed 20px/1.1 var(--disp);letter-spacing:.02em}
+  .key{display:flex;gap:14px;font:400 12px/1.3 var(--mono);color:var(--mute)}
+  .key i{display:inline-block;width:12px;height:6px;margin-right:6px;vertical-align:2px}
+  .chart{margin:0;padding:0;list-style:none}
+  .chart li{display:grid;grid-template-columns:136px minmax(0,1fr) 112px;gap:14px;align-items:center;height:34px;border-top:1px solid var(--rule)}
+  .sn{font:400 12.5px/1 var(--mono);color:var(--mute);white-space:nowrap}
+  .bars{display:grid;gap:2px}
+  .bars i{display:block;height:5px;transform-origin:left center;animation:grow 640ms var(--ease) both}
+  .bars .v{background:var(--g1)}.bars .c{background:var(--g2)}.bars .o{background:var(--green);height:7px}
+  .b1 i{animation-delay:200ms}.b2 i{animation-delay:250ms}.b3 i{animation-delay:300ms}.b4 i{animation-delay:350ms}.b5 i{animation-delay:400ms}.b6 i{animation-delay:450ms}.b7 i{animation-delay:500ms}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+  .val{text-align:right;font:400 13px/1 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .val b{font-weight:600;color:var(--ink)}
+  .val em{font-style:normal;margin-left:6px}
+  .chart li.hi .sn,.chart li.hi .val em{color:var(--green-ink)}
+  .total{display:grid;grid-template-columns:136px minmax(0,1fr) 112px;gap:14px;align-items:baseline;padding-top:12px;border-top:2px solid var(--ink)}
+  .total span{font:400 12.5px/1 var(--mono);color:var(--mute)}
+  .total p{margin:0;font:400 15px/1.3 var(--sans);color:var(--mute)}
+  .total p b{font:600 condensed 34px/1 var(--disp);color:var(--green);margin-right:6px}
+  .total .val{font-size:13px}
+  .bench figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--faint)}
+
+  section{padding:80px 0;border-top:2px solid var(--ink)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:end;margin-bottom:40px}
+  h2{margin:0;font:600 condensed clamp(40px,4.6vw,60px)/.98 var(--disp);letter-spacing:-.01em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+  .steps li{padding:18px 18px 4px 0}
+  .steps li + li{padding-left:18px;border-left:1px solid var(--rule)}
+  .steps b{display:block;font:600 condensed 64px/.9 var(--disp);color:var(--green)}
+  .steps p{margin:12px 0 0;font-size:15.5px;color:var(--mute)}
+
+  .full{width:100%;border-collapse:collapse;font-size:15px;background:var(--sheet);border:1px solid var(--rule)}
+  .full th,.full td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+  .full thead th{font:400 12px/1.3 var(--mono);color:var(--faint);border-bottom:2px solid var(--ink);vertical-align:bottom}
+  .full tbody th,.full thead th:first-child{text-align:left;font:400 13.5px/1.3 var(--mono);color:var(--ink)}
+  .full td{font-family:var(--mono);color:var(--mute)}
+  .full td.o{color:var(--green-ink);font-weight:600}
+  .full tfoot td,.full tfoot th{font-weight:600;color:var(--ink);border-bottom:0;border-top:2px solid var(--ink)}
+  .full tfoot td.o{color:var(--green-ink)}
+  .after{margin:20px 0 0;max-width:62em;color:var(--mute)}
+  .table-scroll{overflow-x:auto}
+  .full{min-width:640px}
+
+  .surf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+  .surf h3{margin:0 0 12px;font:600 condensed 26px/1.1 var(--disp)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{padding:4px 12px;border:1px solid var(--ink);font-size:15px}
+  .chips small{display:block;font-size:12.5px;color:var(--faint)}
+
+  .irow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .irows{border-top:1px solid var(--ink)}
+  .irow h3{margin:0;font:600 condensed 22px/1.2 var(--disp)}
+  .irow pre{margin:0;padding:10px 14px;background:var(--sheet);border:1px solid var(--rule);font-size:14px;line-height:1.7;overflow-x:auto}
+
+  footer{border-top:2px solid var(--ink);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:76ch}
+
+  .r{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .row,.lead,.surf{grid-template-columns:minmax(0,1fr);gap:24px}
+    .steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+    .steps li:nth-child(4){padding-left:0;border-left:0}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:20px 0 52px}
+    h1{font-size:clamp(64px,19vw,96px)}
+    .chart li,.total{grid-template-columns:96px minmax(0,1fr) 88px;gap:8px}
+    .sn{font-size:11px;overflow:hidden;text-overflow:ellipsis}
+    .val em{display:none}
+    .key{flex-wrap:wrap;gap:8px}
+    .bench header{flex-direction:column;gap:6px}
+    section{padding:56px 0}
+    .steps{grid-template-columns:minmax(0,1fr)}
+    .steps li,.steps li + li{padding:14px 0 4px;border-left:0;border-top:1px solid var(--rule)}
+    .irow{grid-template-columns:minmax(0,1fr);gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#title" aria-label="OpenUI, top of page"><b>OpenUI</b><span>thesysdev</span></a>
+    <nav aria-label="Sections"><a class="opt" href="#how">How it works</a><a class="opt" href="#bench">Benchmark</a><a href="#start">Start</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title" style="border-top:0">
+    <div class="wrap">
+      <p class="kick r">OpenUI, the open standard for generative UI</p>
+      <h1 id="title" class="r d1">Half the <span>tokens</span>.</h1>
+      <div class="row">
+        <div>
+          <p class="sub r d2">OpenUI Lang is a compact, streaming-first language for model-generated UI. Your component library defines what the model can generate, and the renderer draws it as tokens arrive, in React, Vue, Svelte, Angular, SwiftUI or Jetpack Compose.</p>
+          <div class="cta r d3">
+            <a class="btn primary" href="#start">Create an app</a>
+            <a class="btn ghost" href="#bench">Read the benchmark</a>
+          </div>
+          <p class="fine r d4">Up to 67% fewer tokens than JSON, by the README's own benchmark. MIT.</p>
+        </div>
+        <figure class="bench r d2" aria-labelledby="bench-cap">
+          <header><b>Tokens per scenario</b><span class="key" aria-hidden="true"><span><i style="background:var(--g1)"></i>JSON-Render</span><span><i style="background:var(--g2)"></i>C1 JSON</span><span><i style="background:var(--green)"></i>OpenUI Lang</span></span></header>
+          <ol class="chart"><li class="b1"><span class="sn">simple-table</span><span class="bars"><i class="v" style="width:13.67%"></i><i class="c" style="width:14.35%"></i><i class="o" style="width:5.95%"></i></span><span class="val"><b>148</b> <em>&minus;56.5%</em></span></li><li class="b2"><span class="sn">chart-with-data</span><span class="bars"><i class="v" style="width:20.91%"></i><i class="c" style="width:20.75%"></i><i class="o" style="width:9.29%"></i></span><span class="val"><b>231</b> <em>&minus;55.6%</em></span></li><li class="b3 hi"><span class="sn">contact-form</span><span class="bars"><i class="v" style="width:35.91%"></i><i class="c" style="width:34.14%"></i><i class="o" style="width:11.82%"></i></span><span class="val"><b>294</b> <em>&minus;67.1%</em></span></li><li class="b4"><span class="sn">dashboard</span><span class="bars"><i class="v" style="width:90.35%"></i><i class="c" style="width:90.91%"></i><i class="o" style="width:49.3%"></i></span><span class="val"><b>1,226</b> <em>&minus;45.4%</em></span></li><li class="b5"><span class="sn">pricing-page</span><span class="bars"><i class="v" style="width:100%"></i><i class="c" style="width:95.66%"></i><i class="o" style="width:48.05%"></i></span><span class="val"><b>1,195</b> <em>&minus;52.0%</em></span></li><li class="b6"><span class="sn">settings-panel</span><span class="bars"><i class="v" style="width:50.02%"></i><i class="c" style="width:48.45%"></i><i class="o" style="width:21.71%"></i></span><span class="val"><b>540</b> <em>&minus;56.6%</em></span></li><li class="b7"><span class="sn">e-commerce-product</span><span class="bars"><i class="v" style="width:98.47%"></i><i class="c" style="width:95.74%"></i><i class="o" style="width:46.88%"></i></span><span class="val"><b>1,166</b> <em>&minus;52.4%</em></span></li></ol>
+          <div class="total"><span>total</span><p><b>4,800</b>tokens, against 10,180 and 9,948</p><span class="val">&minus;52.8%</span></div>
+          <figcaption id="bench-cap">The README's seven scenarios, measured with tiktoken's GPT-5 encoder. Bars share one scale; the right column is OpenUI Lang's count and its saving against JSON-Render.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="how-h">Your components define what the model can generate.</h2>
+        <p class="lede">Instead of treating model output as only text, OpenUI generates the prompt from the components you allow, then renders structured UI while the model streams.</p>
+      </div>
+      <ol class="steps">
+        <li><b>1</b><p>Define or reuse a component library.</p></li>
+        <li><b>2</b><p>Generate a system prompt from that library.</p></li>
+        <li><b>3</b><p>Send that prompt to your model.</p></li>
+        <li><b>4</b><p>Stream OpenUI Lang output back to the client.</p></li>
+        <li><b>5</b><p>Render the output progressively with Renderer.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="bench" aria-labelledby="bench-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="bench-h">The whole table, not just the best row.</h2>
+        <p class="lede">OpenUI Lang against two JSON-based streaming formats across seven UI scenarios. Methodology and reproduction steps live in the repository's benchmarks folder.</p>
+      </div>
+      <div class="table-scroll">
+      <table class="full">
+        <thead><tr><th scope="col">Scenario</th><th scope="col">Vercel JSON-Render</th><th scope="col">Thesys C1 JSON</th><th scope="col">OpenUI Lang</th><th scope="col">vs Vercel</th><th scope="col">vs C1</th></tr></thead>
+        <tbody><tr><th scope="row">simple-table</th><td>340</td><td>357</td><td class="o">148</td><td>&minus;56.5%</td><td>&minus;58.5%</td></tr><tr><th scope="row">chart-with-data</th><td>520</td><td>516</td><td class="o">231</td><td>&minus;55.6%</td><td>&minus;55.2%</td></tr><tr><th scope="row">contact-form</th><td>893</td><td>849</td><td class="o">294</td><td>&minus;67.1%</td><td>&minus;65.4%</td></tr><tr><th scope="row">dashboard</th><td>2,247</td><td>2,261</td><td class="o">1,226</td><td>&minus;45.4%</td><td>&minus;45.8%</td></tr><tr><th scope="row">pricing-page</th><td>2,487</td><td>2,379</td><td class="o">1,195</td><td>&minus;52.0%</td><td>&minus;49.8%</td></tr><tr><th scope="row">settings-panel</th><td>1,244</td><td>1,205</td><td class="o">540</td><td>&minus;56.6%</td><td>&minus;55.2%</td></tr><tr><th scope="row">e-commerce-product</th><td>2,449</td><td>2,381</td><td class="o">1,166</td><td>&minus;52.4%</td><td>&minus;51.0%</td></tr></tbody>
+        <tfoot><tr><th scope="row">Total</th><td>10,180</td><td>9,948</td><td class="o">4,800</td><td>&minus;52.8%</td><td>&minus;51.7%</td></tr></tfoot>
+      </table>
+      </div>
+      <p class="after">At 60 tokens a second, the README's comparison puts OpenUI at 4.9 seconds, against 14.2 for json-render and A2UI.</p>
+    </div>
+  </section>
+
+  <section id="surfaces" aria-labelledby="surf-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="surf-h">The same output, wherever the answer lands.</h2>
+        <p class="lede">A framework-agnostic core powers first-party runtimes, and the channels package compiles the same output into native, interactive chat messages.</p>
+      </div>
+      <div class="surf">
+        <div><h3>Runtimes</h3><div class="chips"><span>React</span><span>Vue</span><span>Svelte</span><span>Angular</span><span>SwiftUI</span><span>Jetpack Compose</span></div></div>
+        <div><h3>Chat platforms</h3><div class="chips"><span>Slack<small>Block Kit</small></span><span>Microsoft Teams<small>Adaptive Cards</small></span><span>Discord<small>Components V2</small></span><span>Telegram<small>rich messages</small></span><span>WhatsApp<small>interactive messages</small></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="start-h">Start with a working app.</h2>
+        <p class="lede">The scaffolded app is an end-to-end starting point, with streaming, built-in UI and OpenUI Lang support.</p>
+      </div>
+      <div class="irows">
+        <div class="irow"><h3>Create an app</h3><pre class="table-scroll">npx @openuidev/cli@latest create --name genui-chat-app</pre></div>
+        <div class="irow"><h3>Add to React</h3><pre class="table-scroll">npm install @openuidev/react-lang @openuidev/react-ui</pre></div>
+        <div class="irow"><h3>Teach your agent</h3><pre class="table-scroll">npx skills add thesysdev/skills --skill openui</pre></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Benchmark figures, latency comparison, pipeline, runtimes and commands from the OpenUI README, read December 26, 2026; bar lengths are drawn from the benchmark table. MIT.</p>
+    <p><a href="https://github.com/thesysdev/openui">github.com/thesysdev/openui</a></p>
+  </div>
+</footer>
+</body>
+</html>

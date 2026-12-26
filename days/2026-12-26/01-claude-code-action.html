@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Action: Claude Code in your PRs and issues (concept)</title>
+<meta name="description" content="Concept landing page for Claude Code Action, a general-purpose GitHub Action that answers questions and implements code changes in pull requests and issues.">
+<style>
+  :root{
+    --bg:#141210;--pnl:#1c1916;--edge:#2c2822;--ink:#efe9df;--mute:#bab09f;--faint:#9a907f;--rule:rgba(239,233,223,.12);
+    --hot:#e2795a;--hot-ink:#1d0d07;
+    --head:"Verdana Pro",Verdana,"Segoe UI",sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:600 condensed 19px/1 var(--head);letter-spacing:.01em}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:40px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:56px;align-items:center}
+  .kick{margin:0 0 16px;font:400 14px/1.3 var(--mono);color:var(--faint)}
+  h1{margin:0;font:600 condensed clamp(38px,3.7vw,48px)/1.06 var(--head);letter-spacing:-.015em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:30em;font-size:18.5px;line-height:1.55;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:6px;border:1px solid rgba(239,233,223,.32);font:600 condensed 16px/1 var(--head);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .btn.primary:hover{background:#fff}
+  .btn.ghost:hover{border-color:var(--ink)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint)}
+
+  .bay{margin:0}
+  .bay svg{display:block;width:100%;height:auto}
+  .pnl{fill:var(--pnl);stroke:var(--edge);stroke-width:1.5}
+  .screw{fill:#0f0d0b;stroke:#3a342d}
+  .hd{font:600 condensed 13px var(--head);letter-spacing:.16em;fill:var(--ink)}
+  .hd.dim{fill:var(--faint)}
+  .sep{stroke:var(--rule);stroke-width:1}
+  .col{font:600 condensed 11px var(--head);letter-spacing:.2em;fill:var(--faint)}
+  .lb{font:600 condensed 11px var(--head);letter-spacing:.06em;fill:var(--mute)}
+  .jack circle{fill:#0d0c0a;stroke:#3d362e;stroke-width:1.5}
+  .jack circle.in{fill:#2c2822;stroke:none}
+  .jack.on circle{stroke:var(--hot)}
+  .jack.on circle.in{fill:var(--hot)}
+  .cable{fill:none;stroke:#4a433a;stroke-width:2.5;stroke-linecap:round}
+  .cable.hot{stroke:var(--hot);stroke-width:3.5;stroke-dasharray:1;stroke-dashoffset:1;animation:run 520ms var(--ease) both}
+  .c1{animation-delay:420ms}.c2{animation-delay:820ms}
+  @keyframes run{to{stroke-dashoffset:0}}
+  .mod{fill:#25211c;stroke:#4a433a;stroke-width:1.5}
+  .led{fill:var(--hot);animation:blink 900ms ease-in-out 940ms 2 both}
+  @keyframes blink{50%{opacity:.25}}
+  .mt{font:600 condensed 15px var(--head);letter-spacing:.14em;fill:var(--ink)}
+  .ms{font:400 11.5px var(--mono);fill:var(--faint)}
+
+  .thread{margin-top:14px;border:1px solid var(--edge);border-radius:10px;background:#181512;padding:14px 16px}
+  .thread .who{display:flex;justify-content:space-between;gap:12px;font:400 12.5px/1.3 var(--mono);color:var(--faint);margin-bottom:6px}
+  .thread .ask{margin:0 0 12px;font-size:15px}
+  .thread .ask b{color:var(--hot);font-weight:600}
+  .thread ul{margin:0;padding:10px 0 0;list-style:none;border-top:1px dashed var(--edge);font:400 13.5px/1.9 var(--mono);color:var(--mute)}
+  .thread li i{display:inline-block;width:14px;height:14px;margin-right:10px;vertical-align:-2px;border:1px solid #5a5248;border-radius:3px;font-style:normal}
+  .thread li.done i{background:var(--hot);border-color:var(--hot);box-shadow:inset 0 0 0 3px #181512}
+  .bay figcaption{margin-top:12px;font-size:14px;line-height:1.55;color:var(--faint);max-width:62ch}
+
+  section{padding:80px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:40px}
+  h2{margin:0;font:600 condensed clamp(30px,3.1vw,40px)/1.1 var(--head);letter-spacing:-.01em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--edge)}
+  .feat{padding:20px 22px 22px 0;border-bottom:1px solid var(--rule)}
+  .feat:not(:nth-child(4n+1)){padding-left:22px;border-left:1px solid var(--rule)}
+  .feat h3{margin:0 0 6px;font:600 condensed 17px/1.3 var(--head)}
+  .feat p{margin:0;font-size:15px;color:var(--mute)}
+
+  .prov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .prov div{border:1px solid var(--edge);border-radius:8px;padding:16px 18px;background:#181512}
+  .prov b{display:block;font:600 condensed 16px/1.3 var(--head)}
+  .prov span{font-size:14.5px;color:var(--mute)}
+  .note{margin:20px 0 0;color:var(--mute)}
+
+  .sols{margin:0;padding:0;list-style:none;columns:3;column-gap:40px}
+  .sols li{break-inside:avoid;padding:12px 0;border-top:1px solid var(--rule)}
+  .sols b{display:block;font:600 condensed 16px/1.3 var(--head)}
+  .sols span{font-size:14.5px;color:var(--mute)}
+
+  .irow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .irows{border-top:1px solid var(--edge)}
+  .irow h3{margin:0;font:600 condensed 17px/1.3 var(--head)}
+  .irow pre{margin:0;padding:10px 14px;border-radius:6px;background:#181512;border:1px solid var(--edge);font-size:14px;line-height:1.7;overflow-x:auto}
+  .irow p{margin:0;color:var(--mute);font-size:15.5px}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:76ch}
+
+  .r{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .bay{max-width:600px}
+    .lead{grid-template-columns:minmax(0,1fr);gap:14px}
+    .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .feat:not(:nth-child(4n+1)){padding-left:0;border-left:0}
+    .feat:nth-child(even){padding-left:22px;border-left:1px solid var(--rule)}
+    .prov{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sols{columns:2}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:17.5px}
+    section{padding:56px 0}
+    .feats{grid-template-columns:minmax(0,1fr)}
+    .feat:nth-child(even){padding-left:0;border-left:0}
+    .prov{grid-template-columns:minmax(0,1fr)}
+    .sols{columns:1}
+    .irow{grid-template-columns:minmax(0,1fr);gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .cable.hot{stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#title" aria-label="Claude Code Action, top of page"><b>Claude Code Action</b><span>anthropics</span></a>
+    <nav aria-label="Sections"><a class="opt" href="#features">Features</a><a class="opt" href="#solutions">Solutions</a><a href="#start">Quickstart</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">anthropics/claude-code-action</p>
+        <h1 id="title" class="r d1">Claude Code, in your PRs and issues.</h1>
+        <p class="sub r d2">A general-purpose GitHub Action that answers questions and implements code changes. It works out when to act from the workflow itself: an @claude mention, an issue assignment, or an explicit prompt.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#start">Install the GitHub app</a>
+          <a class="btn ghost" href="#solutions">See the solutions</a>
+        </div>
+        <p class="fine r d4">Runs entirely on your own GitHub runner. MIT.</p>
+      </div>
+      <figure class="bay r d2" aria-labelledby="bay-cap">
+<svg viewBox="0 0 600 340" role="img" aria-label="A patch panel. Three inputs, an @claude mention, an issue assignment and a prompt input, cable into a mode-detect module, which cables out to answer, review, implement and JSON outputs. The highlighted cable runs from the @claude mention to review."><rect class="pnl" x="1" y="1" width="598" height="338" rx="10"/><circle class="screw" cx="16" cy="16" r="4"/><circle class="screw" cx="584" cy="16" r="4"/><circle class="screw" cx="16" cy="324" r="4"/><circle class="screw" cx="584" cy="324" r="4"/><text class="hd" x="34" y="40">CLAUDE CODE ACTION</text><text class="hd dim" x="566" y="40" text-anchor="end">v1</text><path class="sep" d="M34 54H566"/><text class="col" x="70" y="72" text-anchor="middle">IN</text><text class="col" x="530" y="72" text-anchor="middle">OUT</text><path class="cable" d="M81 186 C150 216 180 205 242 175"/><path class="cable" d="M81 254 C150 284 180 230 242 200"/><path class="cable" d="M358 150 C420 180 450 144 519 114"/><path class="cable" d="M358 200 C420 230 450 260 519 230"/><path class="cable" d="M358 225 C420 255 450 318 519 288"/><path class="cable hot c1" d="M81 118 C150 148 180 180 242 150" pathLength="1"/><path class="cable hot c2" d="M358 175 C420 205 450 202 519 172" pathLength="1"/><text class="lb" x="70" y="98" text-anchor="middle">@CLAUDE MENTION</text><g class="jack on"><circle cx="70" cy="118" r="11"/><circle class="in" cx="70" cy="118" r="4"/></g><text class="lb" x="70" y="166" text-anchor="middle">ISSUE ASSIGNED</text><g class="jack "><circle cx="70" cy="186" r="11"/><circle class="in" cx="70" cy="186" r="4"/></g><text class="lb" x="70" y="234" text-anchor="middle">PROMPT INPUT</text><g class="jack "><circle cx="70" cy="254" r="11"/><circle class="in" cx="70" cy="254" r="4"/></g><text class="lb" x="530" y="94" text-anchor="middle">ANSWER</text><g class="jack "><circle cx="530" cy="114" r="11"/><circle class="in" cx="530" cy="114" r="4"/></g><text class="lb" x="530" y="152" text-anchor="middle">REVIEW</text><g class="jack on"><circle cx="530" cy="172" r="11"/><circle class="in" cx="530" cy="172" r="4"/></g><text class="lb" x="530" y="210" text-anchor="middle">IMPLEMENT</text><g class="jack "><circle cx="530" cy="230" r="11"/><circle class="in" cx="530" cy="230" r="4"/></g><text class="lb" x="530" y="268" text-anchor="middle">JSON OUTPUTS</text><g class="jack "><circle cx="530" cy="288" r="11"/><circle class="in" cx="530" cy="288" r="4"/></g><rect class="mod" x="236" y="120" width="128" height="136" rx="8"/><circle class="led" cx="346" cy="138" r="5"/><text class="mt" x="300" y="182" text-anchor="middle">MODE</text><text class="mt" x="300" y="202" text-anchor="middle">DETECT</text><text class="ms" x="300" y="232" text-anchor="middle">no config needed</text></svg>
+        <div class="thread" aria-label="Illustrative pull request thread">
+          <div class="who"><span>pull request comment</span><span>illustrative</span></div>
+          <p class="ask"><b>@claude</b> can you review this before I merge?</p>
+          <ul>
+            <li class="done"><i aria-hidden="true"></i>Read the diff</li>
+            <li class="done"><i aria-hidden="true"></i>Check the changed tests</li>
+            <li><i aria-hidden="true"></i>Post review comments</li>
+          </ul>
+        </div>
+        <figcaption id="bay-cap">The README's three ways in, patched to what the action can do. The lit cable is one illustrative route, a mention that asks for a review; the checklist is the progress tracking that updates as Claude works.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="features-h">One action, wired to every jack.</h2>
+        <p class="lede">Mode detection picks the right way to run from the workflow context, with no configuration needed. Configuration that you do write goes through two unified inputs, <code>prompt</code> and <code>claude_args</code>.</p>
+      </div>
+      <div class="feats">
+        <div class="feat"><h3>Answers</h3><p>Questions about code, architecture and programming.</p></div>
+        <div class="feat"><h3>Code review</h3><p>Analyzes PR changes and suggests improvements.</p></div>
+        <div class="feat"><h3>Implementation</h3><p>Simple fixes, refactoring, and even new features.</p></div>
+        <div class="feat"><h3>Comments and reviews</h3><p>Works inside GitHub comments and PR reviews.</p></div>
+        <div class="feat"><h3>Tool access</h3><p>GitHub APIs and file operations, with more tools by configuration.</p></div>
+        <div class="feat"><h3>Progress tracking</h3><p>Checkboxes that update as Claude completes tasks.</p></div>
+        <div class="feat"><h3>Structured outputs</h3><p>Validated JSON that becomes GitHub Action outputs.</p></div>
+        <div class="feat"><h3>Your infrastructure</h3><p>Executes on your runner; API calls go to your provider.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="providers" aria-labelledby="prov-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="prov-h">Your runner, your provider.</h2>
+        <p class="lede">Authenticate the way your organization already does.</p>
+      </div>
+      <div class="prov">
+        <div><b>Anthropic API</b><span>An API key or workload identity federation</span></div>
+        <div><b>Amazon Bedrock</b><span>Set up through the cloud providers guide</span></div>
+        <div><b>Google Vertex AI</b><span>Set up through the cloud providers guide</span></div>
+        <div><b>Microsoft Foundry</b><span>Set up through the cloud providers guide</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solutions" aria-labelledby="sol-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="sol-h">Nine patterns, ready to copy.</h2>
+        <p class="lede">The Solutions Guide pairs each pattern with a complete working example, its configuration and the outcome to expect.</p>
+      </div>
+      <ul class="sols">
+        <li><b>Automatic PR code review</b><span>Full review automation</span></li>
+        <li><b>Path-specific reviews</b><span>Trigger on critical file changes</span></li>
+        <li><b>External contributor reviews</b><span>Special handling for new contributors</span></li>
+        <li><b>Custom review checklists</b><span>Enforce team standards</span></li>
+        <li><b>Scheduled maintenance</b><span>Automated repository health checks</span></li>
+        <li><b>Issue triage and labeling</b><span>Automatic categorization</span></li>
+        <li><b>Documentation sync</b><span>Keep docs updated with code changes</span></li>
+        <li><b>Security-focused reviews</b><span>OWASP-aligned security analysis</span></li>
+        <li><b>DIY progress tracking</b><span>Tracking comments in automation mode</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="start-h">Set it up from your terminal.</h2>
+        <p class="lede">The quickstart guides you through the GitHub app and the secrets it needs. Coming from v0.x, the migration guide covers the move to v1.0.</p>
+      </div>
+      <div class="irows">
+        <div class="irow"><h3>Open Claude Code</h3><pre class="table-scroll">claude</pre></div>
+        <div class="irow"><h3>Install the app</h3><pre class="table-scroll">/install-github-app</pre></div>
+        <div class="irow"><h3>Before you start</h3><p>You must be a repository admin. This quickstart is for direct Anthropic API users; Bedrock, Vertex AI and Foundry have their own setup guide.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Activation contexts, features, providers, solutions and quickstart from the Claude Code Action README, read December 26, 2026. The lit route and the pull request thread are illustrative. MIT.</p>
+    <p><a href="https://github.com/anthropics/claude-code-action">github.com/anthropics/claude-code-action</a></p>
+  </div>
+</footer>
+</body>
+</html>

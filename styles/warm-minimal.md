@@ -1,9 +1,10 @@
 ﻿# Style — warm-minimal
 
-23 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+24 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-26](../days/2026-12-26/) | [meta/astryx](https://github.com/meta/astryx) | guide-rose | Give the agent its own column next to the person's, each listing where that reader picks up the same reference, from the docs site to the guide init saves and the MCP server for tools that can't run commands | Pointing at AGENTS.md and an MCP command makes "agent ready" something you can check | [png](../days/2026-12-26/03-astryx.png) |
 | [2026-12-18](../days/2026-12-18/) | [fastrepl/anarlog](https://github.com/fastrepl/anarlog) | local-ochre | Tag each part of an illustrative meeting note with where it ran, so the README's "what runs where" table becomes the margin of the note itself | Provenance in the margin answers the privacy question while the reader is looking at the note | [png](../days/2026-12-18/03-anarlog.png) |
 | [2026-10-16](../days/2026-10-16/) | [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search) | upstream-coral | Replace the fork button with the README's two doors, a private repository for your own search and a fork only to contribute, then show the author's own results | Putting the privacy advice where the fork button usually sits turns a footnote into the first decision | [png](../days/2026-10-16/03-ai-job-search.png) |
 | [2026-10-09](../days/2026-10-09/) | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | honey | Open one real skill file on the hero and highlight its guardrail sentences, so customizing a plugin reads as editing a document | Highlighted guardrail sentences make the case that a team can review an agent's policy the way it reviews a doc | [png](../days/2026-10-09/03-knowledge-work-plugins.png) |

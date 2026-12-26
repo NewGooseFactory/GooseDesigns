@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astryx: for people and the agents beside them (concept)</title>
+<meta name="description" content="Concept landing page for Astryx, Meta's open source design system, built for people and the agents working alongside them.">
+<style>
+  :root{
+    --cream:#f7f3ec;--sheet:#fffdf9;--ink:#2a241d;--mute:#594f45;--faint:#6d6358;--rule:#e7ddcf;--rule2:#d6c9b7;
+    --rose:#9c3d63;--rose-soft:#f6e6ec;
+    --head:"Corbel","Segoe UI",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --shadow:0 1px 2px rgba(42,36,29,.06),0 12px 32px -18px rgba(42,36,29,.28);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:10px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .mark i{width:22px;height:22px;border-radius:7px;background:var(--ink);position:relative}
+  .mark i::after{content:"";position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--rose);border:2px solid var(--cream)}
+  .mark b{font:700 21px/1 var(--head);letter-spacing:-.01em}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:36px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:64px;align-items:center}
+  .kick{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:5px 12px;border-radius:999px;background:var(--sheet);box-shadow:var(--shadow);font:400 14px/1.2 var(--sans);color:var(--mute)}
+  .kick b{font-weight:600;color:var(--rose)}
+  h1{margin:0;font:700 clamp(40px,4vw,52px)/1.06 var(--head);letter-spacing:-.02em;text-wrap:balance}
+  .sub{margin:20px 0 0;max-width:31em;font-size:18.5px;line-height:1.55;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:12px;font:700 17px/1 var(--head);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),box-shadow .16s ease,background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--cream)}
+  .btn.primary:hover{background:#3a3229}
+  .btn.ghost{background:var(--sheet);box-shadow:var(--shadow)}
+  .btn.ghost:hover{box-shadow:0 1px 2px rgba(42,36,29,.08),0 16px 36px -18px rgba(42,36,29,.36)}
+  .stats{display:flex;gap:28px;margin:30px 0 0;padding:0;list-style:none}
+  .stats li{font-size:14px;color:var(--faint)}
+  .stats b{display:block;font:700 26px/1.1 var(--head);color:var(--ink);font-variant-numeric:tabular-nums}
+
+  .two{margin:0}
+  .desk{position:relative;background:var(--sheet);border-radius:20px;box-shadow:var(--shadow);padding:20px}
+  .desk h3{margin:0 0 4px;font:700 13px/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+  .col{border-radius:14px;padding:14px 14px 10px;background:var(--cream);opacity:0;animation:rise 520ms var(--ease) both}
+  .col.you{animation-delay:260ms}.col.agent{animation-delay:380ms;background:var(--rose-soft)}
+  .col h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 17px/1.2 var(--head)}
+  .col h4 i{width:22px;height:22px;border-radius:50%;background:var(--ink);flex:none}
+  .col.agent h4 i{border-radius:6px;background:var(--rose)}
+  .col ul{margin:0;padding:0;list-style:none}
+  .col li{padding:8px 0;border-top:1px solid rgba(42,36,29,.1);font-size:14px;line-height:1.4;color:var(--mute)}
+  .col li code{display:block;margin-top:2px;font-size:12.5px;color:var(--ink);overflow-wrap:normal}
+  .col.agent li code{color:#7a2e4c}
+  .nb{white-space:nowrap}
+  .same{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:12px;border-radius:12px;border:1px dashed var(--rule2);font:700 15px/1.3 var(--head);color:var(--ink);opacity:0;animation:rise 520ms var(--ease) 520ms both}
+  .same i{width:8px;height:8px;border-radius:50%;background:var(--rose)}
+  .two figcaption{margin-top:14px;font-size:14px;line-height:1.55;color:var(--faint);max-width:60ch}
+
+  section{padding:80px 0}
+  section + section{border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:40px}
+  h2{margin:0;font:700 clamp(32px,3.3vw,42px)/1.1 var(--head);letter-spacing:-.015em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .card{background:var(--sheet);border-radius:16px;box-shadow:var(--shadow);padding:20px}
+  .card h3{margin:0 0 8px;font:700 19px/1.25 var(--head)}
+  .card p{margin:0;color:var(--mute);font-size:15.5px}
+  .themes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px}
+  .themes b{font:700 15px/1 var(--head);margin-right:6px}
+  .themes span{padding:5px 14px;border-radius:999px;background:var(--sheet);box-shadow:0 1px 2px rgba(42,36,29,.08);font:400 14px/1.4 var(--mono)}
+
+  .prin{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+  .prin li{padding:20px 0;border-top:1px solid var(--rule2)}
+  .prin h3{margin:0 0 6px;font:700 21px/1.25 var(--head)}
+  .prin p{margin:0;color:var(--mute)}
+
+  .irow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .irows{border-top:1px solid var(--rule2)}
+  .irow h3{margin:0;font:700 18px/1.3 var(--head)}
+  .irow pre{margin:0;padding:10px 14px;border-radius:10px;background:var(--sheet);box-shadow:0 1px 2px rgba(42,36,29,.08);font-size:13.5px;line-height:1.7;overflow-x:auto}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:76ch}
+
+  .r{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .two{max-width:600px}
+    .lead{grid-template-columns:minmax(0,1fr);gap:14px}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:24px 0 52px}
+    .sub{font-size:17.5px}
+    .stats{gap:18px;flex-wrap:wrap}
+    .cols{grid-template-columns:minmax(0,1fr)}
+    section{padding:56px 0}
+    .cards,.prin{grid-template-columns:minmax(0,1fr)}
+    .irow{grid-template-columns:minmax(0,1fr);gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .col,.same{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#title" aria-label="Astryx, top of page"><i aria-hidden="true"></i><b>Astryx</b><span>meta</span></a>
+    <nav aria-label="Sections"><a class="opt" href="#different">Why Astryx</a><a class="opt" href="#principles">Principles</a><a href="#start">Get started</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <p class="kick r"><b>Beta</b><span aria-hidden="true">&middot;</span>An open source design system from Meta</p>
+        <h1 id="title" class="r d1">For people and the agents beside them.</h1>
+        <p class="sub r d2">Astryx grew inside Meta into its largest design system: 150+ accessible components, brand-level theming, dark mode, templates and a CLI. The API, docs and CLI are designed together, so a person and an AI assistant build the same way.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#start">Get started</a>
+          <a class="btn ghost" href="#principles">Read the principles</a>
+        </div>
+        <ul class="stats r d4">
+          <li><b>13,000+</b>apps inside Meta</li>
+          <li><b>150+</b>components</li>
+          <li><b>7</b>ready-made themes</li>
+        </ul>
+      </div>
+      <figure class="two r d2" aria-labelledby="two-cap">
+        <div class="desk">
+          <h3>One reference, two readers</h3>
+          <div class="cols">
+            <div class="col you">
+              <h4><i aria-hidden="true"></i>You</h4>
+              <ul>
+                <li>Docs, Storybook and a sandbox<code>astryx.atmeta.com</code></li>
+                <li>Component docs in the terminal<code>astryx component <span class="nb">--list</span></code></li>
+                <li>Own a component's source<code>astryx swizzle</code></li>
+              </ul>
+            </div>
+            <div class="col agent">
+              <h4><i aria-hidden="true"></i>Your agent</h4>
+              <ul>
+                <li>The guide that init saves<code>AGENTS.md / CLAUDE.md</code></li>
+                <li>The same commands, by script<code>npm run astryx <span class="nb">--</span> component <span class="nb">--list</span></code></li>
+                <li>Tools that can't run commands<code>astryx mcp</code></li>
+              </ul>
+            </div>
+          </div>
+          <p class="same"><i aria-hidden="true"></i>Same API, same conventions, same CLI</p>
+        </div>
+        <figcaption id="two-cap">Where each reader picks up Astryx, from the README and the CLI's command list. The agent's column is not a summary of the docs: it is the same reference, delivered where an agent looks.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="different" aria-labelledby="diff-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="diff-h">Open all the way down.</h2>
+        <p class="lede">Import pre-built CSS and use typed React components. No build plugin, no styling library to adopt.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Open internals</h3><p>Building blocks are exported directly, and swizzle ejects a component's full source into your project to own.</p></div>
+        <div class="card"><h3>No styling lock-in</h3><p>Styles are authored with StyleX, invisibly. Override with Tailwind, CSS modules or plain CSS.</p></div>
+        <div class="card"><h3>Customize without wrapping</h3><p>A theme is a set of CSS custom property overrides, so no forking component source.</p></div>
+        <div class="card"><h3>Built for people and agents</h3><p>The API, docs and CLI are designed together, from the same reference.</p></div>
+      </div>
+      <div class="themes" aria-label="Ready-made themes"><b>Themes</b><span>neutral</span><span>butter</span><span>chocolate</span><span>matcha</span><span>stone</span><span>gothic</span><span>y2k</span></div>
+    </div>
+  </section>
+
+  <section id="principles" aria-labelledby="prin-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="prin-h">Four promises to the people building on it.</h2>
+        <p class="lede">Every change that made Astryx easier for AI made it easier for people too.</p>
+      </div>
+      <ul class="prin">
+        <li><h3>Guidance over enforcement</h3><p>Components give you capability, not guardrails that fight you. If you pass a value, the component renders it.</p></li>
+        <li><h3>Strong, documented conventions</h3><p>Every component follows the same naming, prop and composition rules, so people and AI can predict an unfamiliar one.</p></li>
+        <li><h3>One system for humans and AI</h3><p>The API, conventions, docs and CLI are designed together so both build the same way.</p></li>
+        <li><h3>Earned by measurement</h3><p>Conventions are tested rather than asserted, held loosely, and revisited when a new situation proves them wrong.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="start-h">Install, then init once.</h2>
+        <p class="lede">Astryx needs React 19 or later. init asks no questions, prints the getting-started steps and saves the Astryx guide to AGENTS.md/CLAUDE.md, so you and your agents build with Astryx instead of guessing.</p>
+      </div>
+      <div class="irows">
+        <div class="irow"><h3>Install</h3><pre class="table-scroll">npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex
+npm install -D @astryxdesign/cli</pre></div>
+        <div class="irow"><h3>Init</h3><pre class="table-scroll">npx @astryxdesign/cli init</pre></div>
+        <div class="irow"><h3>Everywhere</h3><pre class="table-scroll">npm i -g @astryxdesign/cli</pre></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Figures, principles, packages, themes and commands from the Astryx README and its CLI documentation, read December 26, 2026. Astryx is in beta. MIT.</p>
+    <p><a href="https://github.com/meta/astryx">github.com/meta/astryx</a></p>
+  </div>
+</footer>
+</body>
+</html>

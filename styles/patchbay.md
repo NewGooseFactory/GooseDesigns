@@ -1,9 +1,10 @@
 ﻿# Style — patchbay
 
-5 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+6 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-26](../days/2026-12-26/) | [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) | mention-terracotta | Draw the README's three ways in as input jacks on a patch panel, cable them through a mode-detect module to what the action can do, and light one illustrative route, a mention asking for a review | One lit cable explains "intelligent mode detection" better than the phrase does | [png](../days/2026-12-26/01-claude-code-action.png) |
 | [2026-12-17](../days/2026-12-17/) | [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | cable-magenta | Draw Trivy's command grammar as a patch panel, targets on one side and scanners on the other, with the README's own example cabled in magenta | Cabling the README's example makes the grammar obvious before anyone reads the syntax line | [png](../days/2026-12-17/03-trivy.png) |
 | [2026-10-10](../days/2026-10-10/) | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | dial-orange | Set the README's four dials on a patch panel and drive one illustrative diagram from them, with the fidelity ledger as the receipt | Dials plus a receipt explain an output-fitting tool better than a gallery does, because they show what changed and what was dropped | [png](../days/2026-10-10/03-diagram-design.png) |
 | [2026-10-03](../days/2026-10-03/) | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | led-green | Draw the four permission modes as buttons on six channel strips, and hollow out only the cells the docs say behave differently | One switch label across six harnesses only stays honest when the exceptions sit on the exact cells they modify | [png](../days/2026-10-03/02-t3code.png) |
