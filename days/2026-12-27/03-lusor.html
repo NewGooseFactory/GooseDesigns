@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lusor: bring agents to mobile (concept)</title>
+<meta name="description" content="Concept landing page for Lusor, which lets coding agents and code drive real iPhone and Android apps, on your own phone or in the cloud.">
+<style>
+  :root{
+    --bp:#123d6e;--bp2:#0f3460;--ink:#f1f6fc;--mute:#c4d3e6;--faint:#a9bdd6;--line:rgba(241,246,252,.7);--rule:rgba(241,246,252,.22);
+    --yel:#ffd23f;--yel-ink:#231a00;
+    --head:"Tw Cen MT","Century Gothic","Segoe UI",sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;color:var(--ink);font:400 17px/1.6 var(--sans);background-color:var(--bp);background-image:linear-gradient(rgba(241,246,252,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(241,246,252,.06) 1px,transparent 1px),linear-gradient(rgba(241,246,252,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(241,246,252,.03) 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:700 23px/1 var(--head);letter-spacing:.02em}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:36px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,580px);gap:56px;align-items:center}
+  .kick{margin:0 0 16px;font:400 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  h1{margin:0;font:700 clamp(44px,4.6vw,60px)/1 var(--head);letter-spacing:-.005em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:30em;font-size:18.5px;line-height:1.55;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:1.5px solid var(--line);font:700 18px/1 var(--head);letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--bp2);border-color:var(--ink)}
+  .btn.primary:hover{background:#fff}
+  .btn.ghost:hover{background:rgba(241,246,252,.1)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint);max-width:34em}
+
+  .sheet{margin:0}
+  .sheet .frame{border:1.5px solid var(--line);padding:10px;background:rgba(15,52,96,.55)}
+  .sheet svg{display:block;width:100%;height:auto}
+  .fig{font:400 10.5px var(--mono);letter-spacing:.12em;fill:var(--faint)}
+  .bx{fill:rgba(15,52,96,.9);stroke:var(--line);stroke-width:1.2}
+  .lb{font:700 14px var(--head);fill:var(--ink);letter-spacing:.02em}
+  .ls{font:400 11px var(--mono);fill:var(--mute)}
+  .fn{stroke:rgba(241,246,252,.45);stroke-width:1;fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 620ms var(--ease) 300ms both}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .st{stroke:var(--line);stroke-width:1.2}
+  .waist{fill:rgba(255,210,63,.12);stroke:var(--yel);stroke-width:2}
+  .wt{font:700 15px var(--head);fill:var(--yel);letter-spacing:.02em}
+  .lead{fill:none;stroke:var(--yel);stroke-width:1}
+  .an{font:400 11.5px var(--mono);fill:var(--yel)}
+  .dim{stroke:var(--faint);stroke-width:1;fill:none}
+  .sheet figcaption{margin-top:12px;font-size:14px;line-height:1.55;color:var(--faint);max-width:62ch}
+
+  section{padding:80px 0;border-top:1px solid var(--rule)}
+  .lead-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:40px}
+  h2{margin:0;font:700 clamp(32px,3.4vw,44px)/1.05 var(--head);text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .ladder{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1.5px solid var(--line)}
+  .ladder li{padding:18px 20px;border-right:1px solid var(--rule)}
+  .ladder li:last-child{border-right:0;background:rgba(255,210,63,.08)}
+  .ladder .n{display:block;font:400 12px/1 var(--mono);color:var(--faint);margin-bottom:10px;letter-spacing:.08em}
+  .ladder h3{margin:0 0 8px;font:700 21px/1.15 var(--head)}
+  .ladder li:last-child h3{color:var(--yel)}
+  .ladder p{margin:0;font-size:15.5px;color:var(--mute)}
+
+  .kits{width:100%;border-collapse:collapse;font-size:15px;border:1.5px solid var(--line)}
+  .kits th,.kits td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--rule)}
+  .kits thead th{font:400 11.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border-bottom:1.5px solid var(--line)}
+  .kits tbody th{font:400 13.5px/1.4 var(--mono);white-space:nowrap}
+  .kits td{color:var(--mute)}
+  .kits td.cap{font:400 13px/1.5 var(--mono);color:var(--ink);white-space:nowrap}
+
+  .proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+  .proof h3{margin:0 0 10px;font:700 21px/1.2 var(--head)}
+  .proof pre{margin:0;padding:14px 16px;border:1.5px solid var(--line);background:rgba(15,52,96,.7);font-size:13px;line-height:1.6;overflow-x:auto}
+  .proof pre .y{color:var(--yel)}
+  .stats{margin:0;padding:0;list-style:none;border:1.5px solid var(--line)}
+  .stats li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 16px;border-bottom:1px solid var(--rule)}
+  .stats li:last-child{border-bottom:0}
+  .stats b{font:700 28px/1 var(--head)}
+  .stats span{color:var(--mute);font-size:15px}
+  .caveat{margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--yel);background:rgba(255,210,63,.08);font-size:15px}
+
+  .irow{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .irows{border-top:1.5px solid var(--line)}
+  .irow h3{margin:0;font:700 19px/1.3 var(--head)}
+  .irow pre{margin:0;padding:10px 14px;border:1px solid var(--rule);background:rgba(15,52,96,.7);font-size:13.5px;line-height:1.7;overflow-x:auto}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:76ch}
+
+  .r{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .sheet{max-width:640px}
+    .lead-row,.proof{grid-template-columns:minmax(0,1fr);gap:14px}
+    .proof{gap:28px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .hero{padding:28px 0 52px}
+    .sub{font-size:17.5px}
+    .sheet .frame{overflow-x:auto}
+    .sheet svg{min-width:540px}
+    section{padding:56px 0}
+    .ladder{grid-template-columns:minmax(0,1fr)}
+    .ladder li{border-right:0;border-bottom:1px solid var(--rule)}
+    .kits thead{display:none}
+    .kits,.kits tbody,.kits tr,.kits th,.kits td{display:block;width:auto}
+    .kits tr{padding:12px 14px;border-bottom:1px solid var(--rule)}
+    .kits th,.kits td{border:0;padding:2px 0}
+    .stats li{grid-template-columns:minmax(0,1fr);gap:4px}
+    .irow{grid-template-columns:minmax(0,1fr);gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .fn{stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#title" aria-label="Lusor, top of page"><b>LUSOR</b><span>lusor-ai</span></a>
+    <nav aria-label="Sections"><a class="opt" href="#ladder">How it runs</a><a class="opt" href="#kits">Kits</a><a href="#start">Quickstart</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">Real phones for coding agents</p>
+        <h1 id="title" class="r d1">Bring agents to mobile.</h1>
+        <p class="sub r d2">Drive real iPhone and Android apps from Claude, ChatGPT, Cursor, Codex, Grok, Hermes or Pi, or from code. Deterministic phone.* scripts run the flows you know, and an AI agent takes over when the screen changes.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#start">Try it on your phone</a>
+          <a class="btn ghost" href="#kits">See the kits</a>
+        </div>
+        <p class="fine r d4">MIT. Local Android needs no Mac and no account. Hosted cloud Android phones are $40 a month each.</p>
+      </div>
+      <figure class="sheet r d2" aria-labelledby="sheet-cap">
+        <div class="frame"><svg viewBox="0 0 580 410" role="img" aria-label="The narrow waist. Nine callers, Claude, ChatGPT, Cursor, Codex, Grok, Hermes, Pi, the Lusor SDK and the npx CLI, converge on one Pi agent loop and InteractEngine, then on phone.* code with snapshot refs, which fans out to an Android driver, an iPhone driver and Lusor Cloud."><text class="fig" x="20" y="20">FIG. 1 &middot; ONE NARROW WAIST</text><text class="fig" x="560" y="20" text-anchor="end">FROM THE README</text><rect class="bx" x="30" y="36" width="96" height="26"/><text class="lb" x="78" y="53" text-anchor="middle">Claude</text><rect class="bx" x="136" y="36" width="96" height="26"/><text class="lb" x="184" y="53" text-anchor="middle">ChatGPT</text><rect class="bx" x="242" y="36" width="96" height="26"/><text class="lb" x="290" y="53" text-anchor="middle">Cursor</text><rect class="bx" x="348" y="36" width="96" height="26"/><text class="lb" x="396" y="53" text-anchor="middle">Codex</text><rect class="bx" x="454" y="36" width="96" height="26"/><text class="lb" x="502" y="53" text-anchor="middle">Grok</text><rect class="bx" x="83" y="74" width="96" height="26"/><text class="lb" x="131" y="91" text-anchor="middle">Hermes</text><rect class="bx" x="189" y="74" width="96" height="26"/><text class="lb" x="237" y="91" text-anchor="middle">Pi</text><rect class="bx" x="295" y="74" width="96" height="26"/><text class="lb" x="343" y="91" text-anchor="middle">@lusor/sdk</text><rect class="bx" x="401" y="74" width="96" height="26"/><text class="lb" x="449" y="91" text-anchor="middle">npx lusor-ai</text><path class="fn" d="M78 62 L290 172"/><path class="fn" d="M184 62 L290 172"/><path class="fn" d="M290 62 L290 172"/><path class="fn" d="M396 62 L290 172"/><path class="fn" d="M502 62 L290 172"/><path class="fn" d="M131 100 L290 172"/><path class="fn" d="M237 100 L290 172"/><path class="fn" d="M343 100 L290 172"/><path class="fn" d="M449 100 L290 172"/><rect class="waist" x="190" y="172" width="200" height="46"/><text class="wt" x="290" y="192" text-anchor="middle">Pi agent loop</text><text class="wt" x="290" y="209" text-anchor="middle">+ InteractEngine</text><path class="lead" d="M390 195 H452 V150 H560"/><text class="an y" x="560" y="142" text-anchor="end">one shared narrow waist</text><path class="st" d="M290 218 V238"/><rect class="bx" x="160" y="238" width="260" height="40"/><text class="lb" x="290" y="256" text-anchor="middle">phone.* code</text><text class="ls" x="290" y="271" text-anchor="middle">{ ref, seq } snapshot refs</text><path class="fn" d="M290 278 L105 330"/><rect class="bx" x="20" y="330" width="170" height="46"/><text class="lb" x="105" y="350" text-anchor="middle">Android driver</text><text class="ls" x="105" y="366" text-anchor="middle">Wi-Fi &middot; USB &middot; Emulator</text><path class="fn" d="M290 278 L290 330"/><rect class="bx" x="205" y="330" width="170" height="46"/><text class="lb" x="290" y="350" text-anchor="middle">iPhone driver</text><text class="ls" x="290" y="366" text-anchor="middle">tunnel WDA &middot; USB &middot; Simulator</text><path class="fn" d="M290 278 L475 330"/><rect class="bx" x="390" y="330" width="170" height="46"/><text class="lb" x="475" y="350" text-anchor="middle">Lusor Cloud</text><text class="ls" x="475" y="366" text-anchor="middle">hosted phones &middot; Vault &middot; SMS/Mail</text><path class="dim" d="M20 394 H560 M20 389 V399 M560 389 V399"/><text class="fig" x="290" y="407" text-anchor="middle">YOUR OWN PHONE, OR ONE IN THE CLOUD</text></svg></div>
+        <figcaption id="sheet-cap">Drawn from the README's architecture: every agent, the SDK and the CLI meet at one Pi agent loop and InteractEngine, then fan out to whichever phone you have.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="ladder" aria-labelledby="ladder-h">
+    <div class="wrap">
+      <div class="lead-row">
+        <h2 id="ladder-h">Script first. Agent when the screen moves.</h2>
+        <p class="lede">Graduated execution in @lusor/sdk 2.1.0: start fast with code, and escalate only as far as the screen forces you to.</p>
+      </div>
+      <ol class="ladder">
+        <li><span class="n">01 &middot; KNOWN FLOW</span><h3>Run phone.* code</h3><p>Deterministic scripts with generational { ref, seq } snapshot refs.</p></li>
+        <li><span class="n">02 &middot; SCREEN CHANGED</span><h3>StaleRefError</h3><p>The stale tap stops, so your script can re-read phone.snapshot() and try again.</p></li>
+        <li><span class="n">03 &middot; LAYOUT CHANGED</span><h3>Hand off to the agent</h3><p>The live session goes to the Pi agent, on the same task id.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="kits" aria-labelledby="kits-h">
+    <div class="wrap">
+      <div class="lead-row">
+        <h2 id="kits-h">Kits that stop where you would.</h2>
+        <p class="lede">Lusor Kits are runnable, outcome-first jobs with declared capabilities and pause gates, a JSON Schema for the output, and verified real-phone sample output. App Skills are the per-app manuals underneath.</p>
+      </div>
+      <table class="kits">
+        <thead><tr><th scope="col">Kit</th><th scope="col">Can</th><th scope="col">Pause gate</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">mobile-qa-checkout</th><td class="cap">read, act</td><td>Stops on Checkout Overview before tapping Finish unless explicitly asked.</td></tr>
+          <tr><th scope="row">amazon-price-compare</th><td class="cap">read</td><td>Read-only; never adds to cart or orders unless explicitly asked.</td></tr>
+          <tr><th scope="row">airbnb-stay-finder</th><td class="cap">read</td><td>Read-only; never books or messages hosts unless explicitly asked.</td></tr>
+          <tr><th scope="row">tiktok-video-research</th><td class="cap">read</td><td>Read-only; never likes, comments or follows unless explicitly asked.</td></tr>
+          <tr><th scope="row">authenticated-purchase</th><td class="cap">read, act, transact</td><td>A human approval checkpoint before placing an order; Vault secrets never reach the model.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="lead-row">
+        <h2 id="proof-h">The gate held. Here is the output.</h2>
+        <p class="lede">Verified output from the mobile-qa-checkout Kit runner, as published in the repository, beside the benchmark and the README's own caveat.</p>
+      </div>
+      <div class="proof">
+        <div>
+          <h3>sample-output.json, items omitted</h3>
+<pre class="table-scroll">{
+  "status": "passed_to_overview",
+  "app": "com.swaglabsmobileapp",
+  "itemTotalUsd": 39.98,
+  "taxUsd": 3.2,
+  "totalUsd": 43.18,
+  "finishVisible": true,
+  <span class="y">"finishTapped": false,</span>
+  "fallbackUsed": false
+}</pre>
+        </div>
+        <div>
+          <h3>AndroidWorld</h3>
+          <ul class="stats">
+            <li><b>116/116</b><span>on Mobilerun's grader, for the 9 November 2026 production build</span></li>
+            <li><b>114/116</b><span>on Google's original grader</span></li>
+            <li><b>48.2 s</b><span>median per task, $2.95 total model cost</span></li>
+          </ul>
+          <p class="caveat">The open-source CLI and local runner in this repository have not been benchmarked.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="lead-row">
+        <h2 id="start-h">On your own phone, no signup.</h2>
+        <p class="lede">Android over Wi-Fi, USB or an emulator; iPhone through a Mac running the Lusor WebDriverAgent runner. Reading a screen needs no model key.</p>
+      </div>
+      <div class="irows">
+        <div class="irow"><h3>List phones</h3><pre class="table-scroll">npx lusor-ai devices</pre></div>
+        <div class="irow"><h3>Read a screen</h3><pre class="table-scroll">npx lusor-ai scrape app://settings --formats markdown</pre></div>
+        <div class="irow"><h3>Add to Claude Code</h3><pre class="table-scroll">claude mcp add --transport http lusor https://mcp.lusor.ai/mcp</pre></div>
+        <div class="irow"><h3>Kits and App Skills</h3><pre class="table-scroll">npx skills add lusor-ai/lusor</pre></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Architecture, execution model, kits, sample output, benchmark figures and commands from the Lusor README, read December 27, 2026. MIT.</p>
+    <p><a href="https://github.com/lusor-ai/lusor">github.com/lusor-ai/lusor</a></p>
+  </div>
+</footer>
+</body>
+</html>

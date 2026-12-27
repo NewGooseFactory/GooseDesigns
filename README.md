@@ -2,11 +2,11 @@
 
 ![GooseDesigns — a daily montage of hero and landing-page UI design mockups for trending GitHub repositories](assets/banner.png)
 
-![Updated daily](https://img.shields.io/badge/updated-daily-5eead4?style=flat-square) ![417 mocks](https://img.shields.io/badge/mocks-417-1f6feb?style=flat-square) ![139 days](https://img.shields.io/badge/days-139-30363d?style=flat-square) [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-2ea043?style=flat-square)](https://newgoosefactory.github.io/GooseDesigns/) ![License MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
+![Updated daily](https://img.shields.io/badge/updated-daily-5eead4?style=flat-square) ![420 mocks](https://img.shields.io/badge/mocks-420-1f6feb?style=flat-square) ![140 days](https://img.shields.io/badge/days-140-30363d?style=flat-square) [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-2ea043?style=flat-square)](https://newgoosefactory.github.io/GooseDesigns/) ![License MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
 
 **A fresh set of landing-page and hero-section design mockups every morning.** GooseDesigns is an automated design-practice gallery: each day it reads [GitHub Trending](https://github.com/trending), picks the most interesting repositories — AI, autonomous agents, developer tools, local LLMs, and PKM — and reimagines each project's **hero / landing-page UI** in a rotating visual style. Real product copy, accessible contrast, intentional motion, and no generic AI-gradient slop.
 
-Use it for **UI inspiration, web-design examples, landing-page ideas, and front-end reference** — 417 mockups across 139 days and 22 style families, updated daily. See the **[full design catalog](CATALOG.md)** or the **[live gallery](https://newgoosefactory.github.io/GooseDesigns/)**.
+Use it for **UI inspiration, web-design examples, landing-page ideas, and front-end reference** — 420 mockups across 140 days and 22 style families, updated daily. See the **[full design catalog](CATALOG.md)** or the **[live gallery](https://newgoosefactory.github.io/GooseDesigns/)**.
 
 ## Browse
 
@@ -15,20 +15,21 @@ Use it for **UI inspiration, web-design examples, landing-page ideas, and front-
 - **[Design Taste Ledger](ledger.md)** · **[Concept: Design Taste](concept.md)**
 - **[Design system & discoverability spec](DESIGN.md)** — palette, type scale, the four style families, and how this repo is built for reach
 
-## Latest — Saturday, December 26
+## Latest — Sunday, December 27
 
 <table><tr>
-<td align="center" width="33%"><a href="days/2026-12-26/"><img src="days/2026-12-26/01-claude-code-action.png" width="320" alt="anthropics/claude-code-action"></a><br><sub><b>anthropics/claude-code-action</b><br>patchbay</sub></td>
-<td align="center" width="33%"><a href="days/2026-12-26/"><img src="days/2026-12-26/02-openui.png" width="320" alt="thesysdev/openui"></a><br><sub><b>thesysdev/openui</b><br>poster</sub></td>
-<td align="center" width="33%"><a href="days/2026-12-26/"><img src="days/2026-12-26/03-astryx.png" width="320" alt="meta/astryx"></a><br><sub><b>meta/astryx</b><br>warm-minimal</sub></td>
+<td align="center" width="33%"><a href="days/2026-12-27/"><img src="days/2026-12-27/01-agent-sprite-forge.png" width="320" alt="0x0funky/agent-sprite-forge"></a><br><sub><b>0x0funky/agent-sprite-forge</b><br>brutalist</sub></td>
+<td align="center" width="33%"><a href="days/2026-12-27/"><img src="days/2026-12-27/02-whisper.png" width="320" alt="openai/whisper"></a><br><sub><b>openai/whisper</b><br>waveform</sub></td>
+<td align="center" width="33%"><a href="days/2026-12-27/"><img src="days/2026-12-27/03-lusor.png" width="320" alt="lusor-ai/lusor"></a><br><sub><b>lusor-ai/lusor</b><br>blueprint</sub></td>
 </tr></table>
 
-[See the full day →](days/2026-12-26/)
+[See the full day →](days/2026-12-27/)
 
 ## All reps
 
 | Date | Day | Mocks | Styles | Page |
 |------|-----|-------|--------|------|
+| 2026-12-27 | Sunday | 3 | brutalist, waveform, blueprint | [open](days/2026-12-27/) |
 | 2026-12-26 | Saturday | 3 | patchbay, poster, warm-minimal | [open](days/2026-12-26/) |
 | 2026-12-25 | Friday | 3 | ledger, cell-grid, data-viz | [open](days/2026-12-25/) |
 | 2026-12-24 | Thursday | 3 | bauhaus, strata, swiss | [open](days/2026-12-24/) |

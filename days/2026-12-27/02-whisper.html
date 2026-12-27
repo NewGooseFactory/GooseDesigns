@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisper: transcribe, translate, name the language (concept)</title>
+<meta name="description" content="Concept landing page for Whisper, OpenAI's general-purpose speech recognition model, in six sizes.">
+<style>
+  :root{
+    --bg:#0e0f13;--surf:#15161c;--ink:#ecebf3;--mute:#b0aec0;--faint:#9290a3;--rule:rgba(236,235,243,.12);--rule2:rgba(236,235,243,.22);
+    --vio:#a78bfa;--vio-ink:#170f2e;
+    --head:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--vio);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:600 20px/1 var(--head);letter-spacing:-.01em}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:40px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,556px);gap:52px;align-items:center}
+  .kick{margin:0 0 16px;font:400 14px/1.3 var(--mono);color:var(--faint)}
+  h1{margin:0;font:600 clamp(36px,3.5vw,45px)/1.06 var(--head);letter-spacing:-.025em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:30em;font-size:18.5px;line-height:1.55;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--rule2);font:600 16px/1 var(--head);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .btn.primary:hover{background:#fff}
+  .btn.ghost:hover{border-color:var(--mute)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint);max-width:34em}
+
+  .scope{margin:0}
+  .card{border:1px solid var(--rule);border-radius:14px;background:var(--surf);padding:16px 18px 12px}
+  .card .hd{display:flex;justify-content:space-between;gap:12px;font:400 12.5px/1.3 var(--mono);color:var(--faint)}
+  .card .hd b{color:var(--ink);font-weight:400}
+  .wave svg{display:block;width:100%;height:auto;margin-top:10px}
+  .w{fill:#4b4a5a;transform-origin:center;animation:bar 500ms var(--ease) both}
+  .w.on{fill:var(--vio)}
+  .win{stroke:var(--vio);stroke-width:1.5;stroke-dasharray:3 3}
+  @keyframes bar{from{transform:scaleY(.2);opacity:.3}to{transform:none;opacity:1}}
+  .marks{display:flex;justify-content:space-between;margin-top:4px;font:400 11.5px/1 var(--mono);color:var(--faint)}
+  .marks b{color:var(--vio);font-weight:400}
+  .plot{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+  .plot svg{display:block;width:100%;height:auto}
+  .grid{stroke:rgba(236,235,243,.08)}
+  .grid.v{stroke:rgba(236,235,243,.3)}
+  .axis{stroke:rgba(236,235,243,.3)}
+  .tk{font:400 11px var(--mono);fill:var(--faint)}
+  .al{font:400 11px var(--mono);fill:var(--faint)}
+  .trend{fill:none;stroke:rgba(236,235,243,.28);stroke-width:1.2;stroke-dasharray:4 4}
+  .pt{fill:rgba(236,235,243,.16);stroke:rgba(236,235,243,.65);stroke-width:1.2;opacity:0;animation:show 300ms ease-out both}
+  .pt.hot{fill:rgba(167,139,250,.28);stroke:var(--vio);stroke-width:2}
+  .p1{animation-delay:500ms}.p2{animation-delay:560ms}.p3{animation-delay:620ms}.p4{animation-delay:680ms}.p5{animation-delay:740ms}.p6{animation-delay:900ms}
+  @keyframes show{to{opacity:1}}
+  .pl{font:400 12px var(--mono);fill:var(--ink)}
+  .pl.hot{fill:var(--vio);font-weight:600}
+  .pl.sm{fill:var(--mute);font-size:11.5px}
+  .note path{fill:none;stroke:var(--vio);stroke-width:1}
+  .scope figcaption{margin-top:12px;font-size:14px;line-height:1.55;color:var(--faint);max-width:62ch}
+
+  section{padding:80px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:40px}
+  h2{margin:0;font:600 clamp(30px,3.1vw,40px)/1.1 var(--head);letter-spacing:-.02em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .tscroll{overflow-x:auto}
+  .sizes{width:100%;min-width:600px;border-collapse:collapse;font-size:15.5px}
+  .sizes th,.sizes td{text-align:left;padding:12px 14px 12px 0;border-top:1px solid var(--rule)}
+  .sizes thead th{font:400 12px/1.2 var(--mono);color:var(--faint);border-top:1px solid var(--rule2)}
+  .sizes tbody th{font:600 17px/1.3 var(--head)}
+  .sizes td{font:400 14px/1.4 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+  .sizes tr.hot th,.sizes tr.hot td.sp{color:var(--vio)}
+  .notes{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .notes li{padding:16px;border:1px solid var(--rule);border-radius:12px;background:var(--surf);font-size:15px;color:var(--mute)}
+  .notes b{display:block;color:var(--ink);font:600 16px/1.3 var(--head);margin-bottom:4px}
+
+  .tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule2)}
+  .tasks div{padding:18px 18px 4px 0}
+  .tasks div + div{padding-left:18px;border-left:1px solid var(--rule)}
+  .tasks h3{margin:0 0 6px;font:600 18px/1.25 var(--head)}
+  .tasks p{margin:0;font-size:15px;color:var(--mute)}
+  .after{margin:24px 0 0;max-width:62em;color:var(--mute)}
+
+  .irow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .irows{border-top:1px solid var(--rule2)}
+  .irow h3{margin:0;font:600 17px/1.3 var(--head)}
+  .irow pre{margin:0;padding:10px 14px;border-radius:8px;background:var(--surf);border:1px solid var(--rule);font-size:13.5px;line-height:1.7;overflow-x:auto}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:76ch}
+
+  .r{animation:rise 560ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .scope{max-width:640px}
+    .lead{grid-template-columns:minmax(0,1fr);gap:14px}
+    .tasks{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+    .tasks div:nth-child(3){padding-left:0;border-left:0}
+    .notes{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .hero{padding:32px 0 52px}
+    .sub{font-size:17.5px}
+    .plot{overflow-x:auto}
+    .plot svg{min-width:520px}
+    section{padding:56px 0}
+    .tasks{grid-template-columns:minmax(0,1fr)}
+    .tasks div,.tasks div + div{padding:14px 0 4px;border-left:0;border-top:1px solid var(--rule)}
+    .irow{grid-template-columns:minmax(0,1fr);gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .pt{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#title" aria-label="Whisper, top of page"><b>Whisper</b><span>openai</span></a>
+    <nav aria-label="Sections"><a class="opt" href="#sizes">Sizes</a><a class="opt" href="#how">How it works</a><a href="#start">Install</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">General-purpose speech recognition</p>
+        <h1 id="title" class="r d1">Transcribe, translate, name the language.</h1>
+        <p class="sub r d2">One model trained on a large dataset of diverse audio, and on several tasks at once: multilingual speech recognition, speech translation and language identification. Six sizes, from 39M to 1550M parameters.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#start">Install Whisper</a>
+          <a class="btn ghost" href="#sizes">Pick a size</a>
+        </div>
+        <p class="fine r d4">Code and model weights are MIT. Speeds are relative to large, measured transcribing English speech on an A100; real-world speed varies.</p>
+      </div>
+      <figure class="scope r d2" aria-labelledby="scope-cap">
+        <div class="card">
+          <div class="hd"><span><b>audio.mp3</b> &middot; 2:00 &middot; illustrative</span><span>transcribe() window</span></div>
+          <div class="wave"><svg viewBox="0 0 560 62" aria-hidden="true"><rect class="w" x="4" y="27.5" width="2.6" height="5" rx="1.3"/><rect class="w" x="8.6" y="25.5" width="2.6" height="9" rx="1.3"/><rect class="w" x="13.2" y="20" width="2.6" height="20" rx="1.3"/><rect class="w" x="17.8" y="22" width="2.6" height="16" rx="1.3"/><rect class="w" x="22.4" y="20.5" width="2.6" height="19" rx="1.3"/><rect class="w" x="27" y="20.5" width="2.6" height="19" rx="1.3"/><rect class="w" x="31.6" y="23" width="2.6" height="14" rx="1.3"/><rect class="w" x="36.2" y="25" width="2.6" height="10" rx="1.3"/><rect class="w" x="40.8" y="14.5" width="2.6" height="31" rx="1.3"/><rect class="w" x="45.4" y="15" width="2.6" height="30" rx="1.3"/><rect class="w" x="50" y="18.5" width="2.6" height="23" rx="1.3"/><rect class="w" x="54.6" y="22" width="2.6" height="16" rx="1.3"/><rect class="w" x="59.2" y="11.5" width="2.6" height="37" rx="1.3"/><rect class="w" x="63.8" y="18" width="2.6" height="24" rx="1.3"/><rect class="w" x="68.4" y="15.5" width="2.6" height="29" rx="1.3"/><rect class="w" x="73" y="21" width="2.6" height="18" rx="1.3"/><rect class="w" x="77.6" y="16" width="2.6" height="28" rx="1.3"/><rect class="w" x="82.2" y="23.5" width="2.6" height="13" rx="1.3"/><rect class="w" x="86.8" y="15" width="2.6" height="30" rx="1.3"/><rect class="w" x="91.4" y="24" width="2.6" height="12" rx="1.3"/><rect class="w" x="96" y="26" width="2.6" height="8" rx="1.3"/><rect class="w" x="100.6" y="26.5" width="2.6" height="7" rx="1.3"/><rect class="w" x="105.2" y="27.5" width="2.6" height="5" rx="1.3"/><rect class="w" x="109.8" y="23.5" width="2.6" height="13" rx="1.3"/><rect class="w" x="114.4" y="23" width="2.6" height="14" rx="1.3"/><rect class="w" x="119" y="23" width="2.6" height="14" rx="1.3"/><rect class="w" x="123.6" y="17.5" width="2.6" height="25" rx="1.3"/><rect class="w" x="128.2" y="21" width="2.6" height="18" rx="1.3"/><rect class="w" x="132.8" y="17" width="2.6" height="26" rx="1.3"/><rect class="w" x="137.4" y="19" width="2.6" height="22" rx="1.3"/><rect class="w on" x="142" y="14.5" width="2.6" height="31" rx="1.3"/><rect class="w on" x="146.6" y="20.5" width="2.6" height="19" rx="1.3"/><rect class="w on" x="151.2" y="15.5" width="2.6" height="29" rx="1.3"/><rect class="w on" x="155.8" y="11" width="2.6" height="38" rx="1.3"/><rect class="w on" x="160.4" y="16" width="2.6" height="28" rx="1.3"/><rect class="w on" x="165" y="20.5" width="2.6" height="19" rx="1.3"/><rect class="w on" x="169.6" y="12.5" width="2.6" height="35" rx="1.3"/><rect class="w on" x="174.2" y="16" width="2.6" height="28" rx="1.3"/><rect class="w on" x="178.8" y="24" width="2.6" height="12" rx="1.3"/><rect class="w on" x="183.4" y="16" width="2.6" height="28" rx="1.3"/><rect class="w on" x="188" y="16.5" width="2.6" height="27" rx="1.3"/><rect class="w on" x="192.6" y="24.5" width="2.6" height="11" rx="1.3"/><rect class="w on" x="197.2" y="18.5" width="2.6" height="23" rx="1.3"/><rect class="w on" x="201.8" y="20.5" width="2.6" height="19" rx="1.3"/><rect class="w on" x="206.4" y="20.5" width="2.6" height="19" rx="1.3"/><rect class="w on" x="211" y="26" width="2.6" height="8" rx="1.3"/><rect class="w on" x="215.6" y="25.5" width="2.6" height="9" rx="1.3"/><rect class="w on" x="220.2" y="21.5" width="2.6" height="17" rx="1.3"/><rect class="w on" x="224.8" y="20" width="2.6" height="20" rx="1.3"/><rect class="w on" x="229.4" y="22" width="2.6" height="16" rx="1.3"/><rect class="w on" x="234" y="17" width="2.6" height="26" rx="1.3"/><rect class="w on" x="238.6" y="24" width="2.6" height="12" rx="1.3"/><rect class="w on" x="243.2" y="21" width="2.6" height="18" rx="1.3"/><rect class="w on" x="247.8" y="20" width="2.6" height="20" rx="1.3"/><rect class="w on" x="252.4" y="25" width="2.6" height="10" rx="1.3"/><rect class="w on" x="257" y="23.5" width="2.6" height="13" rx="1.3"/><rect class="w on" x="261.6" y="22" width="2.6" height="16" rx="1.3"/><rect class="w on" x="266.2" y="22.5" width="2.6" height="15" rx="1.3"/><rect class="w on" x="270.8" y="18.5" width="2.6" height="23" rx="1.3"/><rect class="w on" x="275.4" y="23.5" width="2.6" height="13" rx="1.3"/><rect class="w" x="280" y="20.5" width="2.6" height="19" rx="1.3"/><rect class="w" x="284.6" y="25" width="2.6" height="10" rx="1.3"/><rect class="w" x="289.2" y="25" width="2.6" height="10" rx="1.3"/><rect class="w" x="293.8" y="18.5" width="2.6" height="23" rx="1.3"/><rect class="w" x="298.4" y="19.5" width="2.6" height="21" rx="1.3"/><rect class="w" x="303" y="22" width="2.6" height="16" rx="1.3"/><rect class="w" x="307.6" y="25.5" width="2.6" height="9" rx="1.3"/><rect class="w" x="312.2" y="20.5" width="2.6" height="19" rx="1.3"/><rect class="w" x="316.8" y="24.5" width="2.6" height="11" rx="1.3"/><rect class="w" x="321.4" y="27" width="2.6" height="6" rx="1.3"/><rect class="w" x="326" y="24" width="2.6" height="12" rx="1.3"/><rect class="w" x="330.6" y="23" width="2.6" height="14" rx="1.3"/><rect class="w" x="335.2" y="22" width="2.6" height="16" rx="1.3"/><rect class="w" x="339.8" y="26.5" width="2.6" height="7" rx="1.3"/><rect class="w" x="344.4" y="23.5" width="2.6" height="13" rx="1.3"/><rect class="w" x="349" y="20" width="2.6" height="20" rx="1.3"/><rect class="w" x="353.6" y="27" width="2.6" height="6" rx="1.3"/><rect class="w" x="358.2" y="18" width="2.6" height="24" rx="1.3"/><rect class="w" x="362.8" y="24.5" width="2.6" height="11" rx="1.3"/><rect class="w" x="367.4" y="18" width="2.6" height="24" rx="1.3"/><rect class="w" x="372" y="25.5" width="2.6" height="9" rx="1.3"/><rect class="w" x="376.6" y="18.5" width="2.6" height="23" rx="1.3"/><rect class="w" x="381.2" y="18.5" width="2.6" height="23" rx="1.3"/><rect class="w" x="385.8" y="21.5" width="2.6" height="17" rx="1.3"/><rect class="w" x="390.4" y="24" width="2.6" height="12" rx="1.3"/><rect class="w" x="395" y="26.5" width="2.6" height="7" rx="1.3"/><rect class="w" x="399.6" y="23" width="2.6" height="14" rx="1.3"/><rect class="w" x="404.2" y="19" width="2.6" height="22" rx="1.3"/><rect class="w" x="408.8" y="22" width="2.6" height="16" rx="1.3"/><rect class="w" x="413.4" y="21" width="2.6" height="18" rx="1.3"/><rect class="w" x="418" y="24.5" width="2.6" height="11" rx="1.3"/><rect class="w" x="422.6" y="27" width="2.6" height="6" rx="1.3"/><rect class="w" x="427.2" y="24.5" width="2.6" height="11" rx="1.3"/><rect class="w" x="431.8" y="27.5" width="2.6" height="5" rx="1.3"/><rect class="w" x="436.4" y="24.5" width="2.6" height="11" rx="1.3"/><rect class="w" x="441" y="24" width="2.6" height="12" rx="1.3"/><rect class="w" x="445.6" y="26" width="2.6" height="8" rx="1.3"/><rect class="w" x="450.2" y="20.5" width="2.6" height="19" rx="1.3"/><rect class="w" x="454.8" y="20.5" width="2.6" height="19" rx="1.3"/><rect class="w" x="459.4" y="24.5" width="2.6" height="11" rx="1.3"/><rect class="w" x="464" y="25.5" width="2.6" height="9" rx="1.3"/><rect class="w" x="468.6" y="19.5" width="2.6" height="21" rx="1.3"/><rect class="w" x="473.2" y="20" width="2.6" height="20" rx="1.3"/><rect class="w" x="477.8" y="17.5" width="2.6" height="25" rx="1.3"/><rect class="w" x="482.4" y="19.5" width="2.6" height="21" rx="1.3"/><rect class="w" x="487" y="17" width="2.6" height="26" rx="1.3"/><rect class="w" x="491.6" y="25.5" width="2.6" height="9" rx="1.3"/><rect class="w" x="496.2" y="27" width="2.6" height="6" rx="1.3"/><rect class="w" x="500.8" y="26.5" width="2.6" height="7" rx="1.3"/><rect class="w" x="505.4" y="24" width="2.6" height="12" rx="1.3"/><rect class="w" x="510" y="17.5" width="2.6" height="25" rx="1.3"/><rect class="w" x="514.6" y="25.5" width="2.6" height="9" rx="1.3"/><rect class="w" x="519.2" y="22" width="2.6" height="16" rx="1.3"/><rect class="w" x="523.8" y="23" width="2.6" height="14" rx="1.3"/><rect class="w" x="528.4" y="28" width="2.6" height="4" rx="1.3"/><rect class="w" x="533" y="23.5" width="2.6" height="13" rx="1.3"/><rect class="w" x="537.6" y="22" width="2.6" height="16" rx="1.3"/><rect class="w" x="542.2" y="25.5" width="2.6" height="9" rx="1.3"/><rect class="w" x="546.8" y="23" width="2.6" height="14" rx="1.3"/><rect class="w" x="551.4" y="22.5" width="2.6" height="15" rx="1.3"/><path class="win" d="M140 2 V58 M278 2 V58"/></svg></div>
+          <div class="marks" aria-hidden="true"><span>0:00</span><span>0:30</span><b>now: 0:30 to 1:00</b><span>1:30</span><span>2:00</span></div>
+          <div class="plot"><svg viewBox="0 0 560 290" role="img" aria-label="Whisper model sizes by parameters and relative speed. tiny, 39 million, about 10 times; base, 74 million, about 7 times; small, 244 million, about 4 times; medium, 769 million, about 2 times; large, 1550 million, 1 times; turbo, 809 million, about 8 times. Turbo sits far above the line the other sizes make."><path class="grid" d="M60 210 H540"/><text class="tk" x="52" y="214" text-anchor="end">2x</text><path class="grid" d="M60 170 H540"/><text class="tk" x="52" y="174" text-anchor="end">4x</text><path class="grid" d="M60 130 H540"/><text class="tk" x="52" y="134" text-anchor="end">6x</text><path class="grid" d="M60 90 H540"/><text class="tk" x="52" y="94" text-anchor="end">8x</text><path class="grid" d="M60 50 H540"/><text class="tk" x="52" y="54" text-anchor="end">10x</text><path class="grid v" d="M113.1 250 V258"/><text class="tk" x="113.1" y="272" text-anchor="middle">50M</text><path class="grid v" d="M193.3 250 V258"/><text class="tk" x="193.3" y="272" text-anchor="middle">100M</text><path class="grid v" d="M379.7 250 V258"/><text class="tk" x="379.7" y="272" text-anchor="middle">500M</text><path class="grid v" d="M460 250 V258"/><text class="tk" x="460" y="272" text-anchor="middle">1B</text><path class="axis" d="M60 250 H540"/><text class="al" x="540" y="288" text-anchor="end">parameters, log scale</text><text class="al" x="60" y="18">relative speed</text><polyline class="trend" points="84.3,50 158.5,110 296.6,170 429.6,210 510.8,230"/><circle class="pt p1" cx="84.3" cy="50" r="6"/><circle class="pt p2" cx="158.5" cy="110" r="6"/><circle class="pt p3" cx="296.6" cy="170" r="8.5"/><circle class="pt p4" cx="429.6" cy="210" r="13.4"/><circle class="pt p5" cx="510.8" cy="230" r="19"/><circle class="pt hot p6" cx="435.5" cy="90" r="14.7"/><text class="pl" x="96.3" y="54" text-anchor="start">tiny 39M ~10x</text><text class="pl" x="170.5" y="114" text-anchor="start">base 74M ~7x</text><text class="pl" x="310.6" y="174" text-anchor="start">small 244M ~4x</text><text class="pl" x="411.6" y="215" text-anchor="end">medium 769M ~2x</text><text class="pl" x="486.8" y="218" text-anchor="end">large 1550M 1x</text><g class="note"><path d="M419.5 80 L375.5 50 H300"/><text class="pl hot" x="300" y="44">turbo 809M ~8x</text><text class="pl sm" x="300" y="61">not trained for translation</text></g></svg></div>
+        </div>
+        <figcaption id="scope-cap">Top: transcribe() reads the whole file and slides a 30-second window across it. Bottom: the README's six sizes by parameters and relative speed, circles sized by VRAM. The five classic sizes trade speed for size along one curve; turbo, an optimized large-v3, sits far above it.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="sizes" aria-labelledby="sizes-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="sizes-h">Six sizes, four with English-only versions.</h2>
+        <p class="lede">Approximate memory and speed relative to large, from the README. Real-world speed depends on the language, the speaking speed and your hardware.</p>
+      </div>
+      <div class="tscroll"><table class="sizes">
+        <thead><tr><th scope="col">Size</th><th scope="col">Parameters</th><th scope="col">English-only</th><th scope="col">Multilingual</th><th scope="col">VRAM</th><th scope="col">Relative speed</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">tiny</th><td>39 M</td><td>tiny.en</td><td>tiny</td><td>~1 GB</td><td class="sp">~10x</td></tr>
+          <tr><th scope="row">base</th><td>74 M</td><td>base.en</td><td>base</td><td>~1 GB</td><td class="sp">~7x</td></tr>
+          <tr><th scope="row">small</th><td>244 M</td><td>small.en</td><td>small</td><td>~2 GB</td><td class="sp">~4x</td></tr>
+          <tr><th scope="row">medium</th><td>769 M</td><td>medium.en</td><td>medium</td><td>~5 GB</td><td class="sp">~2x</td></tr>
+          <tr><th scope="row">large</th><td>1550 M</td><td>N/A</td><td>large</td><td>~10 GB</td><td class="sp">1x</td></tr>
+          <tr class="hot"><th scope="row">turbo</th><td>809 M</td><td>N/A</td><td>turbo</td><td>~6 GB</td><td class="sp">~8x</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="notes">
+        <li><b>English only?</b>The .en models tend to perform better, especially tiny.en and base.en; the gap narrows for small.en and medium.en.</li>
+        <li><b>Turbo</b>An optimized large-v3 with faster transcription and minimal degradation in accuracy. It is the CLI's default.</li>
+        <li><b>Translating?</b>Turbo is not trained for translation. Use medium or large for the best translation results.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="how-h">One model in place of a pipeline.</h2>
+        <p class="lede">A Transformer sequence-to-sequence model, trained so that every task is a sequence of tokens for the decoder to predict. Special tokens name the task or act as classification targets.</p>
+      </div>
+      <div class="tasks">
+        <div><h3>Speech recognition</h3><p>Multilingual transcription.</p></div>
+        <div><h3>Speech translation</h3><p>Non-English speech into English text.</p></div>
+        <div><h3>Language identification</h3><p>Which language is being spoken.</p></div>
+        <div><h3>Voice activity detection</h3><p>Whether anyone is speaking at all.</p></div>
+      </div>
+      <p class="after">Performance varies widely by language. The paper reports word and character error rates per language, and BLEU scores for translation.</p>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="start-h">Install, then point it at audio.</h2>
+        <p class="lede">Whisper needs ffmpeg on your system. If tiktoken has no pre-built wheel for your platform, you may need Rust as well.</p>
+      </div>
+      <div class="irows">
+        <div class="irow"><h3>Install</h3><pre class="table-scroll">pip install -U openai-whisper</pre></div>
+        <div class="irow"><h3>Transcribe</h3><pre class="table-scroll">whisper audio.flac audio.mp3 audio.wav --model turbo</pre></div>
+        <div class="irow"><h3>Translate</h3><pre class="table-scroll">whisper japanese.wav --model medium --language Japanese --task translate</pre></div>
+        <div class="irow"><h3>From Python</h3><pre class="table-scroll">import whisper
+
+model = whisper.load_model("turbo")
+result = model.transcribe("audio.mp3")
+print(result["text"])</pre></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Sizes, memory, relative speeds, tasks and commands from the Whisper README, read December 27, 2026; the plot is drawn from the README's table. The waveform is illustrative. MIT.</p>
+    <p><a href="https://github.com/openai/whisper">github.com/openai/whisper</a></p>
+  </div>
+</footer>
+</body>
+</html>

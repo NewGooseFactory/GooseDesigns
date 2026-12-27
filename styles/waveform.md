@@ -1,9 +1,10 @@
 ﻿# Style — waveform
 
-8 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+9 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-27](../days/2026-12-27/) | [openai/whisper](https://github.com/openai/whisper) | turbo-violet | Plot the README's six sizes on one chart, parameters against relative speed with each circle sized by memory, so turbo's jump above the classic curve and its translation caveat are read in the same place | Writing "not trained for translation" on the fastest point keeps turbo from reading as a free upgrade | [png](../days/2026-12-27/02-whisper.png) |
 | [2026-12-19](../days/2026-12-19/) | [google/GNM](https://github.com/google/GNM) | expression-lime | Draw each parameter group as a waveform track, one bar per parameter at the README's real counts, and let only the expression track change | Watching one track move while identity holds still makes "disentangled" something you see, not a word you trust | [png](../days/2026-12-19/03-gnm.png) |
 | [2026-10-07](../days/2026-10-07/) | [EpicGames/raddebugger](https://github.com/EpicGames/raddebugger) | lockstep-lime | Draw the README's lockstep sentence as a timing diagram, with the control layer and every attached process never high together | Drawn as two traces that are never high together, one architecture sentence becomes the hero | [png](../days/2026-10-07/02-raddebugger.png) |
 | [2026-09-28](../days/2026-09-28/) | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | signal-violet | Put the local and remote columns either side of a waveform that visibly loses amplitude at the boundary | Amplitude dropping at the line does the work a lock icon usually pretends to do | [png](../days/2026-09-28/02-voicestudio.png) |
