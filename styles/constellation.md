@@ -1,9 +1,10 @@
 ﻿# Style — constellation
 
-9 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+10 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-28](../days/2026-12-28/) | [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat) | answer-gold | Draw the access guide's example config as a star chart, the agent at the centre with lines only to the people and groups the allowlist lets it answer, a dashed line where it waits for an @mention, and every other chat left as a faint, unconnected star | Drawing only the allowed lines makes "nothing gets through by default" visible before anyone reads the policy table | [png](../days/2026-12-28/01-agent-wechat.png) |
 | [2026-12-18](../days/2026-12-18/) | [unitycatalog/unitycatalog](https://github.com/unitycatalog/unitycatalog) | grant-mint | Chart the README's three nouns, data, AI and context, as constellations around one catalog, with the prototype drawn in dashed lines and the quickstart's table as the one lit star | A sky chart makes the three-part name legible, and dashed stars keep the prototype honest | [png](../days/2026-12-18/02-unitycatalog.png) |
 | [2026-10-08](../days/2026-10-08/) | [liquidslr/system-design-notes](https://github.com/liquidslr/system-design-notes) | atlas-gold | Map the 28 chapters as a star chart sized by note length, with gold fans out to each chapter's listed primary sources | The chart shows where the notes reach past the book and where they do not yet, with no commentary needed | [png](../days/2026-10-08/03-system-design-notes.png) |
 | [2026-09-29](../days/2026-09-29/) | [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex) | node-teal | Put the two retrieval topologies side by side under one question, so traceability reads as a shape rather than a feature | Drawing the traversal as the citation is the clearest argument for reasoning-based retrieval yet | [png](../days/2026-09-29/02-pageindex.png) |

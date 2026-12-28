@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Skills: your voice, learned one yes at a time (concept)</title>
+<meta name="description" content="Concept landing page for linkedin-skills, 12 Claude Code and Codex skills that draft LinkedIn posts in your voice and wait for your approval.">
+<style>
+  :root{
+    --paper:#f4f1ea;--card:#fffdf8;--ink:#1f1c17;--mute:#57514a;--faint:#6b655b;
+    --rule:rgba(31,28,23,.14);--rule2:rgba(31,28,23,.3);
+    --org:#e0531f;--org-ink:#b0400f;
+    --slab:Rockwell,"Rockwell Nova","Roboto Slab","Courier New",serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--org-ink);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:62px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:700 19px/1 var(--slab);white-space:nowrap}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:30px 0 88px}
+  .slate{display:flex;justify-content:space-between;gap:16px;margin:0 0 20px;padding:0 0 10px;border-bottom:2px solid var(--ink);font:700 12.5px/1.3 var(--slab);letter-spacing:.12em;text-transform:uppercase}
+  .slate span:last-child{color:var(--faint);font-weight:400}
+  .kick{margin:0 0 12px;font:400 14px/1.4 var(--mono);color:var(--faint)}
+  h1{margin:0;font:400 clamp(40px,4.4vw,58px)/1.04 var(--slab);letter-spacing:-.015em;text-wrap:balance;max-width:20em}
+  h1 em{font-style:normal;color:var(--org-ink)}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-top:18px}
+  .sub{margin:0;max-width:44em;font-size:17.5px;line-height:1.6;color:var(--mute)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);font:600 15.5px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#3a352d}
+  .btn.ghost:hover{background:rgba(31,28,23,.06)}
+
+  .board{margin:28px 0 0}
+  .shots{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  .shot{display:flex;flex-direction:column}
+  .shot .no{display:block;margin-bottom:6px;font:700 12px/1.2 var(--slab);letter-spacing:.1em;text-transform:uppercase}
+  .shot .no span{display:block;margin-top:3px;font:400 11.5px/1.2 var(--mono);letter-spacing:0;color:var(--faint);text-transform:none}
+  .frame{border:2px solid var(--ink);border-radius:3px;background:var(--card);aspect-ratio:168 / 96;overflow:hidden}
+  .frame svg{display:block;width:100%;height:100%}
+  .shot.yes .frame{box-shadow:inset 0 0 0 3px var(--org)}
+  .cap{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:var(--mute)}
+  .cap b{display:block;margin-top:6px;font:700 10.5px/1.2 var(--slab);letter-spacing:.12em;color:var(--ink)}
+  .cap b:first-child{margin-top:0}
+  .cap em{font-style:normal;color:var(--org-ink);font-weight:600}
+  .loop{margin:6px 0 0}
+  .loop svg{display:block;width:100%;height:auto}
+  .lpw{animation:wipe 900ms var(--ease) 700ms both}
+  .lp{fill:none;stroke:var(--org);stroke-width:2}
+  .ah{fill:var(--org)}
+  .lt{margin:4px 0 0;text-align:center;font-size:13.5px;color:var(--mute)}
+  .lt b{color:var(--ink);font-weight:600}
+  @keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+  .loopnote{display:none;margin:16px 0 0;font-size:15px;color:var(--mute)}
+
+  .sk{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .pg{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+  .bar{fill:#b9b2a6}
+  .bar.k{fill:#7d766a}
+  .o{fill:var(--org)}
+  .os{fill:none;stroke:var(--org);stroke-width:2}
+  .t9{font:400 10px var(--mono);fill:var(--ink)}
+  .t9.m{fill:var(--faint)}
+  .t9.o{fill:var(--org-ink)}
+  .tb{font:700 10px var(--sans);fill:#fff}
+
+  section{padding:80px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:36px}
+  h2{margin:0;font:400 clamp(30px,3.2vw,42px)/1.1 var(--slab);letter-spacing:-.01em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .judge{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
+  .verdict{border:2px solid var(--ink);border-radius:4px;background:var(--card)}
+  .verdict .h{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1.5px solid var(--ink);font:700 12px/1.3 var(--slab);letter-spacing:.12em;text-transform:uppercase}
+  .verdict .h span:last-child{font:400 12px/1.3 var(--mono);letter-spacing:0;text-transform:none;color:var(--faint)}
+  .verdict dl{margin:0;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr)}
+  .verdict dt,.verdict dd{margin:0;padding:12px 18px;border-top:1px solid var(--rule)}
+  .verdict dt{font:400 13px/1.4 var(--mono);color:var(--faint)}
+  .verdict dd{font-size:15.5px;color:var(--ink)}
+  .verdict dt:first-of-type,.verdict dd:first-of-type{border-top:0}
+  .verdict dd b{color:var(--org-ink)}
+  .side p{margin:0 0 14px;font-size:15.5px;color:var(--mute)}
+  .side p b{color:var(--ink)}
+  .side code{font-size:13.5px;color:var(--ink)}
+
+  .twelve{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+  .twelve li{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+  .twelve li:not(:nth-child(4n+1)){padding-left:16px;border-left:1px solid var(--rule)}
+  .twelve h3{margin:0 0 4px;font:700 16px/1.3 var(--slab)}
+  .twelve p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
+
+  .rules{margin:32px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .rules li{padding:14px 16px;border:1.5px solid var(--rule2);border-radius:4px;font-size:15px;color:var(--mute);background:var(--card)}
+  .rules b{display:block;color:var(--ink);font:700 15px/1.3 var(--slab);margin-bottom:4px}
+
+  .inst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px}
+  .inst h3{margin:0 0 8px;font:700 15px/1.3 var(--slab);letter-spacing:.02em}
+  .inst pre{margin:0;padding:12px 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--card);font-size:13px;line-height:1.7;overflow-x:auto}
+  .opt{margin:24px 0 0;max-width:64em;font-size:15.5px;color:var(--mute)}
+  .opt b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:80ch}
+
+  .r{animation:rise 520ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  .shot{animation:rise 520ms var(--ease) both}
+  .shot:nth-child(1){animation-delay:200ms}.shot:nth-child(2){animation-delay:260ms}.shot:nth-child(3){animation-delay:320ms}
+  .shot:nth-child(4){animation-delay:380ms}.shot:nth-child(5){animation-delay:440ms}.shot:nth-child(6){animation-delay:500ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .shots{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+    .loop{display:none}
+    .loopnote{display:block}
+    .lead,.judge{grid-template-columns:minmax(0,1fr);gap:16px}
+    .twelve{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .twelve li:not(:nth-child(4n+1)){padding-left:0;border-left:0}
+    .twelve li:nth-child(2n){padding-left:16px;border-left:1px solid var(--rule)}
+    .inst{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt2{display:none}
+    .mark span{display:none}
+    .slate{flex-direction:column;gap:4px}
+    .row{grid-template-columns:minmax(0,1fr);gap:20px}
+    .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .twelve{grid-template-columns:minmax(0,1fr)}
+    .twelve li:nth-child(2n){padding-left:0;border-left:0}
+    .rules{grid-template-columns:minmax(0,1fr)}
+    .verdict dl{grid-template-columns:minmax(0,1fr)}
+    .verdict dd{border-top:0;padding-top:0}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="LinkedIn Skills home"><b>linkedin-skills</b><span>sergebulaev</span></a>
+    <nav aria-label="Sections">
+      <a href="#judge">The judge</a>
+      <a class="opt2" href="#skills">12 skills</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div class="slate r" aria-hidden="true"><span>Sheet 01 &middot; one post, six shots</span><span>from the README's table</span></div>
+      <p class="kick r">12 Claude Code and Codex skills for LinkedIn &middot; MIT</p>
+      <h1 class="r d1">Your voice, learned one <em>yes</em> at a time.</h1>
+      <div class="row r d2">
+        <p class="sub">The skills draft posts, comments and replies, strip AI tells, and wait for your approval before anything is published. Your own rules live in a rubric file that no skill changes without your yes.</p>
+        <div class="cta">
+          <a class="btn primary" href="#install">Install the skills</a>
+          <a class="btn ghost" href="#judge">See the judge</a>
+        </div>
+      </div>
+
+      <div class="board" aria-label="The loop, shot by shot">
+        <ol class="shots">
+          <li class="shot">
+            <div class="no">01 Set up <span>--mode rubric-setup</span></div>
+            <div class="frame" aria-hidden="true">
+              <svg viewBox="0 0 168 96">
+                <rect class="pg" x="44" y="12" width="66" height="56" rx="2"/>
+                <rect class="pg" x="52" y="20" width="66" height="56" rx="2"/>
+                <rect class="pg" x="60" y="28" width="66" height="56" rx="2"/>
+                <rect class="bar k" x="68" y="38" width="48" height="4" rx="1"/>
+                <rect class="bar" x="68" y="48" width="40" height="4" rx="1"/>
+                <path class="sk" d="M66 50 H112"/>
+                <rect class="bar" x="68" y="58" width="44" height="4" rx="1"/>
+                <path class="os" d="M84 72 L88 66 L92 72"/>
+                <rect class="bar" x="68" y="76" width="30" height="4" rx="1"/>
+              </svg>
+            </div>
+            <p class="cap"><b>You</b>Hand over drafts you corrected, or 2-3 posts you wrote yourself.<b>The skill</b>Reads what you kept, cut, reordered and added, and proposes rules.</p>
+          </li>
+          <li class="shot yes">
+            <div class="no">02 Approve <span>rubric.md</span></div>
+            <div class="frame" aria-hidden="true">
+              <svg viewBox="0 0 168 96">
+                <text class="t9 m" x="18" y="20">rubric.md</text>
+                <rect class="o" x="18" y="30" width="11" height="11" rx="2"/><path d="M20.5 35.5 L23 38 L27 33" fill="none" stroke="#fff" stroke-width="1.6"/>
+                <rect class="bar k" x="36" y="33.5" width="62" height="4" rx="1"/><text class="t9 o" x="108" y="39">severe</text>
+                <rect x="18.75" y="50.75" width="9.5" height="9.5" rx="2" fill="#fff" stroke="#1f1c17" stroke-width="1.5"/><path class="sk" d="M21 53 L26 58 M26 53 L21 58"/>
+                <rect class="bar" x="36" y="53.5" width="54" height="4" rx="1"/><text class="t9 m" x="108" y="59">mild</text>
+                <rect class="o" x="18" y="70" width="11" height="11" rx="2"/><path d="M20.5 75.5 L23 78 L27 73" fill="none" stroke="#fff" stroke-width="1.6"/>
+                <rect class="bar k" x="36" y="73.5" width="58" height="4" rx="1"/><text class="t9 m" x="108" y="79">mild</text>
+              </svg>
+            </div>
+            <p class="cap"><b>You</b>Cut, reword, <em>say yes</em>.<b>The skill</b>Writes only what you said yes to.</p>
+          </li>
+          <li class="shot">
+            <div class="no">03 Write <span>post-writer</span></div>
+            <div class="frame" aria-hidden="true">
+              <svg viewBox="0 0 168 96">
+                <rect class="pg" x="16" y="14" width="62" height="18" rx="2"/><rect class="bar" x="22" y="21" width="44" height="4" rx="1"/>
+                <rect x="16" y="39" width="62" height="18" rx="2" fill="#fff" stroke="#e0531f" stroke-width="2.2"/><rect class="bar k" x="22" y="46" width="48" height="4" rx="1"/>
+                <rect class="pg" x="16" y="64" width="62" height="18" rx="2"/><rect class="bar" x="22" y="71" width="40" height="4" rx="1"/>
+                <rect class="pg" x="90" y="14" width="62" height="68" rx="2"/>
+                <rect class="bar k" x="97" y="23" width="46" height="4" rx="1"/>
+                <rect class="bar" x="97" y="32" width="40" height="4" rx="1"/>
+                <rect x="93" y="43" width="56" height="16" rx="2" fill="none" stroke="#1f1c17" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <text class="t9" x="121" y="54" text-anchor="middle">[MY TAKE]</text>
+                <rect class="bar" x="97" y="66" width="44" height="4" rx="1"/>
+              </svg>
+            </div>
+            <p class="cap"><b>You</b>Pick one of 2-3 hooks and fill any [MY TAKE].<b>The skill</b>Never invents your opinion, and copies quotes word for word.</p>
+          </li>
+          <li class="shot">
+            <div class="no">04 Judge <span>--mode judge</span></div>
+            <div class="frame" aria-hidden="true">
+              <svg viewBox="0 0 168 96">
+                <rect class="pg" x="26" y="12" width="116" height="72" rx="2"/>
+                <text class="t9 m" x="34" y="27">clean context</text>
+                <path d="M26 33 H142" stroke="#1f1c17" stroke-width="1"/>
+                <text class="t9" x="34" y="47">severe</text><text class="t9" x="134" y="47" text-anchor="end">0</text>
+                <text class="t9" x="34" y="62">mild</text><text class="t9" x="134" y="62" text-anchor="end">&#8804; 5</text>
+                <text class="t9" x="34" y="77">rounds</text><text class="t9" x="134" y="77" text-anchor="end">&#8804; 3</text>
+              </svg>
+            </div>
+            <p class="cap"><b>You</b>Read the verdict.<b>The skill</b>Checks in a clean context. Passes at 0 severe and at most 5 mild.</p>
+          </li>
+          <li class="shot yes">
+            <div class="no">05 Publish <span>gold/</span></div>
+            <div class="frame" aria-hidden="true">
+              <svg viewBox="0 0 168 96">
+                <rect class="pg" x="16" y="12" width="76" height="72" rx="2"/>
+                <rect class="bar k" x="24" y="22" width="56" height="4" rx="1"/>
+                <rect class="bar" x="24" y="31" width="50" height="4" rx="1"/>
+                <rect class="bar" x="24" y="40" width="54" height="4" rx="1"/>
+                <rect x="24" y="56" width="60" height="18" rx="9" fill="#b0400f"/><text class="tb" x="54" y="68.5" text-anchor="middle">Approve</text>
+                <path class="sk" d="M100 48 H118 M112 42 L118 48 L112 54"/>
+                <path class="pg" d="M120 34 H133 L137 39 H156 V70 H120 Z"/>
+                <text class="t9" x="138" y="58" text-anchor="middle">gold/</text>
+              </svg>
+            </div>
+            <p class="cap"><b>You</b><em>Approve</em>, and edit the final if you want.<b>The skill</b>Saves the approved post to gold/, your library of examples.</p>
+          </li>
+          <li class="shot">
+            <div class="no">06 Learn <span>--mode learn</span></div>
+            <div class="frame" aria-hidden="true">
+              <svg viewBox="0 0 168 96">
+                <rect class="pg" x="14" y="16" width="46" height="62" rx="2"/><text class="t9 m" x="20" y="29">draft</text>
+                <rect class="bar" x="20" y="37" width="34" height="4" rx="1"/><rect class="bar" x="20" y="46" width="28" height="4" rx="1"/><rect class="bar" x="20" y="55" width="32" height="4" rx="1"/>
+                <rect class="pg" x="66" y="16" width="46" height="62" rx="2"/><text class="t9 m" x="72" y="29">final</text>
+                <rect class="bar" x="72" y="37" width="34" height="4" rx="1"/><rect x="72" y="46" width="22" height="4" rx="1" fill="#e0531f"/><rect class="bar" x="72" y="55" width="32" height="4" rx="1"/>
+                <path class="sk" d="M118 47 H128 M124 43 L128 47 L124 51"/>
+                <rect class="pg" x="132" y="30" width="26" height="34" rx="2"/><text class="t9 o" x="145" y="51" text-anchor="middle">+1</text>
+              </svg>
+            </div>
+            <p class="cap"><b>You</b>Paste what you actually posted.<b>The skill</b>Compares draft and final, and proposes dated amendments to your rubric.</p>
+          </li>
+        </ol>
+        <div class="loop" aria-hidden="true">
+          <div class="lpw"><svg viewBox="0 0 1088 34"><path class="lp" d="M1004 2 V22 Q1004 30 996 30 H276 Q268 30 268 22 V8"/><path class="ah" d="M262 12 L268 2 L274 12 Z"/></svg></div>
+          <p class="lt">Learn feeds the rubric back at shot 02, and <b>nothing is written there without your yes</b>.</p>
+        </div>
+        <p class="loopnote">Shot 06 feeds the rubric back at shot 02, and nothing is written there without your yes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="judge" aria-labelledby="judge-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="judge-h">A judge that never saw the draft being written.</h2>
+        <p class="lede">The Humanizer checks each draft in a clean context, a fresh subagent, a separate process or a new chat you paste into, against your rubric and your best posts.</p>
+      </div>
+      <div class="judge">
+        <div class="verdict" role="group" aria-label="What a verdict contains">
+          <div class="h"><span>Verdict</span><span>linkedin-humanizer --mode judge</span></div>
+          <dl>
+            <dt>Returns</dt><dd>Issues by severity, voice scores from 1 to 5, a score out of 10 and three top fixes</dd>
+            <dt>Passes at</dt><dd><b>0 severe</b> and at most <b>5 mild</b>, adjustable in profile.md</dd>
+            <dt>Rounds</dt><dd>At most three revise-and-judge rounds, then the draft comes back to you with what is still open</dd>
+            <dt>Severity</dt><dd>severe: the draft cannot ship with it. mild: worth fixing.</dd>
+          </dl>
+        </div>
+        <div class="side">
+          <p><b>The part that needs no taste is measured.</b> <code>scripts/voice_stats.py</code> compares a draft with your approved posts: sentence and paragraph length, blank lines, emoji, questions. Same input, same output.</p>
+          <p><b>No promise to beat detectors.</b> The Humanizer says no edit reliably does, and its spread tester documents how much five detectors disagree.</p>
+          <p><b>Your files survive updates.</b> Voice Profile, Story Bank, rubric and approved posts live in your memory folder, never in the bundle folder an update replaces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="skills-h">Twelve skills, one approval flow.</h2>
+        <p class="lede">Ask for help with LinkedIn and the right skill activates. Every one shows you a draft first and waits for your OK.</p>
+      </div>
+      <ul class="twelve">
+        <li><h3>Post Writer</h3><p>2-3 hooks from your source, [MY TAKE] where your opinion is missing.</p></li>
+        <li><h3>Comment Drafter</h3><p>A comment on any post, from its URL.</p></li>
+        <li><h3>Reply Handler</h3><p>Replies that respect LinkedIn's two-level threads.</p></li>
+        <li><h3>Post Audit</h3><p>Algorithm rules and AI-detection patterns, before you publish.</p></li>
+        <li><h3>Humanizer</h3><p>Strips AI tells, builds your rubric, judges, learns from edits.</p></li>
+        <li><h3>Hook Extractor</h3><p>The hook formula behind a post, as a blank template.</p></li>
+        <li><h3>Content Planner</h3><p>A 7-day plan with topics, formats, hooks and times.</p></li>
+        <li><h3>Engagement Monitor</h3><p>Follow-ups on your threads, and who engaged with a post.</p></li>
+        <li><h3>Profile Optimizer</h3><p>Headline, About, Featured and Experience, rewritten.</p></li>
+        <li><h3>Employee Advocacy</h3><p>A team program: launch, cadence, governance, ROI.</p></li>
+        <li><h3>Repurposer</h3><p>A tweet, video or newsletter turned into a native post.</p></li>
+        <li><h3>Interviewer</h3><p>A Story Bank of roles, receipts and turning points.</p></li>
+      </ul>
+      <ul class="rules" aria-label="Three of the voice rules">
+        <li><b>Em dashes, capped</b>About one per 100 words. The README's line: the character stopped being a tell in 2026; the density is.</li>
+        <li><b>Numbers over adjectives</b>"$14,200" beats "significant savings".</li>
+        <li><b>Lengths that fit</b>200 to 350 characters for comments, 900 to 1,300 for posts.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="install-h">Install where you already work.</h2>
+        <p class="lede">No coding required. Skills on claude.ai need a paid plan with code execution enabled.</p>
+      </div>
+      <div class="inst">
+        <div><h3>Claude Code</h3>
+<pre>/plugin marketplace add sergebulaev/linkedin-skills
+/plugin install linkedin-skills@linkedin-skills</pre></div>
+        <div><h3>Codex CLI</h3>
+<pre>codex plugin marketplace add sergebulaev/linkedin-skills
+codex plugin add linkedin-skills@linkedin-skills</pre></div>
+        <div><h3>Any agent that reads SKILL.md</h3>
+<pre>npx skills add sergebulaev/linkedin-skills</pre></div>
+      </div>
+      <p class="opt"><b>Both connections are optional.</b> Without Apify, the reading skills ask you to paste the post. Without Publora, every skill drafts for you to copy and paste. Either way, nothing goes out without your approval.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. The loop, judge, skills, voice rules and commands come from the linkedin-skills README, read December 28, 2026; the sketches in each shot are illustrative.</p>
+    <p>MIT. <a href="https://github.com/sergebulaev/linkedin-skills">github.com/sergebulaev/linkedin-skills</a></p>
+  </div>
+</footer>
+</body>
+</html>

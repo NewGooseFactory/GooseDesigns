@@ -2,10 +2,11 @@
 
 Top Gun aviation-instrument HUD. Amber/green readouts, subtle grid, restrained — never game-UI cheesy.
 
-41 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+42 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-28](../days/2026-12-28/) | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | clearance-green | Read the README as an engagement HUD where clearance comes first, the operator-approved target and read-only RoE, then the kill chain as a five-waypoint flight plan and the XBOW results as instrument readouts | Putting clearance in the HUD's first column makes authorization read as part of the instrument, not a footer disclaimer | [png](../days/2026-12-28/02-decepticon.png) |
 | [2026-12-22](../days/2026-12-22/) | [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) | approval-amber | Run the README's example experiment as a flight-strip board, eight VMs each with a task and a plan, execute, assess, done track, and spend the amber only on the one strip waiting for a tool approval | Among eight busy desktops, the only lit strip is the one that needs you, which is the whole point of a security-research agent | [png](../days/2026-12-22/01-noca.png) |
 | [2026-12-17](../days/2026-12-17/) | [commaai/openpilot](https://github.com/commaai/openpilot) | lane-amber | Fill the HUD with the safety case instead of speed and range, every readout a safety or testing claim from the README and the lane view captioned as decoration | Swapping speed for safety claims keeps the cockpit thrill and spends it on trust | [png](../days/2026-12-17/02-openpilot.png) |
 | [2026-12-12](../days/2026-12-12/) | [weave-os/router](https://github.com/weave-os/router) | route-amber | Instrument one routed turn as three readouts, route, cost and savings, then print the project's own benchmark rows, including the ones the router loses | Publishing the losses next to the savings makes the routing claim checkable instead of promotional | [png](../days/2026-12-12/01-weave-router.png) |

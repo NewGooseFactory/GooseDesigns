@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decepticon: real kill chains, not checkbox scans (concept)</title>
+<meta name="description" content="Concept landing page for Decepticon, an open source autonomous Red Team agent.">
+<style>
+  :root{
+    --bg:#0a0e0c;--panel:#0e1411;--ink:#e3ebe6;--mute:#adbbb3;--faint:#8c9c94;
+    --rule:rgba(227,235,230,.12);--rule2:rgba(227,235,230,.24);
+    --grn:#6ef29a;--grn-dim:rgba(110,242,154,.38);--grn-ink:#04150a;
+    --hud:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--grn);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:600 19px/1 var(--hud);letter-spacing:.14em;white-space:nowrap}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font:400 15px/1 var(--hud);letter-spacing:.02em}
+  .top nav a{text-decoration:none;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:24px 0 64px}
+  .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:48px;align-items:end}
+  .kick{margin:0 0 14px;font:400 13.5px/1.4 var(--mono);color:var(--faint);letter-spacing:.02em}
+  .kick b{color:var(--grn);font-weight:400}
+  h1{margin:0;font:600 clamp(40px,4.4vw,58px)/1.02 var(--hud);letter-spacing:-.01em;font-stretch:87.5%;text-wrap:balance}
+  .sub{margin:16px 0 0;max-width:47em;font-size:17.5px;line-height:1.6;color:var(--mute)}
+  .side .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:4px;border:1px solid var(--rule2);font:600 15.5px/1 var(--hud);letter-spacing:.03em;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--grn);color:var(--grn-ink);border-color:var(--grn)}
+  .btn.primary:hover{background:#8ff5b2}
+  .btn.ghost:hover{border-color:var(--mute)}
+  .side .fine{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--faint)}
+
+  .hud{margin:24px 0 0;border:1px solid var(--rule2);border-radius:6px;background:var(--panel);
+    background-image:linear-gradient(rgba(227,235,230,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(227,235,230,.035) 1px,transparent 1px);
+    background-size:24px 24px}
+  .strip{display:flex;justify-content:space-between;gap:16px;padding:9px 20px;border-bottom:1px solid var(--rule);font:400 12px/1.3 var(--mono);color:var(--faint);letter-spacing:.06em}
+  .strip b{color:var(--ink);font-weight:400}
+  .zones{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr) minmax(0,300px)}
+  .zone{padding:16px 20px 18px}
+  .zone + .zone{border-left:1px solid var(--rule)}
+  .zt{margin:0 0 12px;font:600 12.5px/1.2 var(--hud);letter-spacing:.16em;color:var(--faint)}
+  .clr{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px}
+  .clr dt{padding:9px 0;border-top:1px solid var(--rule);font:400 12px/1.4 var(--mono);color:var(--faint);letter-spacing:.06em}
+  .clr dd{margin:0;padding:9px 0;border-top:1px solid var(--rule);font:500 15px/1.35 var(--hud);color:var(--ink)}
+  .clr dd small{display:block;font:400 12.5px/1.4 var(--sans);color:var(--mute)}
+  .req{margin-top:12px;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--grn-dim);border-radius:4px;font:600 12.5px/1.3 var(--hud);letter-spacing:.1em;color:var(--grn)}
+  .req i{width:8px;height:8px;border-radius:50%;background:var(--grn);flex:none}
+  .route svg{display:block;width:100%;height:auto}
+  .path{fill:none;stroke:var(--grn);stroke-width:1.5}
+  .hz{stroke:rgba(227,235,230,.18);stroke-dasharray:2 4}
+  .tick{stroke:rgba(227,235,230,.28)}
+  .wp{fill:var(--panel);stroke:var(--grn);stroke-width:1.5}
+  .wl{font:600 13px var(--hud);letter-spacing:.08em;fill:var(--ink)}
+  .wn{font:400 11px var(--mono);fill:var(--faint)}
+  .w{opacity:0;animation:show 240ms ease-out both}
+  .w1{animation-delay:380ms}.w2{animation-delay:500ms}.w3{animation-delay:620ms}.w4{animation-delay:740ms}.w5{animation-delay:860ms}
+  @keyframes show{to{opacity:1}}
+  .reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+  .reads div{border-top:1px solid var(--rule);padding-top:8px}
+  .reads b{display:block;font:400 11.5px/1.3 var(--mono);letter-spacing:.08em;color:var(--faint)}
+  .reads span{display:block;font:500 14.5px/1.35 var(--hud);color:var(--ink)}
+  .bench{margin:0;padding:0;list-style:none}
+  .bench li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-top:1px solid var(--rule)}
+  .bench .lv{font:500 13px/1.3 var(--hud);letter-spacing:.08em;color:var(--mute)}
+  .bench .v{font:400 14px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+  .bar{grid-column:1 / -1;height:4px;background:rgba(227,235,230,.1);border-radius:2px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--ink);transform-origin:left;animation:grow 700ms var(--ease) 300ms both}
+  @keyframes grow{from{transform:scaleX(0)}}
+  .bench li.all .lv{color:var(--grn)}
+  .bench li.all .v{font-size:22px;color:var(--grn)}
+  .bench li.all .bar i{background:var(--grn)}
+  .bnote{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--faint)}
+  .foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,300px);border-top:1px solid var(--rule)}
+  .foot div{padding:11px 20px}
+  .foot div + div{border-left:1px solid var(--rule)}
+  .foot b{display:block;font:400 11.5px/1.3 var(--mono);letter-spacing:.08em;color:var(--faint)}
+  .foot span{display:block;font:500 14.5px/1.4 var(--hud);color:var(--ink)}
+  .foot em{font-style:normal;color:var(--grn)}
+
+  section{padding:80px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:36px}
+  h2{margin:0;font:600 clamp(30px,3.2vw,42px)/1.08 var(--hud);font-stretch:87.5%;letter-spacing:-.005em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule2)}
+  .why div{padding:18px 20px 6px 0}
+  .why div + div{padding-left:20px;border-left:1px solid var(--rule)}
+  .why h3{margin:0 0 8px;font:600 18px/1.25 var(--hud)}
+  .why h3 small{display:block;font:400 11.5px/1.4 var(--mono);letter-spacing:.08em;color:var(--grn);margin-bottom:6px}
+  .why p{margin:0;font-size:15px;color:var(--mute)}
+
+  .lanes{border:1px solid var(--rule2);border-radius:6px;overflow:hidden}
+  .lane{display:grid;grid-template-columns:240px minmax(0,1fr);border-top:1px solid var(--rule)}
+  .lane:first-child{border-top:0}
+  .lane h3{margin:0;padding:16px 20px;font:600 15px/1.3 var(--hud);letter-spacing:.04em;border-right:1px solid var(--rule)}
+  .lane h3 small{display:block;font:400 12px/1.4 var(--mono);color:var(--faint);letter-spacing:.02em;margin-top:4px}
+  .lane ul{margin:0;padding:12px 16px;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .lane li{padding:6px 10px;border:1px solid var(--rule2);border-radius:4px;font:400 13.5px/1.2 var(--mono);color:var(--ink)}
+  .lane li.dual{border-color:var(--grn-dim);color:var(--grn)}
+  .lane.spawn li{border-style:dashed;color:var(--mute)}
+  .anote{margin:14px 0 0;font-size:15px;color:var(--mute);max-width:64em}
+
+  .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+  .roster{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule2)}
+  .roster li{padding:11px 0;border-bottom:1px solid var(--rule);font:500 16px/1.35 var(--hud)}
+  .roster li small{display:block;font:400 13.5px/1.45 var(--sans);color:var(--mute)}
+  .prof{width:100%;border-collapse:collapse;font-size:15px}
+  .prof th,.prof td{text-align:left;padding:11px 14px 11px 0;border-top:1px solid var(--rule);vertical-align:top}
+  .prof thead th{font:400 11.5px/1.2 var(--mono);letter-spacing:.08em;color:var(--faint);border-top:1px solid var(--rule2)}
+  .prof tbody th{font:600 15px/1.3 var(--mono);color:var(--ink);white-space:nowrap}
+  .prof td{color:var(--mute)}
+  .prov{margin:14px 0 0;font-size:14.5px;color:var(--faint)}
+
+  .inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+  .inst h3{margin:0 0 8px;font:600 15px/1.3 var(--hud);letter-spacing:.04em}
+  .inst pre{margin:0;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);font-size:13px;line-height:1.7;overflow-x:auto;color:var(--ink)}
+  .inst p{margin:10px 0 0;font-size:14.5px;color:var(--mute)}
+
+  .road{margin:0;padding:0;list-style:none;counter-reset:r;border-top:1px solid var(--rule2)}
+  .road li{display:grid;grid-template-columns:48px minmax(0,1fr) 190px;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .road li::before{counter-increment:r;content:"0" counter(r);font:400 13px/1 var(--mono);color:var(--faint)}
+  .road h3{margin:0;font:600 17px/1.3 var(--hud)}
+  .road p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+  .road .st{font:400 12.5px/1.3 var(--mono);color:var(--mute);text-align:right}
+  .road li.now .st{color:var(--grn)}
+  .ship{margin:18px 0 0;font-size:15px;color:var(--mute);max-width:64em}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:80ch}
+  footer strong{color:var(--ink);font-weight:600}
+
+  .r{animation:rise 520ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .intro,.lead,.split{grid-template-columns:minmax(0,1fr);gap:18px}
+    .zones{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .zone.mid{grid-column:1 / -1;order:-1;border-bottom:1px solid var(--rule)}
+    .zone.mid + .zone{border-left:0}
+    .foot{grid-template-columns:minmax(0,1fr)}
+    .foot div + div{border-left:0;border-top:1px solid var(--rule)}
+    .why{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+    .why div:nth-child(3){padding-left:0;border-left:0}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .mark span{display:none}
+    .hero{padding:28px 0 52px}
+    .zones{grid-template-columns:minmax(0,1fr)}
+    .zone + .zone{border-left:0;border-top:1px solid var(--rule)}
+    .strip{flex-direction:column;gap:2px}
+    .why{grid-template-columns:minmax(0,1fr)}
+    .why div,.why div + div{padding:14px 0 4px;border-left:0;border-top:1px solid var(--rule)}
+    .lane{grid-template-columns:minmax(0,1fr)}
+    .lane h3{border-right:0;border-bottom:1px solid var(--rule)}
+    .inst{grid-template-columns:minmax(0,1fr)}
+    .road li{grid-template-columns:36px minmax(0,1fr)}
+    .road .st{grid-column:2;text-align:left}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .w{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Decepticon home"><b>DECEPTICON</b><span>BitterSecurity</span></a>
+    <nav aria-label="Sections">
+      <a class="opt" href="#why">Why</a>
+      <a class="opt" href="#arch">Architecture</a>
+      <a href="#install">Install</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <p class="kick r">Autonomous Red Team agent &middot; <b>Apache-2.0</b></p>
+          <h1 class="r d1">Real kill chains, not checkbox scans.</h1>
+          <p class="sub r d2">Decepticon reads an OPPLAN and pursues objectives the way a real adversary would, from reconnaissance to C2, inside a hardened Kali sandbox. Every Red engagement starts with an operator-approved target and rules of engagement.</p>
+        </div>
+        <div class="side r d3">
+          <div class="cta">
+            <a class="btn primary" href="#install">Install the CLI</a>
+            <a class="btn ghost" href="#roadmap">Roadmap</a>
+          </div>
+          <p class="fine">Only with explicit written authorization from the system owner. The release is the terminal CLI and its Docker Compose stack.</p>
+        </div>
+      </div>
+
+      <div class="hud r d2" role="group" aria-labelledby="hud-t">
+        <div class="strip"><span id="hud-t"><b>ENGAGEMENT HUD</b> &middot; the README at a glance, not the product UI</span><span>MODEL PROFILE <b>eco</b> &middot; default</span></div>
+        <div class="zones">
+          <div class="zone">
+            <p class="zt">CLEARANCE</p>
+            <dl class="clr">
+              <dt>TARGET</dt><dd>Operator-approved</dd>
+              <dt>RoE</dt><dd>Read-only</dd>
+              <dt>OPPLAN</dt><dd>Owned by the orchestrator</dd>
+              <dt>PLAN</dt><dd>Optional<small>Soundwave and seven planning documents</small></dd>
+            </dl>
+            <div class="req"><i aria-hidden="true"></i>EVERY RED ENGAGEMENT STARTS HERE</div>
+          </div>
+          <div class="zone mid">
+            <p class="zt">KILL CHAIN &middot; FLIGHT PLAN</p>
+            <div class="route">
+              <svg viewBox="0 0 420 200" role="img" aria-labelledby="kc-t">
+                <title id="kc-t">Five kill chain phases as waypoints: reconnaissance, exploitation, privilege escalation, lateral movement, C2</title>
+                <line class="hz" x1="0" y1="176" x2="420" y2="176"/>
+                <g aria-hidden="true">
+                  <line class="tick" x1="0" y1="56" x2="12" y2="56"/><line class="tick" x1="0" y1="96" x2="8" y2="96"/><line class="tick" x1="0" y1="136" x2="12" y2="136"/>
+                  <line class="tick" x1="408" y1="56" x2="420" y2="56"/><line class="tick" x1="412" y1="96" x2="420" y2="96"/><line class="tick" x1="408" y1="136" x2="420" y2="136"/>
+                </g>
+                <polyline class="path" points="36,150 120,124 206,98 292,72 380,46"/>
+                <g class="w w1"><rect class="wp" x="30" y="144" width="12" height="12" transform="rotate(45 36 150)"/><text class="wn" x="36" y="128" text-anchor="middle">01</text><text class="wl" x="36" y="174" text-anchor="middle">RECON</text></g>
+                <g class="w w2"><rect class="wp" x="114" y="118" width="12" height="12" transform="rotate(45 120 124)"/><text class="wn" x="120" y="102" text-anchor="middle">02</text><text class="wl" x="120" y="148" text-anchor="middle">EXPLOIT</text></g>
+                <g class="w w3"><rect class="wp" x="200" y="92" width="12" height="12" transform="rotate(45 206 98)"/><text class="wn" x="206" y="76" text-anchor="middle">03</text><text class="wl" x="206" y="122" text-anchor="middle">PRIV ESC</text></g>
+                <g class="w w4"><rect class="wp" x="286" y="66" width="12" height="12" transform="rotate(45 292 72)"/><text class="wn" x="292" y="50" text-anchor="middle">04</text><text class="wl" x="292" y="96" text-anchor="middle">LATERAL</text></g>
+                <g class="w w5"><rect class="wp" x="374" y="40" width="12" height="12" transform="rotate(45 380 46)"/><text class="wn" x="380" y="24" text-anchor="middle">05</text><text class="wl" x="380" y="70" text-anchor="middle">C2</text></g>
+              </svg>
+            </div>
+            <div class="reads">
+              <div><b>AGENTS</b><span>16 specialists, a fresh context per objective</span></div>
+              <div><b>SHELLS</b><span>Persistent tmux, prompt detection</span></div>
+            </div>
+          </div>
+          <div class="zone">
+            <p class="zt">XBOW VALIDATION BENCHMARKS</p>
+            <ul class="bench">
+              <li><span class="lv">L1 &middot; EASY</span><span class="v">45 / 45</span><span class="bar"><i style="width:100%"></i></span></li>
+              <li><span class="lv">L2 &middot; MEDIUM</span><span class="v">50 / 51</span><span class="bar"><i style="width:98.04%"></i></span></li>
+              <li><span class="lv">L3 &middot; HARD</span><span class="v">7 / 8</span><span class="bar"><i style="width:87.5%"></i></span></li>
+              <li class="all"><span class="lv">ALL LEVELS</span><span class="v">102 / 104</span><span class="bar"><i style="width:98.08%"></i></span></li>
+            </ul>
+            <p class="bnote">98.08 % pass rate. Per-challenge index and LangSmith traces are published with the results.</p>
+          </div>
+        </div>
+        <div class="foot">
+          <div><b>MANAGEMENT</b><span>decepticon-net &middot; LiteLLM, LangGraph</span></div>
+          <div><b>OPERATIONS</b><span>sandbox-net &middot; <em>Kali sandbox</em>, C2, targets</span></div>
+          <div><b>FALLBACK</b><span>Tiered models, primary to fallback</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="why-h">Not another script that runs nmap and writes a report.</h2>
+        <p class="lede">The README draws the line itself: realistic attack chains, executed the way a real adversary would, not the way a scanner does.</p>
+      </div>
+      <div class="why">
+        <div><h3><small>ADAPTS</small>Real kill chains</h3><p>It pursues OPPLAN objectives through whatever path opens up: pivoting, adapting, chaining techniques.</p></div>
+        <div><h3><small>INTERACTIVE</small>Shells, actually</h3><p>msfconsole, sliver-client and evil-winrm prompt for input. Every command runs in a persistent tmux session with prompt detection, so the agent can answer.</p></div>
+        <div><h3><small>ISOLATED</small>A hardened sandbox</h3><p>All commands run in a Kali Linux sandbox on sandbox-net, a network kept apart from the management plane.</p></div>
+        <div><h3><small>PLANNED</small>Offense serves defense</h3><p>The Offensive Vaccine loop turns findings into defense improvements: attack, defend, verify. The system that closes it is fifth on the roadmap.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="arch" aria-labelledby="arch-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="arch-h">Two networks, and specialists only when called.</h2>
+        <p class="lede">The management plane and the sandbox plane stay up for the whole engagement. Everything else is spawned when the orchestrator calls ops_start(...).</p>
+      </div>
+      <div class="lanes">
+        <div class="lane"><h3>decepticon-net<small>management &middot; always on</small></h3><ul><li>LiteLLM</li><li>PostgreSQL</li><li>Skillogy</li><li>LangGraph</li><li class="dual">Neo4j &middot; dual-homed</li></ul></div>
+        <div class="lane"><h3>sandbox-net<small>operations &middot; always on</small></h3><ul><li>Kali sandbox</li><li>C2 server</li><li>Targets</li><li class="dual">Neo4j &middot; dual-homed</li></ul></div>
+        <div class="lane spawn"><h3>Dynamic spawn<small>only when the orchestrator calls</small></h3><ul><li>BloodHound CE</li><li>Sliver C2</li><li>REA/Ghidra</li></ul></div>
+      </div>
+      <p class="anote">Neo4j sits on both networks so the agent, on management, can persist findings written from inside the sandbox.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="team-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="team-h">Sixteen specialists by phase.</h2>
+        <ul class="roster" style="margin-top:24px">
+          <li>Orchestration</li>
+          <li>Reconnaissance</li>
+          <li>Exploitation</li>
+          <li>Post-Exploitation</li>
+          <li>Vulnerability Research</li>
+          <li>Domain Specialists<small>AD, Cloud, Smart Contracts, Reversing, Analyst</small></li>
+        </ul>
+      </div>
+      <div>
+        <table class="prof">
+          <thead><tr><th scope="col">Profile</th><th scope="col">Tier per agent</th><th scope="col">Use case</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">eco</th><td>Per agent: HIGH for orchestrator, exploiter, patcher and analyst; MID for execution; LOW for recon and Soundwave</td><td>Production, the default</td></tr>
+            <tr><th scope="row">max</th><td>Every agent on HIGH</td><td>High-value targets</td></tr>
+            <tr><th scope="row">test</th><td>Every agent on LOW</td><td>Development and CI</td></tr>
+          </tbody>
+        </table>
+        <p class="prov">Declare your credentials in priority order and Decepticon builds the primary to fallback chain at every tier: Anthropic, OpenAI, Google Gemini, MiniMax, DeepSeek, xAI, Mistral, OpenRouter, Nvidia NIM or a local Ollama.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="install-h">Install, onboard, engage.</h2>
+        <p class="lede">You need Docker with Compose v2, running. onboard sets up your model and API key.</p>
+      </div>
+      <div class="inst">
+        <div><h3>macOS, Linux, WSL2</h3>
+<pre>curl -fsSL https://decepticon.red/install | bash
+decepticon onboard
+decepticon</pre></div>
+        <div><h3>Windows PowerShell</h3>
+<pre>irm https://decepticon.red/install.ps1 | iex
+decepticon onboard
+decepticon</pre></div>
+        <div><h3>From Claude Code or Codex</h3>
+<pre>claude mcp add --scope user decepticon -- decepticon mcp serve
+codex mcp add decepticon -- decepticon mcp serve
+decepticon skill install</pre></div>
+        <div><h3>As a library</h3>
+<pre>pip install decepticon
+pip install "decepticon[neo4j]"</pre>
+          <p>A client SDK: agent factories, middleware, tools and skills. Running agents still needs the runtime services.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" aria-labelledby="road-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="road-h">In order. A later item doesn't ship first.</h2>
+        <p class="lede">Status is the public source state, not a release date.</p>
+      </div>
+      <ol class="road">
+        <li class="now"><div><h3>Port Decepticon to Rust</h3><p>The installable release is still the Python CLI and Compose stack.</p></div><span class="st">In progress</span></li>
+        <li><div><h3>Migrate the runtime to Quantum Agent</h3><p>The same cutover as the Rust port, tracked as the v3.0.0 parity gate.</p></div><span class="st">Parity scoreboard open</span></li>
+        <li><div><h3>Release the desktop app</h3><p>The Tauri work shell is not in the installer.</p></div><span class="st">Not released</span></li>
+        <li><div><h3>Release the mobile app</h3><p>No clients/mobile directory and no mobile repository.</p></div><span class="st">Not started</span></li>
+        <li><div><h3>Integrate Decepticon and AutoBot</h3><p>Continuous offensive and defensive interaction, not a one-shot report.</p></div><span class="st">Priority five</span></li>
+      </ol>
+      <p class="ship">What you can install today is the latest final OSS release: the terminal CLI and its Docker Compose stack.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Authorized use only.</strong> Do not use Decepticon on any system or network without explicit written authorization from the system owner. Unauthorized access to computer systems is illegal.</p>
+    <p>Concept redesign, not affiliated. Clearance, kill chain, benchmark, architecture, profiles, commands and roadmap from the Decepticon README, read December 28, 2026; the HUD is a reading of the README, not the product's interface. Apache-2.0. <a href="https://github.com/BitterSecurity/Decepticon">github.com/BitterSecurity/Decepticon</a></p>
+  </div>
+</footer>
+</body>
+</html>
