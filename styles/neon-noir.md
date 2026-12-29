@@ -1,9 +1,10 @@
 ﻿# Style — neon-noir
 
-14 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+15 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-29](../days/2026-12-29/) | [shinyobjectz/raea](https://github.com/shinyobjectz/raea) | frame-cyan | Put the README's Hello composition beside the frame it draws, and spend the page's one neon on the frame an agent would look at, a cyan marker at --frame 45 on a scrubber timed to the composition itself | Spending the only neon on the frame an agent looks at says "built for agents" better than the sentence does | [png](../days/2026-12-29/01-raea.png) |
 | [2026-12-21](../days/2026-12-21/) | [NVIDIA/garak](https://github.com/NVIDIA/garak) | fail-pink | Print an illustrative scan report the way the README describes one, a row per probe module with its OK count, and spend the page's one neon on the single FAIL | One lit FAIL in a column of PASS teaches how to read the report before you've run it | [png](../days/2026-12-21/01-garak.png) |
 | [2026-10-11](../days/2026-10-11/) | [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11) | dsky-green | Split the two programs by file name into Command Module only, shared and Lunar Module only, and spend the one neon on the line saying it still takes pull requests | The shared core and the vehicle-specific edges tell the mission's story from the file list alone | [png](../days/2026-10-11/02-apollo-11.png) |
 | [2026-10-01](../days/2026-10-01/) | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | detector-pink | Separate the checks that need a model from the ones that do not, and give the deterministic count the solid card | Giving the deterministic number the solid card is what stops 61 from reading as marketing | [png](../days/2026-10-01/03-impeccable.png) |

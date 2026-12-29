@@ -2,11 +2,11 @@
 
 ![GooseDesigns — a daily montage of hero and landing-page UI design mockups for trending GitHub repositories](assets/banner.png)
 
-![Updated daily](https://img.shields.io/badge/updated-daily-5eead4?style=flat-square) ![423 mocks](https://img.shields.io/badge/mocks-423-1f6feb?style=flat-square) ![141 days](https://img.shields.io/badge/days-141-30363d?style=flat-square) [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-2ea043?style=flat-square)](https://newgoosefactory.github.io/GooseDesigns/) ![License MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
+![Updated daily](https://img.shields.io/badge/updated-daily-5eead4?style=flat-square) ![426 mocks](https://img.shields.io/badge/mocks-426-1f6feb?style=flat-square) ![142 days](https://img.shields.io/badge/days-142-30363d?style=flat-square) [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-2ea043?style=flat-square)](https://newgoosefactory.github.io/GooseDesigns/) ![License MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
 
 **A fresh set of landing-page and hero-section design mockups every morning.** GooseDesigns is an automated design-practice gallery: each day it reads [GitHub Trending](https://github.com/trending), picks the most interesting repositories — AI, autonomous agents, developer tools, local LLMs, and PKM — and reimagines each project's **hero / landing-page UI** in a rotating visual style. Real product copy, accessible contrast, intentional motion, and no generic AI-gradient slop.
 
-Use it for **UI inspiration, web-design examples, landing-page ideas, and front-end reference** — 423 mockups across 141 days and 22 style families, updated daily. See the **[full design catalog](CATALOG.md)** or the **[live gallery](https://newgoosefactory.github.io/GooseDesigns/)**.
+Use it for **UI inspiration, web-design examples, landing-page ideas, and front-end reference** — 426 mockups across 142 days and 22 style families, updated daily. See the **[full design catalog](CATALOG.md)** or the **[live gallery](https://newgoosefactory.github.io/GooseDesigns/)**.
 
 ## Browse
 
@@ -15,20 +15,21 @@ Use it for **UI inspiration, web-design examples, landing-page ideas, and front-
 - **[Design Taste Ledger](ledger.md)** · **[Concept: Design Taste](concept.md)**
 - **[Design system & discoverability spec](DESIGN.md)** — palette, type scale, the four style families, and how this repo is built for reach
 
-## Latest — Monday, December 28
+## Latest — Tuesday, December 29
 
 <table><tr>
-<td align="center" width="33%"><a href="days/2026-12-28/"><img src="days/2026-12-28/01-agent-wechat.png" width="320" alt="thisnick/agent-wechat"></a><br><sub><b>thisnick/agent-wechat</b><br>constellation</sub></td>
-<td align="center" width="33%"><a href="days/2026-12-28/"><img src="days/2026-12-28/02-decepticon.png" width="320" alt="BitterSecurity/Decepticon"></a><br><sub><b>BitterSecurity/Decepticon</b><br>hud</sub></td>
-<td align="center" width="33%"><a href="days/2026-12-28/"><img src="days/2026-12-28/03-linkedin-skills.png" width="320" alt="sergebulaev/linkedin-skills"></a><br><sub><b>sergebulaev/linkedin-skills</b><br>storyboard</sub></td>
+<td align="center" width="33%"><a href="days/2026-12-29/"><img src="days/2026-12-29/01-raea.png" width="320" alt="shinyobjectz/raea"></a><br><sub><b>shinyobjectz/raea</b><br>neon-noir</sub></td>
+<td align="center" width="33%"><a href="days/2026-12-29/"><img src="days/2026-12-29/02-ragflow.png" width="320" alt="infiniflow/ragflow"></a><br><sub><b>infiniflow/ragflow</b><br>specimen</sub></td>
+<td align="center" width="33%"><a href="days/2026-12-29/"><img src="days/2026-12-29/03-impeccable.png" width="320" alt="pbakaus/impeccable"></a><br><sub><b>pbakaus/impeccable</b><br>redline</sub></td>
 </tr></table>
 
-[See the full day →](days/2026-12-28/)
+[See the full day →](days/2026-12-29/)
 
 ## All reps
 
 | Date | Day | Mocks | Styles | Page |
 |------|-----|-------|--------|------|
+| 2026-12-29 | Tuesday | 3 | neon-noir, specimen, redline | [open](days/2026-12-29/) |
 | 2026-12-28 | Monday | 3 | constellation, hud, storyboard | [open](days/2026-12-28/) |
 | 2026-12-27 | Sunday | 3 | brutalist, waveform, blueprint | [open](days/2026-12-27/) |
 | 2026-12-26 | Saturday | 3 | patchbay, poster, warm-minimal | [open](days/2026-12-26/) |

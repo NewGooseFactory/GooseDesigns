@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>raea: tell your AI what to make (concept)</title>
+<meta name="description" content="Concept landing page for raea, the Render Anything Engine: video, motion graphics, 3D and games written as React and TypeScript and rendered on your own GPU.">
+<style>
+  :root{
+    --bg:#07080a;--panel:#0d0f12;--panel2:#121519;--ink:#e8eaed;--mute:#a7acb4;--faint:#8b919a;
+    --rule:rgba(232,234,237,.1);--rule2:rgba(232,234,237,.2);
+    --neon:#3df2ff;
+    --head:"Neue Haas Grotesk Text Pro","Helvetica Neue",Arial,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:400 21px/1 var(--head);letter-spacing:-.01em;white-space:nowrap}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:22px 0 72px}
+  .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+  .kick{margin:0 0 12px;font:400 13.5px/1.4 var(--mono);color:var(--faint)}
+  h1{margin:0;font:400 clamp(42px,4.6vw,60px)/1 var(--head);letter-spacing:-.03em}
+  .sub{margin:12px 0 0;max-width:40em;font-size:17.5px;line-height:1.6;color:var(--mute)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--rule2);font:600 15.5px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .btn.primary:hover{background:#fff}
+  .btn.ghost:hover{border-color:var(--mute)}
+
+  .monitor{margin:22px 0 0;border:1px solid var(--rule2);border-radius:12px;background:var(--panel);overflow:hidden}
+  .mbar{display:flex;justify-content:space-between;gap:16px;padding:9px 18px;border-bottom:1px solid var(--rule);font:400 12px/1.3 var(--mono);color:var(--faint)}
+  .mbar b{color:var(--ink);font-weight:400}
+  .mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .code{margin:0;padding:14px 20px;border-right:1px solid var(--rule);font-size:12.5px;line-height:1.55;color:var(--mute);overflow-x:auto;background:var(--panel)}
+  .code .k{color:var(--ink)}
+  .code .s{color:#c9ccd1}
+  .code .c{color:var(--faint)}
+  .view{padding:14px 18px 10px;background:var(--panel2)}
+  .screen{position:relative;aspect-ratio:16 / 9;background:#000;border-radius:4px;overflow:hidden;display:grid;place-items:center}
+  .screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);pointer-events:none}
+  .hello{font:400 clamp(44px,5.4vw,72px)/1 var(--sans);color:#fff;animation:fade 667ms linear 300ms both}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .tc{position:absolute;left:12px;bottom:10px;font:400 11.5px/1 var(--mono);color:#b9bdc4;z-index:1}
+  .scrub{position:relative;margin:14px 0 0;height:46px}
+  .track{position:absolute;left:0;right:0;top:12px;height:2px;background:rgba(232,234,237,.18)}
+  .fadebar{position:absolute;left:0;top:11px;width:22.22%;height:4px;background:rgba(232,234,237,.4)}
+  .tk{position:absolute;top:6px;width:1px;height:14px;background:rgba(232,234,237,.35)}
+  .tl{position:absolute;top:26px;font:400 11px/1.2 var(--mono);color:var(--faint);transform:translateX(-50%);white-space:nowrap}
+  .tl.l{transform:none}.tl.r{transform:translateX(-100%)}
+  .head{position:absolute;top:0;left:0;width:100%;height:26px;animation:play 1500ms linear 300ms both}
+  .head::before{content:"";position:absolute;left:0;top:0;width:2px;height:26px;background:var(--ink)}
+  @keyframes play{from{transform:translateX(0)}to{transform:translateX(50%)}}
+  .mark45{position:absolute;left:50%;top:-4px;width:0;height:34px;border-left:2px solid var(--neon)}
+  .mark45 span{position:absolute;left:8px;top:-2px;font:400 11.5px/1.2 var(--mono);color:var(--neon);white-space:nowrap}
+  .verbs{display:grid;grid-template-columns:1.4fr .8fr 1.1fr 1fr;border-top:1px solid var(--rule)}
+  .verbs div{padding:10px 18px 12px}
+  .verbs div + div{border-left:1px solid var(--rule)}
+  .verbs b{display:block;font:600 11.5px/1.3 var(--mono);letter-spacing:.1em;color:var(--faint)}
+  .verbs code{display:block;margin-top:4px;font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}
+  .verbs span{display:block;margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--mute)}
+
+  section{padding:84px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:36px}
+  h2{margin:0;font:400 clamp(32px,3.4vw,44px)/1.06 var(--head);letter-spacing:-.025em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+  .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule2)}
+  .four div{padding:18px 20px 6px 0}
+  .four div + div{padding-left:20px;border-left:1px solid var(--rule)}
+  .four h3{margin:0 0 6px;font:400 22px/1.2 var(--head);letter-spacing:-.01em}
+  .four p{margin:0;font-size:15px;color:var(--mute)}
+  .four code{font-size:13px;color:var(--ink)}
+
+  .agent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px}
+  .agent div{border-top:1px solid var(--rule2);padding-top:14px}
+  .agent h3{margin:0 0 6px;font:400 20px/1.25 var(--head)}
+  .agent p{margin:0;font-size:15.5px;color:var(--mute)}
+  .agent code{font-size:13.5px;color:var(--ink)}
+  .quote{margin:0 0 36px;padding:18px 22px;border:1px solid var(--rule2);border-radius:10px;background:var(--panel);font:400 21px/1.45 var(--head);letter-spacing:-.01em;max-width:46em}
+
+  .app{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .app li{padding:16px 18px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .app b{display:block;font:400 18px/1.3 var(--head)}
+  .app small{display:block;margin:2px 0 6px;font:400 12px/1.3 var(--mono);color:var(--faint)}
+  .app span{font-size:15px;color:var(--mute)}
+
+  .inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+  .inst h3{margin:0 0 8px;font:600 15px/1.3 var(--sans)}
+  .inst pre{margin:0;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);font-size:13px;line-height:1.7;overflow-x:auto}
+  .notes{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .notes li{font-size:15px;color:var(--mute);border-top:1px solid var(--rule);padding-top:12px}
+  .notes b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:80ch}
+
+  .r{animation:rise 520ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .intro,.lead{grid-template-columns:minmax(0,1fr);gap:18px}
+    .mgrid{grid-template-columns:minmax(0,1fr)}
+    .code{border-right:0;border-bottom:1px solid var(--rule)}
+    .verbs,.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .verbs div:nth-child(3){border-left:0}
+    .verbs div:nth-child(n+3){border-top:1px solid var(--rule)}
+    .four div:nth-child(3){padding-left:0;border-left:0}
+    .app{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt,.mark span{display:none}
+    .hero{padding:26px 0 52px}
+    .mbar span:last-child{display:none}
+    .verbs,.four,.agent,.app,.inst,.notes{grid-template-columns:minmax(0,1fr)}
+    .verbs div + div{border-left:0;border-top:1px solid var(--rule)}
+    .four div,.four div + div{padding:14px 0 4px;border-left:0;border-top:1px solid var(--rule)}
+    .quote{font-size:18px}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .head{transform:translateX(50%)}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="raea home"><b>raea</b><span>Render Anything Engine</span></a>
+    <nav aria-label="Sections">
+      <a href="#verbs">Four verbs</a>
+      <a class="opt" href="#agents">For agents</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <p class="kick r">Render Anything Engine &middot; video, motion, 3D and games</p>
+          <h1 class="r d1">Tell your AI what to make.</h1>
+          <p class="sub r d2">Videos, motion graphics, 3D and games, written as React and TypeScript, the code your AI already writes, and rendered on your own GPU.</p>
+        </div>
+        <div class="cta r d3">
+          <a class="btn primary" href="#install">Install raea</a>
+          <a class="btn ghost" href="#verbs">See the four verbs</a>
+        </div>
+      </div>
+
+      <div class="monitor r d2" role="group" aria-labelledby="mon-t">
+        <div class="mbar"><span id="mon-t"><b>hello.tsx</b> &middot; the README's first composition</span><span>1920 &times; 1080 &middot; 30 fps &middot; 90 frames</span></div>
+        <div class="mgrid">
+<pre class="code" aria-label="hello.tsx source"><span class="k">import</span> { AbsoluteFill, Composition, interpolate,
+  registerRoot, useCurrentFrame } <span class="k">from</span> <span class="s">"raea"</span>;
+
+<span class="k">function</span> Hello() {
+  <span class="k">const</span> f = useCurrentFrame();
+  <span class="k">return</span> &lt;AbsoluteFill style={{
+    background: <span class="s">"#000"</span>, color: <span class="s">"#fff"</span>, fontSize: 120,
+    opacity: interpolate(f, [0, 20], [0, 1]) }}&gt;
+    Hello
+  &lt;/AbsoluteFill&gt;;
+}
+
+registerRoot(() =&gt; &lt;Composition id=<span class="s">"hello"</span>
+  component={Hello} width={1920} height={1080}
+  fps={30} durationInFrames={90} /&gt;);</pre>
+          <div class="view">
+            <div class="screen" aria-label="Frame 45 of the hello composition: the word Hello in white on black">
+              <span class="hello">Hello</span>
+              <span class="tc" aria-hidden="true">f 45 / 90</span>
+            </div>
+            <div class="scrub" aria-hidden="true">
+              <div class="track"></div>
+              <div class="fadebar"></div>
+              <div class="tk" style="left:0"></div><div class="tk" style="left:22.22%"></div><div class="tk" style="left:calc(100% - 1px)"></div>
+              <span class="tl l" style="left:0">0</span>
+              <span class="tl" style="left:22.22%">20 &middot; fade in done</span>
+              <span class="tl r" style="left:100%">90</span>
+              <div class="head"></div>
+              <div class="mark45"><span>--frame 45 &middot; frame.png</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="verbs">
+          <div><b>RENDER</b><code>raea render hello.tsx -o hello.mp4</code><span>90 frames in about a second on Apple Silicon</span></div>
+          <div><b>PLAY</b><code>raea play</code><span>The same file, live as a game</span></div>
+          <div><b>FRAME</b><code>-o frame.png --frame 45</code><span>One frame for an agent to look at</span></div>
+          <div><b>CHECK</b><code>raea check hello.mp4</code><span>Held against a quality floor</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verbs" aria-labelledby="verbs-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="verbs-h">One file, four ways out.</h2>
+        <p class="lede">A composition is a React component that draws a frame for a given moment. Everything else is a verb on the same file.</p>
+      </div>
+      <div class="four">
+        <div><h3>Render</h3><p>Composited on the GPU and encoded in hardware where the machine has it. On an Apple Silicon Mac the 90 Hello frames take about a second.</p></div>
+        <div><h3>Play</h3><p>Input, physics, sound and 3D, played live with <code>raea play</code> and exported as a program of their own with <code>raea export-game</code>.</p></div>
+        <div><h3>Frame</h3><p>Render a single frame as a PNG, <code>-o frame.png --frame 45</code>, for an agent to look at.</p></div>
+        <div><h3>Check</h3><p><code>raea check</code> catches clipped text, low contrast, unsafe areas, freezes and loudness problems before anyone watches.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agents" aria-labelledby="agents-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="agents-h">Built so an agent can look at its own work.</h2>
+        <p class="lede">One line in the README describes the whole loop.</p>
+      </div>
+      <p class="quote">"Everything it draws stays queryable as data, so an agent can render a frame, look at it, and fix what's wrong without a person in the loop."</p>
+      <div class="agent">
+        <div><h3>Agent skills</h3><p>The installer adds raea's skill to <code>~/.claude/skills</code>; <code>raea skills install --agent NAME</code> adds it to other agents.</p></div>
+        <div><h3>Claude plugin</h3><p>Media an agent opens goes to the raea app, and <code>raea check</code> holds the brief's goals as a turn ends.</p></div>
+        <div><h3>Craft guides</h3><p><code>raea guide</code> prints the floor every edit is held to; <code>raea context PROJECT</code> says what to read first.</p></div>
+        <div><h3>Bug reports</h3><p><code>raea bug TITLE --text TEXT</code> sends words only, with paths, emails and keys taken out; <code>--dry-run</code> shows what would go.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="app-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="app-h">The app, where you watch and mark up.</h2>
+        <p class="lede">You ask in a chat; your own AI, Claude, ChatGPT, Kimi or a local model, writes the raea code and renders it into the project's feed.</p>
+      </div>
+      <ul class="app">
+        <li><b>The chat comes first</b><small>0.1.5</small><span>Projects in a rail, and <code>/goal</code> keeps an agent going until a condition you set holds.</span></li>
+        <li><b>A timeline by hand</b><small>0.1.4</small><span>Trim, split and move clips, speed curves, freeze frames and keys.</span></li>
+        <li><b>Scenes you walk around in</b><small>0.1.3</small><span>Pin comments in a 3D scene and move its parts; changes go back into its code.</span></li>
+        <li><b>Index</b><small>0.1.5</small><span>Folders, drives and Apple Photos made searchable by what's in them, on your Mac.</span></li>
+        <li><b>Review</b><small>0.1.6</small><span>Every comment you leave reaches the agent, and export is one window.</span></li>
+        <li><b>Lighter</b><small>0.1.6</small><span>34% less CPU at rest; the window rests when nothing changes.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="install-h">Free engine, no account.</h2>
+        <p class="lede">Run the installer again to update. raea releases experimentally and often, and the app is unstable for now, especially on Linux and Windows.</p>
+      </div>
+      <div class="inst">
+        <div><h3>macOS and Linux</h3>
+<pre>curl -fsSL https://raea.io/install | sh
+raea init</pre></div>
+        <div><h3>Windows 10 or 11, PowerShell</h3>
+<pre>irm https://raea.io/install.ps1 | iex</pre></div>
+      </div>
+      <ul class="notes">
+        <li><b>Nothing sent on its own</b>No telemetry, crash reports or update checks. <code>RAEA_OFFLINE=1</code> refuses all network.</li>
+        <li><b>Windows needs a GPU driver</b>DirectX 12 or Vulkan; the Visual C++ runtime, FFmpeg and uv ship in its bin folder.</li>
+        <li><b>3D on Bevy 0.20</b>Cameras, lights, materials, glTF and Gaussian splats; three.js runs inside &lt;R3F&gt; or &lt;Three program&gt;.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Copy, code, commands and app notes from the raea README, read December 29, 2026; the viewer draws frame 45 of the README's Hello composition in the browser, and its timings are illustrative.</p>
+    <p>Functional Source License 1.1, ALv2 Future License: each version becomes Apache-2.0 two years after its release. <a href="https://github.com/shinyobjectz/raea">github.com/shinyobjectz/raea</a></p>
+  </div>
+</footer>
+</body>
+</html>

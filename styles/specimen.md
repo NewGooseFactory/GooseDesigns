@@ -1,9 +1,10 @@
 ﻿# Style — specimen
 
-12 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+13 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-29](../days/2026-12-29/) | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | compile-teal | Mount the seven artifact types Knowledge Compilation generates as specimen plates beside the source document they came from, so "one document, compiled seven ways" is something you can count | Seven numbered plates turn a feature list into an inventory you can count | [png](../days/2026-12-29/02-ragflow.png) |
 | [2026-12-23](../days/2026-12-23/) | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | avoid-red | Set the README's own example output, one spa prompt turned into a pattern, a style, five colors, a type pairing and an AVOID list, as a specimen plate, and spend the red only on the anti-patterns struck through | Striking through what the agent must not do sells "design intelligence" better than the palette does | [png](../days/2026-12-23/01-ui-ux-pro-max-skill.png) |
 | [2026-12-15](../days/2026-12-15/) | [openai/plugins](https://github.com/openai/plugins) | manifest-cobalt | Pin the one plugin that carries every surface as a specimen plate, and count how many of the 65 plugins ship each part | The census makes "optional" concrete, only the manifest is universal and hooks appear exactly once | [png](../days/2026-12-15/02-openai-plugins.png) |
 | [2026-10-09](../days/2026-10-09/) | [twostraws/SwiftUI-Agent-Skill](https://github.com/twostraws/SwiftUI-Agent-Skill) | fix-blue | Print six of the skill's own rules as a specimen sheet, the call a model tends to write struck through above the call the skill asks for | A struck-through specimen makes an invisible class of mistake visible, which is exactly what the skill sells | [png](../days/2026-10-09/02-swiftui-agent-skill.png) |

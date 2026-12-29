@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAGFlow: one document, compiled seven ways (concept)</title>
+<meta name="description" content="Concept landing page for RAGFlow, an open source RAG engine that grew into context infrastructure.">
+<style>
+  :root{
+    --paper:#eef0ec;--card:#fbfbf8;--ink:#16191c;--mute:#4c5257;--faint:#5f656b;
+    --rule:rgba(22,25,28,.14);--rule2:rgba(22,25,28,.32);
+    --teal:#0f6b63;--teal-soft:#d7e6e2;
+    --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:62px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:700 21px/1 var(--serif);white-space:nowrap}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:44px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:52px;align-items:center}
+  .kick{margin:0 0 16px;font:400 13.5px/1.4 var(--mono);color:var(--faint)}
+  .kick b{color:var(--teal);font-weight:400}
+  h1{margin:0;font:400 clamp(40px,4.4vw,58px)/1.05 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+  h1 em{font-style:italic;color:var(--teal)}
+  .sub{margin:22px 0 0;max-width:30em;font-size:17.5px;line-height:1.6;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:6px;border:1px solid var(--ink);font:600 15.5px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--card)}
+  .btn.primary:hover{background:#2a2f33}
+  .btn.ghost:hover{background:rgba(22,25,28,.06)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint)}
+
+  .cabinet{margin:0}
+  .cab-h{display:flex;justify-content:space-between;gap:12px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--rule2);font:400 12px/1.3 var(--mono);letter-spacing:.08em;color:var(--faint)}
+  .cab-h b{color:var(--ink);font-weight:400}
+  .plates{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .plate{border:1px solid var(--rule2);border-radius:3px;background:var(--card);padding:10px 10px 8px;animation:rise 520ms var(--ease) both}
+  .plate svg{display:block;width:100%;height:auto}
+  .plate p{margin:6px 0 0;display:flex;justify-content:space-between;gap:6px;font:400 13.5px/1.2 var(--serif)}
+  .plate p span{font:italic 400 12.5px/1.2 var(--serif);color:var(--faint)}
+  .plate.src{background:var(--ink);border-color:var(--ink)}
+  .plate.src p{color:var(--card)}
+  .plate.src p span{color:#c9cdd1}
+  .p2{animation-delay:120ms}.p3{animation-delay:170ms}.p4{animation-delay:220ms}.p5{animation-delay:270ms}.p6{animation-delay:320ms}.p7{animation-delay:370ms}.p8{animation-delay:420ms}
+  .ln{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .lt{fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .dt{fill:var(--teal)}
+  .dk{fill:var(--ink)}
+  .bar{fill:#c3c8cb}
+  .bar2{fill:#8c9399}
+  .tx{font:400 8.5px var(--mono);fill:var(--mute)}
+  .cabinet figcaption{margin-top:12px;font-size:14px;line-height:1.55;color:var(--faint);max-width:60ch}
+
+  section{padding:84px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:36px}
+  h2{margin:0;font:400 clamp(30px,3.2vw,42px)/1.1 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .comp{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule2)}
+  .comp li{padding:16px 18px 6px 0}
+  .comp li + li{padding-left:18px;border-left:1px solid var(--rule)}
+  .comp b{display:block;font:400 19px/1.3 var(--serif);margin-bottom:4px}
+  .comp span{font-size:15px;color:var(--mute)}
+
+  .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule2);border-radius:4px;background:var(--card);margin-bottom:28px}
+  .modes div{padding:14px 18px}
+  .modes div + div{border-left:1px solid var(--rule)}
+  .modes b{display:block;font:400 22px/1.2 var(--serif)}
+  .modes i{display:block;margin-top:8px;height:4px;border-radius:2px;background:var(--teal-soft)}
+  .modes i em{display:block;height:100%;border-radius:2px;background:var(--teal)}
+  .steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .steps li{counter-increment:s;padding-top:12px;border-top:2px solid var(--ink);font-size:15.5px;color:var(--mute)}
+  .steps li::before{content:"Step " counter(s);display:block;font:400 12px/1.3 var(--mono);letter-spacing:.06em;color:var(--teal);margin-bottom:4px}
+  .steps b{display:block;color:var(--ink);font:400 18px/1.3 var(--serif)}
+  .cite{margin:28px 0 0;padding:16px 20px;border-left:3px solid var(--teal);background:var(--card);max-width:60em;font-size:15.5px;color:var(--mute)}
+  .cite b{color:var(--ink)}
+
+  .srcs{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .srcs li{padding:6px 12px;border:1px solid var(--rule2);border-radius:999px;font-size:14.5px;background:var(--card)}
+  .qual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+  .qual div{border-top:1px solid var(--rule2);padding-top:12px}
+  .qual b{display:block;font:400 19px/1.3 var(--serif);margin-bottom:4px}
+  .qual span{font-size:15px;color:var(--mute)}
+
+  .dep{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}
+  .dep pre{margin:0;padding:14px 16px;border:1px solid var(--rule2);border-radius:4px;background:var(--card);font-size:13px;line-height:1.75;overflow-x:auto}
+  .dep pre .c{color:var(--faint)}
+  .req{margin:0;padding:0;list-style:none}
+  .req li{padding:10px 0;border-top:1px solid var(--rule);font-size:15.5px;color:var(--mute)}
+  .req li:first-child{border-top:0;padding-top:0}
+  .req b{color:var(--ink);font-weight:600}
+  .req code{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:80ch}
+
+  .r{animation:rise 520ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .cabinet{max-width:640px}
+    .lead,.dep{grid-template-columns:minmax(0,1fr);gap:16px}
+    .comp,.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+    .comp li:nth-child(3){padding-left:0;border-left:0}
+    .qual{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt,.mark span{display:none}
+    .hero{padding:32px 0 56px}
+    .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cab-h span:last-child{display:none}
+    .comp,.steps{grid-template-columns:minmax(0,1fr)}
+    .comp li,.comp li + li{padding:14px 0 4px;border-left:0;border-top:1px solid var(--rule)}
+    .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .modes div:nth-child(3){border-left:0}
+    .modes div:nth-child(n+3){border-top:1px solid var(--rule)}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="RAGFlow home"><b>RAGFlow</b><span>infiniflow</span></a>
+    <nav aria-label="Sections">
+      <a href="#compile">Compile</a>
+      <a class="opt" href="#retrieve">Retrieve</a>
+      <a href="#deploy">Deploy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">Agent-native database &middot; <b>Apache-2.0</b></p>
+        <h1 class="r d1">One document, <em>compiled seven ways.</em></h1>
+        <p class="sub r d2">RAGFlow began as a retrieval-augmented generation engine and grew into context infrastructure. It reads complex files, chunks them by template and compiles them into wikis, graphs, trees, page indexes, mind maps, timelines and skills, with citations you can trace.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#deploy">Deploy with Docker</a>
+          <a class="btn ghost" href="#retrieve">How it retrieves</a>
+        </div>
+        <p class="fine r d4">RAGFlow 1.0.0 shipped on November 6, 2026. A hosted service runs at cloud.ragflow.io.</p>
+      </div>
+
+      <figure class="cabinet" aria-labelledby="cab-cap">
+        <div class="cab-h"><span><b>PLATES I TO VIII</b> &middot; KNOWLEDGE COMPILATION</span><span>one source, seven templates</span></div>
+        <ul class="plates">
+          <li class="plate src">
+            <svg viewBox="0 0 120 84" aria-hidden="true">
+              <rect x="30" y="6" width="60" height="74" rx="2" fill="#fbfbf8"/>
+              <rect x="37" y="14" width="38" height="4" rx="1" fill="#16191c"/>
+              <rect x="37" y="23" width="46" height="2.5" rx="1" fill="#8c9399"/><rect x="37" y="29" width="42" height="2.5" rx="1" fill="#8c9399"/>
+              <rect x="37" y="36" width="20" height="16" fill="none" stroke="#16191c" stroke-width="1.2"/><path d="M37 41 H57 M37 46 H57 M47 36 V52" stroke="#16191c" stroke-width="1"/>
+              <rect x="61" y="36" width="22" height="16" fill="#c3c8cb"/>
+              <rect x="37" y="58" width="46" height="2.5" rx="1" fill="#8c9399"/><rect x="37" y="64" width="40" height="2.5" rx="1" fill="#8c9399"/><rect x="37" y="70" width="44" height="2.5" rx="1" fill="#8c9399"/>
+            </svg>
+            <p>Source <span>Pl. I</span></p>
+          </li>
+          <li class="plate p2">
+            <svg viewBox="0 0 120 84" aria-hidden="true">
+              <rect class="bar2" x="10" y="10" width="62" height="6" rx="1"/>
+              <rect class="bar" x="10" y="24" width="64" height="3" rx="1"/><rect class="bar" x="10" y="31" width="58" height="3" rx="1"/>
+              <path class="lt" d="M10 41 H34"/><rect class="bar" x="38" y="39.5" width="34" height="3" rx="1"/>
+              <rect class="bar" x="10" y="49" width="62" height="3" rx="1"/><path class="lt" d="M44 59 H70"/><rect class="bar" x="10" y="57.5" width="30" height="3" rx="1"/>
+              <path class="ln" d="M84 10 V74"/>
+              <path class="lt" d="M92 14 H112 M92 24 H108 M92 34 H112 M92 44 H104"/>
+            </svg>
+            <p>Wiki <span>Pl. II</span></p>
+          </li>
+          <li class="plate p3">
+            <svg viewBox="0 0 120 84" aria-hidden="true">
+              <path class="ln" d="M60 42 L28 20 M60 42 L94 18 M60 42 L30 66 M60 42 L92 64 M28 20 L94 18 M30 66 L92 64"/>
+              <circle class="dt" cx="60" cy="42" r="6"/>
+              <circle class="dk" cx="28" cy="20" r="4"/><circle class="dk" cx="94" cy="18" r="4"/><circle class="dk" cx="30" cy="66" r="4"/><circle class="dk" cx="92" cy="64" r="4"/>
+            </svg>
+            <p>Graph <span>Pl. III</span></p>
+          </li>
+          <li class="plate p4">
+            <svg viewBox="0 0 120 84" aria-hidden="true">
+              <path class="ln" d="M60 16 V28 M32 28 H88 M32 28 V40 M88 28 V40 M32 52 V60 M20 60 H44 M20 60 V68 M44 60 V68 M88 52 V60 M76 60 H100 M76 60 V68 M100 60 V68"/>
+              <rect class="dt" x="50" y="6" width="20" height="10" rx="2"/>
+              <rect class="dk" x="24" y="40" width="16" height="12" rx="2"/><rect class="dk" x="80" y="40" width="16" height="12" rx="2"/>
+              <circle class="dk" cx="20" cy="72" r="3.5"/><circle class="dk" cx="44" cy="72" r="3.5"/><circle class="dk" cx="76" cy="72" r="3.5"/><circle class="dk" cx="100" cy="72" r="3.5"/>
+            </svg>
+            <p>Tree <span>Pl. IV</span></p>
+          </li>
+          <li class="plate p5">
+            <svg viewBox="0 0 120 84" aria-hidden="true">
+              <rect class="bar2" x="12" y="10" width="40" height="5" rx="1"/>
+              <rect class="bar" x="12" y="24" width="38" height="3" rx="1"/><path class="ln" d="M54 26 H96" stroke-dasharray="1.5 3"/><rect class="dt" x="100" y="23" width="8" height="5" rx="1"/>
+              <rect class="bar" x="20" y="36" width="34" height="3" rx="1"/><path class="ln" d="M58 38 H96" stroke-dasharray="1.5 3"/><rect class="dk" x="100" y="35" width="8" height="5" rx="1"/>
+              <rect class="bar" x="20" y="48" width="28" height="3" rx="1"/><path class="ln" d="M52 50 H96" stroke-dasharray="1.5 3"/><rect class="dk" x="100" y="47" width="8" height="5" rx="1"/>
+              <rect class="bar" x="12" y="60" width="42" height="3" rx="1"/><path class="ln" d="M58 62 H96" stroke-dasharray="1.5 3"/><rect class="dt" x="100" y="59" width="8" height="5" rx="1"/>
+            </svg>
+            <p>PageIndex <span>Pl. V</span></p>
+          </li>
+          <li class="plate p6">
+            <svg viewBox="0 0 120 84" aria-hidden="true">
+              <path class="ln" d="M60 42 C44 42 40 22 22 20 M60 42 C44 42 40 62 22 64 M60 42 C76 42 80 20 98 18 M60 42 C76 42 82 44 100 42 M60 42 C76 42 80 64 98 66"/>
+              <ellipse cx="60" cy="42" rx="14" ry="8" fill="#0f6b63"/>
+              <rect class="bar2" x="8" y="17" width="14" height="5" rx="2"/><rect class="bar2" x="8" y="61" width="14" height="5" rx="2"/><rect class="bar2" x="98" y="15" width="14" height="5" rx="2"/><rect class="bar2" x="100" y="39" width="12" height="5" rx="2"/><rect class="bar2" x="98" y="63" width="14" height="5" rx="2"/>
+            </svg>
+            <p>Mind map <span>Pl. VI</span></p>
+          </li>
+          <li class="plate p7">
+            <svg viewBox="0 0 120 84" aria-hidden="true">
+              <path class="ln" d="M8 46 H112"/>
+              <path class="ln" d="M20 40 V52 M46 40 V52 M74 40 V52 M100 40 V52"/>
+              <circle class="dk" cx="20" cy="46" r="3.5"/><circle class="dk" cx="46" cy="46" r="3.5"/><circle class="dt" cx="74" cy="46" r="4.5"/><circle class="dk" cx="100" cy="46" r="3.5"/>
+              <rect class="bar" x="10" y="24" width="22" height="3" rx="1"/><rect class="bar" x="36" y="62" width="22" height="3" rx="1"/><rect class="bar2" x="62" y="24" width="24" height="3" rx="1"/><rect class="bar" x="88" y="62" width="22" height="3" rx="1"/>
+            </svg>
+            <p>Timeline <span>Pl. VII</span></p>
+          </li>
+          <li class="plate p8">
+            <svg viewBox="0 0 120 84" aria-hidden="true">
+              <path class="ln" d="M30 8 H78 L92 22 V78 H30 Z M78 8 V22 H92"/>
+              <path class="lt" d="M38 22 H58 M38 32 H50"/>
+              <text class="tx" x="38" y="47">name:</text><rect class="bar" x="66" y="43" width="18" height="3" rx="1"/>
+              <text class="tx" x="38" y="58">description:</text>
+              <rect class="bar" x="38" y="63" width="44" height="3" rx="1"/><rect class="bar" x="38" y="69" width="36" height="3" rx="1"/>
+            </svg>
+            <p>Skill <span>Pl. VIII</span></p>
+          </li>
+        </ul>
+        <figcaption id="cab-cap">The seven artifact types RAGFlow's Knowledge Compilation generates, each drawn from the same source document. The names are the README's; the drawings are illustrative.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="compile" aria-labelledby="compile-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="compile-h">Compile once. Reuse the shape that fits.</h2>
+        <p class="lede">Knowledge Compilation turns content at the document and dataset levels into structured knowledge artifacts, chosen by template for different kinds of organization and reuse.</p>
+      </div>
+      <ul class="comp">
+        <li><b>Two levels</b><span>Compile a single document or a whole dataset.</span></li>
+        <li><b>Seven templates</b><span>Wikis, graphs, trees, PageIndex, mind maps, timelines and skills.</span></li>
+        <li><b>Your rules</b><span>Configure the compilation models and the processing rules.</span></li>
+        <li><b>Living artifacts</b><span>View, update and regenerate what was compiled.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="retrieve" aria-labelledby="retrieve-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="retrieve-h">Retrieval that can think in rounds.</h2>
+        <p class="lede">For complex questions the model gathers context over several rounds of retrieval and reasoning. Four thinking modes set how deep it goes.</p>
+      </div>
+      <div class="modes" role="list" aria-label="Thinking modes">
+        <div role="listitem"><b>Low</b><i><em style="width:25%"></em></i></div>
+        <div role="listitem"><b>Medium</b><i><em style="width:50%"></em></i></div>
+        <div role="listitem"><b>High</b><i><em style="width:75%"></em></i></div>
+        <div role="listitem"><b>Ultra</b><i><em style="width:100%"></em></i></div>
+      </div>
+      <ol class="steps">
+        <li><b>Analyze</b>The model reads the question first.</li>
+        <li><b>Break it down</b>When needed, it splits the question apart.</li>
+        <li><b>Retrieve</b>It pulls knowledge for each part.</li>
+        <li><b>Verify</b>It checks the evidence before answering.</li>
+      </ol>
+      <p class="cite"><b>Grounded citations.</b> Chunking is visualized so a person can step in, and answers carry key references and traceable citations.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="quality-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="quality-h">Quality in, quality out.</h2>
+        <p class="lede">Deep document understanding extracts knowledge from unstructured data with complicated formats, from these sources and more.</p>
+      </div>
+      <ul class="srcs" aria-label="Supported sources">
+        <li>Word</li><li>PowerPoint</li><li>Excel</li><li>TXT</li><li>Images</li><li>PDFs</li><li>Scanned copies</li><li>Structured data</li><li>Web pages</li>
+      </ul>
+      <div class="qual">
+        <div><b>Template-based chunking</b><span>Intelligent and explainable, with plenty of templates to choose from.</span></div>
+        <div><b>Multiple recall</b><span>Paired with fused re-ranking, over configurable LLMs and embedding models.</span></div>
+        <div><b>Agent skills and MCP</b><span>A plugin with skills to deploy RAGFlow, use its MCP retrieval tools and script it from Python.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deploy" aria-labelledby="deploy-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="deploy-h">Run it on your own machine.</h2>
+        <p class="lede">Docker is the quick path for evaluation, integration testing and production. Launching from source is for developing RAGFlow itself.</p>
+      </div>
+      <div class="dep">
+<pre aria-label="Docker deployment"><span class="c"># clone, pick the release tag, start</span>
+git clone https://github.com/infiniflow/ragflow.git
+cd ragflow/docker
+git checkout v1.1.0
+docker compose -f docker-compose.yml up -d
+
+<span class="c"># ready when this returns 200</span>
+curl -f http://localhost/api/v1/system/healthz</pre>
+        <ul class="req">
+          <li><b>Start with</b> 4 CPU cores, 16 GB RAM and 50 GB of disk; needs grow with your data and models.</li>
+          <li><b>Docker</b> 24.0.0 or newer, with Compose v2.26.1 or newer.</li>
+          <li><b>Then</b> add an LLM, an embedding model and a reranker on the model provider page.</li>
+          <li><b>From your agent</b> the plugin's MCP config points at <code>http://127.0.0.1:9380/api/v1/mcp</code> with <code>RAGFLOW_API_KEY</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Copy, features, modes, sources and commands from the RAGFlow README, read December 29, 2026; the eight plates are illustrative drawings of the artifact types it names.</p>
+    <p>Apache-2.0. <a href="https://github.com/infiniflow/ragflow">github.com/infiniflow/ragflow</a></p>
+  </div>
+</footer>
+</body>
+</html>
