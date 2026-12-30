@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoxCPM2: direct the voice in the line itself (concept)</title>
+<meta name="description" content="Concept landing page for VoxCPM2, a tokenizer-free text-to-speech model with voice design and controllable cloning.">
+<style>
+  :root{
+    --paper:#f6f2ea;--page:#fffdf9;--ink:#1b1916;--mute:#57524b;--faint:#6c665e;
+    --rule:rgba(27,25,22,.13);--rule2:rgba(27,25,22,.28);
+    --plum:#6b2a5a;--plum-soft:rgba(107,42,90,.08);
+    --serif:Garamond,"EB Garamond","Book Antiqua",Georgia,serif;
+    --script:"Courier New",Courier,monospace;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:62px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:700 23px/1 var(--serif);white-space:nowrap}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:48px 0 80px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:56px;align-items:center}
+  .kick{margin:0 0 18px;font:400 13.5px/1.4 var(--mono);color:var(--faint)}
+  h1{margin:0;font:400 clamp(44px,5vw,66px)/1.02 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+  h1 em{color:var(--plum)}
+  .sub{margin:24px 0 0;max-width:29em;font:400 21px/1.5 var(--serif);color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);font:600 15.5px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#3a362f}
+  .btn.ghost:hover{background:rgba(27,25,22,.06)}
+  .fine{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;line-height:1.55;color:var(--faint);max-width:36em}
+
+  .script{margin:0}
+  .page{position:relative;background:var(--page);border:1px solid var(--rule2);padding:34px 40px 30px;box-shadow:0 1px 0 rgba(27,25,22,.06),0 18px 40px -28px rgba(27,25,22,.35)}
+  .pn{position:absolute;top:14px;right:20px;font:400 14px/1 var(--script);color:var(--faint)}
+  .blk{margin:0 0 22px;font:400 15.5px/1.5 var(--script);animation:rise 520ms var(--ease) both}
+  .blk:last-child{margin-bottom:0}
+  .b1{animation-delay:280ms}.b2{animation-delay:420ms}.b3{animation-delay:560ms}
+  .cue{display:block;margin-left:34%;letter-spacing:.02em}
+  .ref{display:block;margin-left:22%;color:var(--faint)}
+  .par{display:block;margin-left:22%;margin-right:12%;color:var(--plum)}
+  .line{display:block;margin-left:8%;margin-right:8%}
+  .script figcaption{margin-top:14px;font-size:14px;line-height:1.55;color:var(--faint);max-width:58ch}
+
+  section{padding:84px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:36px}
+  h2{margin:0;font:400 clamp(32px,3.4vw,46px)/1.05 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+  .modes div{padding:18px 22px 8px 0}
+  .modes div + div{padding-left:22px;border-left:1px solid var(--rule)}
+  .modes h3{margin:0 0 4px;font:400 26px/1.2 var(--serif)}
+  .modes .needs{display:block;margin-bottom:10px;font:400 12.5px/1.4 var(--mono);color:var(--plum)}
+  .modes p{margin:0;font-size:15.5px;color:var(--mute)}
+  .vary{margin:22px 0 0;font:italic 400 19px/1.5 var(--serif);color:var(--mute);max-width:46em}
+
+  .how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px}
+  .how div{border-top:1px solid var(--rule2);padding-top:14px}
+  .how h3{margin:0 0 6px;font:400 22px/1.25 var(--serif)}
+  .how p{margin:0;font-size:15.5px;color:var(--mute)}
+
+  .ver{width:100%;border-collapse:collapse;margin-top:40px;font-size:15px}
+  .ver th,.ver td{text-align:left;padding:11px 14px 11px 0;border-top:1px solid var(--rule)}
+  .ver thead th{font:400 12px/1.3 var(--mono);letter-spacing:.04em;color:var(--faint);border-top:2px solid var(--ink)}
+  .ver thead th.now{color:var(--plum)}
+  .ver tbody th{font:400 17px/1.3 var(--serif);color:var(--ink)}
+  .ver td{font-variant-numeric:tabular-nums;color:var(--mute)}
+  .ver td.now{color:var(--ink);font-weight:600}
+  .tscroll{overflow-x:auto}
+
+  .run{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+  .run h3{margin:0 0 6px;font:400 22px/1.25 var(--serif)}
+  .run p{margin:0 0 10px;font-size:15px;color:var(--mute)}
+  .run pre{margin:0;padding:12px 14px;border:1px solid var(--rule2);background:var(--page);font-size:12.5px;line-height:1.7;overflow-x:auto}
+  .langs{margin:36px 0 0;font:400 18px/1.7 var(--serif);color:var(--mute);max-width:60em}
+  .langs b{font:400 12.5px/1.3 var(--mono);color:var(--plum);display:block;margin-bottom:6px;letter-spacing:.04em}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:80ch}
+
+  .r{animation:rise 520ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .script{max-width:620px}
+    .lead{grid-template-columns:minmax(0,1fr);gap:16px}
+    .modes{grid-template-columns:minmax(0,1fr)}
+    .modes div,.modes div + div{padding:16px 0 8px;border-left:0;border-top:1px solid var(--rule)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt,.mark span{display:none}
+    .hero{padding:32px 0 56px}
+    .sub{font-size:19px}
+    .page{padding:30px 18px 22px}
+    .blk{font-size:14px}
+    .cue{margin-left:24%}.ref,.par{margin-left:12%;margin-right:4%}.line{margin-left:2%;margin-right:2%}
+    .how,.run{grid-template-columns:minmax(0,1fr)}
+    .ver{min-width:520px}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="VoxCPM home"><b>VoxCPM2</b><span>OpenBMB</span></a>
+    <nav aria-label="Sections">
+      <a href="#modes">Three ways in</a>
+      <a class="opt" href="#how">How it sounds</a>
+      <a href="#run">Run it</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">Tokenizer-free text-to-speech &middot; Apache-2.0</p>
+        <h1 class="r d1">Direct the voice <em>in the line itself.</em></h1>
+        <p class="sub r d2">A 2B model trained on over two million hours of multilingual speech, speaking 30 languages. Describe a voice in parentheses and it designs one; give it a short clip and it clones one, in 48kHz audio.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#modes">See the three ways in</a>
+          <a class="btn ghost" href="#run">Run it locally</a>
+        </div>
+        <p class="fine r d4">Voice cloning can produce highly realistic speech. The README strictly forbids using VoxCPM for impersonation, fraud or disinformation, and recommends clearly marking AI-generated audio.</p>
+      </div>
+
+      <figure class="script r d2" aria-labelledby="script-cap">
+        <div class="page">
+          <span class="pn" aria-hidden="true">1.</span>
+          <p class="blk b1"><span class="cue">VOICE DESIGN</span><span class="par">(A young woman, gentle and sweet voice)</span><span class="line">Hello, welcome to VoxCPM2!</span></p>
+          <p class="blk b2"><span class="cue">CONTROLLABLE CLONE</span><span class="ref">+ voice.wav</span><span class="par">(slightly faster, cheerful tone)</span><span class="line">This is a cloned voice with style control.</span></p>
+          <p class="blk b3"><span class="cue">ULTIMATE CLONE</span><span class="ref">+ voice.wav and its transcript</span><span class="line">This is an ultimate cloning demonstration using VoxCPM2.</span></p>
+        </div>
+        <figcaption id="script-cap">Three ways in, set as a screenplay page. The lines are the README's own examples, and the parenthetical is its syntax for directing a voice: a description in parentheses at the start of the text.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="modes" aria-labelledby="modes-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="modes-h">Three ways to a voice.</h2>
+        <p class="lede">Each step up asks for a little more from you: a description, then a reference clip, then the clip's transcript.</p>
+      </div>
+      <div class="modes">
+        <div><h3>Voice Design</h3><span class="needs">needs: a description</span><p>A brand-new voice from natural language alone, gender, age, tone, emotion and pace, with no reference audio.</p></div>
+        <div><h3>Controllable Cloning</h3><span class="needs">needs: a short reference clip</span><p>Clones the timbre, with optional style guidance to steer emotion, pace and expression.</p></div>
+        <div><h3>Ultimate Cloning</h3><span class="needs">needs: the clip and its transcript</span><p>Continues seamlessly from the reference, preserving timbre, rhythm, emotion and style.</p></div>
+      </div>
+      <p class="vary">Design and controllable cloning can vary between runs; the README suggests generating one to three times to land the voice you want.</p>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="how-h">No tokenizer in the middle.</h2>
+        <p class="lede">VoxCPM generates continuous speech representations end to end with a diffusion autoregressive architecture, instead of predicting discrete audio tokens.</p>
+      </div>
+      <div class="how">
+        <div><h3>48kHz out of a 16kHz clip</h3><p>AudioVAE V2's asymmetric encode and decode adds super-resolution built in, so no external upsampler is needed.</p></div>
+        <div><h3>No language tag</h3><p>Type in any of the 30 supported languages and it speaks it, plus nine Chinese dialects.</p></div>
+        <div><h3>Prosody from the text</h3><p>Context-aware synthesis infers fitting prosody and expressiveness from what the line says.</p></div>
+        <div><h3>Streams in real time</h3><p>A real-time factor as low as about 0.3 on an RTX 4090, and about 0.13 with Nano-vLLM or vLLM-Omni.</p></div>
+      </div>
+      <div class="tscroll">
+        <table class="ver">
+          <thead><tr><th scope="col">Version</th><th scope="col" class="now">VoxCPM2</th><th scope="col">VoxCPM1.5</th><th scope="col">VoxCPM-0.5B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Status</th><td class="now">Latest</td><td>Stable</td><td>Legacy</td></tr>
+            <tr><th scope="row">Backbone</th><td class="now">2B</td><td>0.6B</td><td>0.5B</td></tr>
+            <tr><th scope="row">Sample rate</th><td class="now">48kHz</td><td>44.1kHz</td><td>16kHz</td></tr>
+            <tr><th scope="row">Languages</th><td class="now">30</td><td>2, zh and en</td><td>2, zh and en</td></tr>
+            <tr><th scope="row">Voice design</th><td class="now">Yes</td><td>No</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="run" aria-labelledby="run-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="run-h">Run it where you are.</h2>
+        <p class="lede">From a Python script to a multi-tenant server to a laptop with no Python at all.</p>
+      </div>
+      <div class="run">
+        <div><h3>Python</h3><p>Python 3.10 to 3.12, PyTorch 2.5.0 or newer, CUDA 12.0 or newer.</p>
+<pre>pip install voxcpm</pre></div>
+        <div><h3>Command line</h3><p>Voice design needs no reference audio.</p>
+<pre>voxcpm design \
+  --text "VoxCPM2 brings studio-quality multilingual speech synthesis." \
+  --output out.wav</pre></div>
+        <div><h3>A server</h3><p>vLLM-Omni serves an OpenAI-compatible <code>/v1/audio/speech</code> endpoint.</p>
+<pre>vllm serve openbmb/VoxCPM2 --omni --port 8000</pre></div>
+        <div><h3>On device</h3><p>llama.cpp-omni runs GGUF weights on CPU, Metal, CUDA or Vulkan, about 1.76 real-time factor at Q8_0 on an Apple M4 Pro.</p>
+<pre>cmake --build build --target voxcpm2-cli -j</pre></div>
+      </div>
+      <p class="langs"><b>30 LANGUAGES</b>Arabic, Burmese, Chinese, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Khmer, Korean, Lao, Malay, Norwegian, Polish, Portuguese, Russian, Spanish, Swahili, Swedish, Tagalog, Thai, Turkish, Vietnamese</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Modes, examples, versions, figures and commands from the VoxCPM README, read December 30, 2026. Weights and code are Apache-2.0 and free for commercial use; impersonation, fraud and disinformation are strictly forbidden.</p>
+    <p><a href="https://github.com/OpenBMB/VoxCPM">github.com/OpenBMB/VoxCPM</a></p>
+  </div>
+</footer>
+</body>
+</html>

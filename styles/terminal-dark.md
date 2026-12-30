@@ -2,10 +2,11 @@
 
 Near-black dev-tool aesthetic (Linear / Vercel / Raycast). One electric accent per mock, mono details.
 
-35 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+36 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-30](../days/2026-12-30/) | [cursor/plugins](https://github.com/cursor/plugins) | gate-amber | Run the README's six auto-merge conditions as one illustrative decision log, each line passing in amber before the verdict, so the line between merging alone and waiting for a person is the hero | Ending the log on "any miss: wait for a person" makes the automation read as a narrow exception, not a loophole | [png](../days/2026-12-30/01-plugins.png) |
 | [2026-12-22](../days/2026-12-22/) | [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | xhr-violet | Show an illustrative network capture where only the three data requests light up in violet, each numbered to the typed method it becomes in the generated client | Numbering three requests to three methods explains the product faster than any before-and-after | [png](../days/2026-12-22/03-reverse-api-engineer.png) |
 | [2026-12-16](../days/2026-12-16/) | [Zaneris/passenger](https://github.com/Zaneris/passenger) | rewind-cyan | Draw a debug stop the way the README describes it, with the calls that led there and their values, the stop line in cyan and the code ahead grayed because it won't run | Showing the past and the impossible future around one stop sells time-travel debugging faster than any feature list | [png](../days/2026-12-16/02-passenger.png) |
 | [2026-10-16](../days/2026-10-16/) | [android/skills](https://github.com/android/skills) | gap-green | Print the whole skill tree and mark in place the one area the README deprioritizes, basic Jetpack Compose | Showing the gap the library chose not to fill makes "eval-driven" concrete in a way a feature list cannot | [png](../days/2026-10-16/01-android-skills.png) |

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firecrawl: scrape locally, know when the cloud stepped in (concept)</title>
+<meta name="description" content="Concept landing page for Firecrawl, knowledge infrastructure that connects agents to the web and to Alexandria.">
+<style>
+  :root{
+    --bg:#ffffff;--ink:#111111;--mute:#474747;--faint:#616161;
+    --rule:rgba(17,17,17,.14);--rule2:#111111;
+    --red:#e10600;
+    --sans:"Neue Haas Grotesk Text Pro","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule2)}
+  .top .wrap{height:58px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{text-decoration:none;font:400 20px/1 var(--sans);letter-spacing:-.01em;white-space:nowrap}
+  .mark span{color:var(--red)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;white-space:nowrap;color:var(--mute);transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:30px 0 70px}
+  .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .kick{grid-column:1 / span 6;margin:0 0 14px;font-size:14px;color:var(--faint)}
+  h1{grid-column:1 / span 9;margin:0;font:400 clamp(44px,5.4vw,72px)/.98 var(--sans);letter-spacing:-.04em}
+  .aside{grid-column:10 / span 3;align-self:end;margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+  .board{margin-top:34px;border-top:2px solid var(--ink)}
+  .cols{display:grid;grid-template-columns:5fr 2fr 5fr;column-gap:24px}
+  .col h2{margin:0;padding-top:10px;font:400 clamp(56px,7.2vw,96px)/.9 var(--sans);letter-spacing:-.05em}
+  .col p.where{margin:10px 0 14px;font-size:14px;color:var(--faint)}
+  .col ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+  .col li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:16px}
+  .col li span{color:var(--faint);font-size:14px}
+  .cross{position:relative;padding-top:78px}
+  .cross svg{display:block;width:100%;height:auto;overflow:visible}
+  .arr{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 700ms var(--ease) 500ms both}
+  .head{fill:var(--red);opacity:0;animation:show 160ms ease-out 1150ms both}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes show{to{opacity:1}}
+  .cross p{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink)}
+  .stamp{display:inline-block;margin-top:12px;padding:6px 8px;border:2px solid var(--red);font:400 12.5px/1.3 var(--mono);color:var(--red);transform:rotate(-2deg);opacity:0;animation:stamp 200ms var(--ease) 1300ms both}
+  @keyframes stamp{from{opacity:0;transform:rotate(-2deg) scale(1.15)}to{opacity:1;transform:rotate(-2deg)}}
+  .baseline{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;margin-top:22px;padding-top:14px;border-top:2px solid var(--ink);align-items:center}
+  .baseline code{font-size:15px}
+  .baseline p{margin:0;font-size:15px;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border:2px solid var(--ink);font:400 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--bg)}
+  .btn.primary:hover{background:#333}
+  .btn.ghost:hover{background:#f2f2f2}
+  .cta code{font-size:13.5px;color:var(--faint);margin-left:8px}
+
+  section{padding:80px 0;border-top:2px solid var(--ink)}
+  .lead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-bottom:34px}
+  .lead h2{grid-column:1 / span 6;margin:0;font:400 clamp(34px,3.8vw,50px)/1.02 var(--sans);letter-spacing:-.035em}
+  .lead p{grid-column:8 / span 5;margin:0;align-self:end;color:var(--mute)}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:16px}
+  .tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--rule)}
+  .tbl thead th{font-size:13px;color:var(--faint);border-bottom:2px solid var(--ink);font-weight:400}
+  .tbl tbody th{font-weight:400;width:26%}
+  .tbl td{color:var(--mute);width:37%}
+  .tbl td.y{color:var(--ink)}
+  .tbl td.via{color:var(--red)}
+  .tscroll{overflow-x:auto}
+  .note{margin:22px 0 0;font-size:15px;color:var(--mute);max-width:60em}
+  .note code{font-size:13.5px;color:var(--ink)}
+
+  .cmds{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:0}
+  .cmd{grid-column:span 6;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+  .cmd b{font-weight:400;font-size:15px;color:var(--faint)}
+  .cmd code{font-size:13.5px;overflow-wrap:anywhere}
+  .cmd small{display:block;margin-top:4px;font:400 14px/1.45 var(--sans);color:var(--mute)}
+
+  .alex{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:20px}
+  .alex .big{grid-column:1 / span 7;margin:0;font:400 clamp(26px,2.6vw,34px)/1.2 var(--sans);letter-spacing:-.02em}
+  .alex .big em{font-style:normal;color:var(--red)}
+  .alex ul{grid-column:8 / span 5;margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+  .alex li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15.5px;color:var(--mute)}
+  .alex li b{font-weight:400;color:var(--ink)}
+  .terms{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+  .terms div{border-top:1px solid var(--rule);padding-top:12px;font-size:15px;color:var(--mute)}
+  .terms b{display:block;font-weight:400;color:var(--ink);margin-bottom:4px}
+
+  footer{border-top:2px solid var(--ink);padding:26px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:80ch}
+
+  .r{animation:rise 480ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    h1{grid-column:1 / -1}
+    .aside{grid-column:1 / -1;margin-top:14px}
+    .lead h2,.lead p{grid-column:1 / -1}
+    .lead p{margin-top:12px}
+    .cmd{grid-column:1 / -1}
+    .alex .big,.alex ul{grid-column:1 / -1}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt{display:none}
+    .hero{padding:24px 0 52px}
+    .kick{grid-column:1 / -1}
+    .cols{grid-template-columns:minmax(0,1fr)}
+    .cross{padding-top:18px}
+    .cross svg{display:none}
+    .cross::before{content:"\2193";display:block;font:400 30px/1 var(--sans);color:var(--red);margin-bottom:4px}
+    .baseline{grid-template-columns:minmax(0,1fr);row-gap:6px}
+    .cmd{grid-template-columns:minmax(0,1fr);gap:4px}
+    .terms{grid-template-columns:minmax(0,1fr);row-gap:14px}
+    .tbl{min-width:560px}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .arr{stroke-dashoffset:0}
+    .head,.stamp{opacity:1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Firecrawl home">Firecrawl<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#where">What runs where</a>
+      <a class="opt" href="#alexandria">Alexandria</a>
+      <a href="#local">Local</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div class="g">
+        <p class="kick r">Knowledge infrastructure to make your agents smarter</p>
+        <h1 class="r d1">Scrape locally. Know when the cloud stepped in.</h1>
+        <p class="aside r d2">Firecrawl connects agents to the web and to Alexandria, a library of data providers. Firecrawl Local scrapes, crawls and maps from one binary on your machine.</p>
+      </div>
+      <div class="board r d2">
+        <div class="cols">
+          <div class="col">
+            <h2>Local</h2>
+            <p class="where">One binary on your machine</p>
+            <ul>
+              <li>Scrape<span>Markdown, HTML, links</span></li>
+              <li>Crawl, map, batch scrape<span>yes</span></li>
+              <li>PDFs and Office documents<span>parsed locally</span></li>
+            </ul>
+          </div>
+          <div class="cross" aria-label="A single-page scrape that won't load locally is fetched by Firecrawl Cloud and marked in the result">
+            <svg viewBox="0 0 160 40" aria-hidden="true">
+              <path class="arr" pathLength="1" d="M2 20 H146"/>
+              <path class="head" d="M144 12 L158 20 L144 28 Z"/>
+            </svg>
+            <p>A single-page scrape that won't load locally goes to the cloud by default, and comes back marked.</p>
+            <span class="stamp">"source": "firecrawl-cloud"</span>
+          </div>
+          <div class="col">
+            <h2>Cloud</h2>
+            <p class="where">Everything Local does, at scale</p>
+            <ul>
+              <li>Search and Alexandria<span>one key</span></li>
+              <li>Interact, Agent, Monitor<span>cloud only</span></li>
+              <li>JSON, summaries, screenshots<span>on scrape</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="baseline">
+          <code>FIRECRAWL_CLOUD=off</code>
+          <p>keeps everything on your machine.</p>
+        </div>
+      </div>
+      <div class="cta r d3">
+        <a class="btn primary" href="#local">Install Firecrawl Local</a>
+        <a class="btn ghost" href="#where">What runs where</a>
+        <code>npx -y firecrawl-cli@latest scrape https://firecrawl.dev</code>
+      </div>
+    </div>
+  </section>
+
+  <section id="where" aria-labelledby="where-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="where-h">What runs where.</h2>
+        <p>Scraping, crawling and mapping run on your machine. Search and Alexandria reach Firecrawl Cloud; Interact, Agent and Monitor run only there.</p>
+      </div>
+      <div class="tscroll">
+        <table class="tbl">
+          <thead><tr><th scope="col">Feature</th><th scope="col">Firecrawl Local</th><th scope="col">Firecrawl Cloud</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Scrape</th><td class="y">Markdown, HTML, raw HTML and links</td><td class="y">Adds structured JSON, summaries, screenshots and browser actions</td></tr>
+            <tr><th scope="row">Crawl, Map and Batch Scrape</th><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><th scope="row">PDFs and Office documents</th><td class="y">Yes</td><td class="y">Yes, plus Parse for uploaded files</td></tr>
+            <tr><th scope="row">Search</th><td class="via">Through Firecrawl Cloud, no account needed</td><td class="y">Yes</td></tr>
+            <tr><th scope="row">Alexandria</th><td class="via">Through Firecrawl Cloud after firecrawl-local login</td><td class="y">Yes</td></tr>
+            <tr><th scope="row">Interact, Agent and Monitor</th><td>No</td><td class="y">Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Cloud calls from Local work without an account at a limited rate; <code>firecrawl-local login</code> puts them on your Firecrawl account. Pages that need JavaScript render in the Chrome or Chromium already on your machine, and without a browser a page that needed one comes back with a warning.</p>
+    </div>
+  </section>
+
+  <section id="local" aria-labelledby="local-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="local-h">One binary. No database, queue or container.</h2>
+        <p>Installs from crates.io; you need Rust and a C compiler. Without Rust, the CLI runs the same scrape on Cloud with no signup.</p>
+      </div>
+      <div class="cmds">
+        <div class="cmd"><b>Install</b><div><code>cargo install firecrawl-local</code></div></div>
+        <div class="cmd"><b>Scrape</b><div><code>firecrawl-local scrape https://firecrawl.dev --markdown</code></div></div>
+        <div class="cmd"><b>Crawl</b><div><code>firecrawl-local crawl https://docs.firecrawl.dev --limit 50 --out ./pages</code><small>One markdown file per page.</small></div></div>
+        <div class="cmd"><b>Map</b><div><code>firecrawl-local map https://firecrawl.dev</code><small>Every URL on a site.</small></div></div>
+        <div class="cmd"><b>Agents</b><div><code>firecrawl-local init</code><small>Adds itself as an MCP server to Claude Code, Claude Desktop, Cursor, Windsurf, Gemini CLI and Codex, backing up each config first.</small></div></div>
+        <div class="cmd"><b>API</b><div><code>firecrawl-local serve</code><small>The Firecrawl v2 API on port 3002; local routes need no API key.</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="alexandria" aria-labelledby="alex-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="alex-h">Alexandria: go to the source.</h2>
+        <p>A library of data providers your agents can call, on Firecrawl Cloud, with the account, key and credits you already have.</p>
+      </div>
+      <div class="alex">
+        <p class="big">The best answer usually lives at the source: a company's filings, a court's opinion, a research paper, a flight's live status. <em>Every answer shows where it came from.</em></p>
+        <ul>
+          <li><b>Discover.</b> Your agent finds a data tool. Discovery is free.</li>
+          <li><b>Check.</b> It reads the tool's inputs and price.</li>
+          <li><b>Run.</b> Running a tool uses the credits listed on it.</li>
+          <li><b>Pay the source.</b> Data providers get paid when agents use their data.</li>
+        </ul>
+      </div>
+      <div class="terms">
+        <div><b>Keyless</b>Works with no API key or signup across MCP, the CLI and the API, capped per IP address per day. A free account adds 1,000 credits a month.</div>
+        <div><b>robots.txt</b>Respected by default. Respecting each website's policies when scraping is the user's responsibility.</div>
+        <div><b>Licence</b>The repository is AGPL-3.0; the SDKs and some UI components are MIT.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. The local and cloud split, the fallback and its source field, commands and Alexandria's terms come from the Firecrawl README, read December 30, 2026.</p>
+    <p><a href="https://github.com/firecrawl/firecrawl">github.com/firecrawl/firecrawl</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor plugins: six rules decide which plugins merge without a person (concept)</title>
+<meta name="description" content="Concept landing page for the Cursor plugin specification and official plugins marketplace.">
+<style>
+  :root{
+    --bg:#0b0c0e;--panel:#111317;--panel2:#15181d;--ink:#e6e8eb;--mute:#a9aeb6;--faint:#8b919a;
+    --rule:rgba(230,232,235,.1);--rule2:rgba(230,232,235,.2);
+    --amber:#ffb020;--amber-ink:#1c1300;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none;font-family:var(--mono)}
+  .mark b{font-weight:600;font-size:17px;white-space:nowrap}
+  .mark span{font-size:13px;color:var(--faint)}
+  .top nav{display:flex;gap:26px;font:400 14px/1 var(--mono)}
+  .top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:44px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,590px);gap:48px;align-items:center}
+  .kick{margin:0 0 16px;font:400 13.5px/1.4 var(--mono);color:var(--faint)}
+  h1{margin:0;font:600 clamp(36px,3.9vw,50px)/1.1 var(--mono);letter-spacing:-.03em;text-wrap:balance}
+  h1 em{font-style:normal;color:var(--amber)}
+  .sub{margin:22px 0 0;max-width:31em;font-size:17.5px;line-height:1.6;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:6px;border:1px solid var(--rule2);font:600 14.5px/1 var(--mono);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--amber);color:var(--amber-ink);border-color:var(--amber)}
+  .btn.primary:hover{background:#ffc04d}
+  .btn.ghost:hover{border-color:var(--mute)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint);max-width:36em}
+
+  .term{margin:0;border:1px solid var(--rule2);border-radius:10px;background:var(--panel);overflow:hidden}
+  .tbar{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--rule);font:400 12px/1.3 var(--mono);color:var(--faint)}
+  .tbar b{color:var(--ink);font-weight:400}
+  .log{margin:0;padding:14px 16px 6px;list-style:none;font:400 13px/1.5 var(--mono)}
+  .log li{display:grid;grid-template-columns:28px minmax(0,1fr) 40px;gap:8px;padding:7px 0;border-bottom:1px dashed var(--rule);color:var(--mute);animation:line 240ms var(--ease) both}
+  .log li:last-child{border-bottom:0}
+  .log .n{color:var(--faint)}
+  .log .ok{color:var(--amber);text-align:right}
+  .l1{animation-delay:350ms}.l2{animation-delay:470ms}.l3{animation-delay:590ms}.l4{animation-delay:710ms}.l5{animation-delay:830ms}.l6{animation-delay:950ms}
+  @keyframes line{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+  .verdict{display:flex;justify-content:space-between;gap:12px;margin:0 16px;padding:12px 0;border-top:1px solid var(--rule2);font:600 13.5px/1.4 var(--mono);animation:line 240ms var(--ease) 1150ms both}
+  .verdict span:first-child{color:var(--amber)}
+  .verdict span:last-child{color:var(--faint);font-weight:400}
+  .post{margin:0;padding:12px 16px 14px;border-top:1px solid var(--rule);background:var(--panel2);font:400 12.5px/1.65 var(--mono);color:var(--mute);overflow-x:auto}
+  .post .p{color:var(--faint)}
+  .post .s{color:var(--ink)}
+  .term figcaption{padding:10px 16px 12px;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.5;color:var(--faint)}
+
+  section{padding:84px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:36px}
+  h2{margin:0;font:600 clamp(28px,3vw,38px)/1.15 var(--mono);letter-spacing:-.025em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .rules{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .rules li{counter-increment:r;padding:16px 18px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);font-size:15.5px;color:var(--mute)}
+  .rules li::before{content:"rule " counter(r);display:block;margin-bottom:6px;font:400 12px/1.2 var(--mono);color:var(--amber)}
+  .rules b{color:var(--ink);font-weight:600}
+  .rules code{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+  .else{margin:24px 0 0;padding:16px 20px;border-left:3px solid var(--amber);background:var(--panel);font:400 16px/1.5 var(--mono);color:var(--ink)}
+  .notes{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .notes li{border-top:1px solid var(--rule2);padding-top:12px;font-size:15px;color:var(--mute)}
+  .notes code{font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}
+
+  .cats{margin:0;padding:0;list-style:none;font:400 14px/1.4 var(--mono)}
+  .cats li{display:grid;grid-template-columns:170px minmax(0,1fr) 48px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+  .cats .bar{height:8px;background:rgba(230,232,235,.08);border-radius:2px;overflow:hidden}
+  .cats .bar i{display:block;height:100%;background:var(--ink);border-radius:2px;transform-origin:left;animation:grow 700ms var(--ease) both}
+  .cats li:first-child .bar i{background:var(--mute)}
+  .cats .v{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+  @keyframes grow{from{transform:scaleX(0)}}
+  .first{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:36px}
+  .first div{border-top:1px solid var(--rule2);padding-top:12px}
+  .first h3{margin:0 0 4px;font:600 15px/1.3 var(--mono);color:var(--ink)}
+  .first p{margin:0;font-size:15px;color:var(--mute)}
+
+  .tree{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:28px;align-items:start}
+  .tree pre{margin:0;padding:16px 18px;border:1px solid var(--rule2);border-radius:8px;background:var(--panel);font-size:13px;line-height:1.7;color:var(--mute);overflow-x:auto}
+  .tree pre b{color:var(--ink);font-weight:400}
+  .tree p{margin:0 0 12px;font-size:15.5px;color:var(--mute)}
+  .tree p code{font-size:13px;color:var(--ink)}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:80ch}
+
+  .r{animation:rise 520ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .term{max-width:640px}
+    .lead,.tree{grid-template-columns:minmax(0,1fr);gap:16px}
+    .rules,.notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:16px;font-size:13px}
+    .top nav .opt,.mark span{display:none}
+    .hero{padding:30px 0 56px}
+    .log li{grid-template-columns:24px minmax(0,1fr) 34px;font-size:12px}
+    .tbar span:last-child{display:none}
+    .rules,.notes,.first{grid-template-columns:minmax(0,1fr)}
+    .cats li{grid-template-columns:120px minmax(0,1fr) 40px;font-size:12.5px}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Cursor plugins home"><b>cursor/plugins</b><span>marketplace</span></a>
+    <nav aria-label="Sections">
+      <a href="#gate">the gate</a>
+      <a class="opt" href="#catalog">catalog</a>
+      <a href="#structure">structure</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">Cursor plugin specification and official plugins &middot; MIT</p>
+        <h1 class="r d1">Some plugins merge without a person. <em>Six rules decide which.</em></h1>
+        <p class="sub r d2">The repository is a marketplace of 607 plugins, each a folder with its own <code>.cursor-plugin/plugin.json</code>. A new third-party plugin that only adds an MCP connection can merge on its own. Everything else waits for a reviewer.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#gate">Read the six rules</a>
+          <a class="btn ghost" href="#catalog">See the catalog</a>
+        </div>
+        <p class="fine r d4">Auto-merge only runs once the review bot's login is set in PLUGIN_REVIEW_BOT_LOGINS. Until then, nothing merges on its own.</p>
+      </div>
+
+      <figure class="term r d2" aria-labelledby="term-cap">
+        <div class="tbar"><span><b>auto-merge-new-plugins</b> &middot; a PR that adds third_party/&lt;name&gt;/</span><span>illustrative run</span></div>
+        <ol class="log">
+          <li class="l1"><span class="n">1</span><span>adds one new third_party/&lt;name&gt;/ folder, its marketplace entry and its table row, nothing else</span><span class="ok">pass</span></li>
+          <li class="l2"><span class="n">2</span><span>folder holds only plugin.json, mcp.json, README, CHANGELOG, LICENSE and assets/</span><span class="ok">pass</span></li>
+          <li class="l3"><span class="n">3</span><span>no skills, rules, hooks, commands or agents; every MCP server a fixed https:// URL</span><span class="ok">pass</span></li>
+          <li class="l4"><span class="n">4</span><span>README description matches the marketplace entry</span><span class="ok">pass</span></li>
+          <li class="l5"><span class="n">5</span><span>Validate plugins workflow passed</span><span class="ok">pass</span></li>
+          <li class="l6"><span class="n">6</span><span>plugin-review/tests is success, and the newest status with that context</span><span class="ok">pass</span></li>
+        </ol>
+        <p class="verdict"><span>&rarr; merge without a human reviewer</span><span>any miss: wait for a person</span></p>
+<pre class="post" aria-label="How the review bot posts its status"><span class="p">$</span> gh api repos/cursor/plugins/statuses/&lt;head-sha&gt; \
+    -f state=success \
+    -f context=plugin-review/tests \
+    -f description=<span class="s">"Connected, listed 12 tools, read-only call passed"</span></pre>
+        <figcaption id="term-cap">The six conditions are the README's; the run is illustrative. The status command is the README's own example of the review bot reporting after it connects to the plugin's MCP server.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="gate" aria-labelledby="gate-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="gate-h">All six, on the head commit.</h2>
+        <p class="lede">The Auto-merge new plugins workflow merges a pull request without a human reviewer only when every one of these holds for its head commit.</p>
+      </div>
+      <ol class="rules">
+        <li><b>One new folder.</b> It only adds a <code>third_party/&lt;name&gt;/</code> folder, that plugin's marketplace entry and its table row; it edits or removes nothing.</li>
+        <li><b>Six kinds of file.</b> <code>plugin.json</code>, <code>mcp.json</code>, README, CHANGELOG, LICENSE and images in <code>assets/</code>. No symlinks or executables.</li>
+        <li><b>Connection only.</b> No skills, rules, hooks, commands or agents, and every MCP server is a fixed <code>https://</code> URL, not a local command.</li>
+        <li><b>Same words twice.</b> The README row's description matches the marketplace entry.</li>
+        <li><b>Validation passed.</b> The Validate plugins workflow is green.</li>
+        <li><b>The bot tested it.</b> The review bot connected, listed tools and made a read-only call, then posted <code>plugin-review/tests</code> as success.</li>
+      </ol>
+      <p class="else">Everything else, including drafts, waits for a person.</p>
+      <ul class="notes">
+        <li>Only accounts with write access, or apps with the commit statuses permission, can post that status, so forks can't.</li>
+        <li>Preview a decision by running the workflow by hand with the pull request number and merge left off.</li>
+        <li>Run the diff check locally: <code>node scripts/check-new-plugin-pr.mjs origin/main &lt;head&gt;</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="catalog" aria-labelledby="catalog-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="catalog-h">607 plugins, mostly connections.</h2>
+        <p class="lede">Counted from the README's table by category. Most are integrations, the kind of plugin the six rules describe: a folder, a manifest and an MCP server.</p>
+      </div>
+      <ul class="cats">
+        <li><span>Integrations</span><span class="bar"><i style="width:100%"></i></span><span class="v">574</span></li>
+        <li><span>Developer Tools</span><span class="bar"><i style="width:2.79%"></i></span><span class="v">16</span></li>
+        <li><span>Productivity</span><span class="bar"><i style="width:1.74%"></i></span><span class="v">10</span></li>
+        <li><span>Finance and Legal</span><span class="bar"><i style="width:.87%"></i></span><span class="v">5</span></li>
+        <li><span>Research</span><span class="bar"><i style="width:.17%"></i></span><span class="v">1</span></li>
+        <li><span>Utilities</span><span class="bar"><i style="width:.17%"></i></span><span class="v">1</span></li>
+      </ul>
+      <div class="first">
+        <div><h3>continual-learning</h3><p>Incremental, transcript-driven memory updates for AGENTS.md, high-signal bullet points only.</p></div>
+        <div><h3>advisor</h3><p>Consult a stronger model before major decisions, when stuck, and before declaring done.</p></div>
+        <div><h3>orchestrate</h3><p>Fan large tasks out across parallel cloud agents with planners, workers, verifiers and structured handoffs.</p></div>
+        <div><h3>ralph-loop</h3><p>Iterative self-referential AI loops using the Ralph Wiggum technique.</p></div>
+        <div><h3>agent-compatibility</h3><p>Repo compatibility scans, plus agents that audit startup, validation and docs against reality.</p></div>
+        <div><h3>cli-for-agent</h3><p>Patterns for CLIs that coding agents can run reliably: flags, help with examples, errors, idempotency, dry-run.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="structure" aria-labelledby="structure-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="structure-h">One manifest at the root, one per plugin.</h2>
+        <p class="lede">The root <code>.cursor-plugin/marketplace.json</code> lists every plugin, and each plugin directory carries its own manifest.</p>
+      </div>
+      <div class="tree">
+<pre aria-label="Repository structure"><b>plugins/</b>
+&#9500;&#9472;&#9472; .cursor-plugin/
+&#9474;   &#9492;&#9472;&#9472; <b>marketplace.json</b>   # lists all plugins
+&#9500;&#9472;&#9472; plugin-name/
+&#9474;   &#9500;&#9472;&#9472; .cursor-plugin/
+&#9474;   &#9474;   &#9492;&#9472;&#9472; <b>plugin.json</b>    # per-plugin manifest
+&#9474;   &#9500;&#9472;&#9472; skills/            # SKILL.md with frontmatter
+&#9474;   &#9500;&#9472;&#9472; rules/             # .mdc rules
+&#9474;   &#9500;&#9472;&#9472; mcp.json           # MCP server definitions
+&#9474;   &#9500;&#9472;&#9472; README.md
+&#9474;   &#9500;&#9472;&#9472; CHANGELOG.md
+&#9474;   &#9492;&#9472;&#9472; LICENSE
+&#9492;&#9472;&#9472; ...</pre>
+        <div>
+          <p>A plugin can bring skills, rules and MCP servers. The auto-merge path accepts only the last of those, and only as a fixed URL, which a review bot can connect to and test with a read-only call.</p>
+          <p>Seventeen plugins live at the root; the other 590 sit under <code>third_party/</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. The six rules, the status command, the structure and the plugin counts come from the cursor/plugins README, read December 30, 2026; the run in the hero is illustrative.</p>
+    <p>MIT. <a href="https://github.com/cursor/plugins">github.com/cursor/plugins</a></p>
+  </div>
+</footer>
+</body>
+</html>

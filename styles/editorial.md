@@ -2,10 +2,11 @@
 
 Light, calm, technical-editorial. Strong serif headline + clean sans, generous whitespace (Stripe-essay).
 
-40 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+41 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-30](../days/2026-12-30/) | [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) | parenthetical-plum | Set the README's three ways to a voice as a screenplay page, because its syntax for voice design already is a parenthetical: a delivery note in parentheses before the line | The screenplay convention explains the syntax before the docs do, because everyone reads a parenthetical as direction, not dialogue | [png](../days/2026-12-30/02-voxcpm.png) |
 | [2026-12-22](../days/2026-12-22/) | [google-research/harness2](https://github.com/google-research/harness2) | adopt-green | Draw the two levels of recursion as a paper's Figure 1, Propose, Probe and Compose circling a gray "model weights, fixed" box, with only the adopted harness and its path back in green | Graying out the weights makes the paper's claim legible before the reader reaches a single number | [png](../days/2026-12-22/02-harness2.png) |
 | [2026-12-14](../days/2026-12-14/) | [openai/openai-cookbook](https://github.com/openai/openai-cookbook) | shelf-green | Make currency the first thing a recipe shows by drawing the whole registry as a shelf of live and archived squares by year, with the date on every entry | Status beside the date beats a newest-first feed, because the registry shows that age alone doesn't say what's current | [png](../days/2026-12-14/02-openai-cookbook.png) |
 | [2026-10-16](../days/2026-10-16/) | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | caveat-crimson | Lead with the paper's distinction between working code and a defensible analysis, chart its context-cost measurements, and give its stated missing evaluation the same weight | A research page that prints its own caveat earns more trust than one that opens on counts | [png](../days/2026-10-16/02-scientific-agent-skills.png) |
