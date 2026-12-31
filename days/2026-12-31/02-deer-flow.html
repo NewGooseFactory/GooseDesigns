@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeerFlow: hand your agent one sentence (concept)</title>
+<meta name="description" content="Concept landing page for DeerFlow 2.0, an open-source super agent harness.">
+<style>
+  :root{
+    --paper:#efe9dc;--ink:#141310;--mute:#4f4a40;--faint:#655f54;
+    --rule:rgba(20,19,16,.16);--rule2:#141310;
+    --cobalt:#1f3fd1;
+    --display:"Franklin Gothic Demi","Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:2px solid var(--ink)}
+  .top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{text-decoration:none;font:400 22px/1 var(--display);letter-spacing:.01em;white-space:nowrap}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint);margin-left:10px}
+  .top nav{display:flex;gap:26px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:26px 0 70px}
+  .kick{margin:0 0 6px;font:400 13.5px/1.4 var(--mono);color:var(--faint)}
+  h1{margin:0;font:400 clamp(64px,9.4vw,128px)/.88 var(--display);letter-spacing:-.025em;text-transform:none;max-width:10.5em}
+  .ticket{margin:28px 0 0;display:grid;grid-template-columns:minmax(0,1fr) 320px;border:2px solid var(--ink)}
+  .say{padding:20px 22px;border-right:2px solid var(--ink)}
+  .say p.lab{margin:0 0 8px;font:400 12.5px/1.3 var(--mono);color:var(--faint);letter-spacing:.06em}
+  .say q{display:block;quotes:none;font:400 21px/1.45 var(--sans);color:var(--ink)}
+  .say q code{font-size:16px;overflow-wrap:anywhere;color:var(--cobalt)}
+  .does{margin:0;padding:16px 20px;list-style:none;counter-reset:d}
+  .does li{counter-increment:d;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4;animation:in 320ms var(--ease) both}
+  .does li:last-child{border-bottom:0}
+  .does li::before{content:counter(d);display:block;width:24px;height:24px;border-radius:50%;background:var(--cobalt);color:#fff;font:600 13px/24px var(--sans);text-align:center}
+  .does li:nth-child(1){animation-delay:420ms}.does li:nth-child(2){animation-delay:540ms}.does li:nth-child(3){animation-delay:660ms}
+  .does .h{display:block;margin:0 0 6px;font:400 12.5px/1.3 var(--mono);color:var(--faint);letter-spacing:.06em}
+  @keyframes in{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+  .row{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-top:22px;flex-wrap:wrap}
+  .row p{margin:0;max-width:44em;font-size:16px;color:var(--mute)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border:2px solid var(--ink);font:600 15.5px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#2c2a24}
+  .btn.ghost:hover{background:rgba(20,19,16,.06)}
+
+  section{padding:80px 0;border-top:2px solid var(--ink)}
+  .lead{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px;align-items:end;margin-bottom:34px}
+  h2{margin:0;font:400 clamp(40px,4.8vw,64px)/.95 var(--display);letter-spacing:-.02em}
+  .lede{margin:0;max-width:40em;color:var(--mute)}
+  .story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--rule)}
+  .story div{padding-top:14px}
+  .story b{display:block;font:400 13px/1.3 var(--mono);color:var(--cobalt);letter-spacing:.06em;margin-bottom:6px}
+  .story p{margin:0;font-size:15.5px;color:var(--mute)}
+  .pull{margin:34px 0 0;font:400 clamp(28px,3.2vw,40px)/1.1 var(--display);max-width:22em}
+  .parts{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:2px solid var(--ink)}
+  .parts li{padding:16px 16px 18px;font:400 22px/1.15 var(--display)}
+  .parts li + li{border-left:2px solid var(--ink)}
+  .parts small{display:block;margin-top:6px;font:400 13.5px/1.4 var(--sans);color:var(--mute)}
+  .guides{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
+  .guides li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px;color:var(--mute)}
+  .guides li b{color:var(--ink);font-weight:600}
+
+  .start{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}
+  .start pre{margin:0;padding:14px 16px;border:2px solid var(--ink);background:#f7f3ea;font-size:13px;line-height:1.75;overflow-x:auto}
+  .start pre .c{color:var(--faint)}
+  .start ul{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+  .start li{padding:11px 0;border-bottom:1px solid var(--rule);font-size:15px;color:var(--mute)}
+  .start li b{color:var(--ink);font-weight:600}
+  .warn{margin:28px 0 0;padding:16px 20px;border:2px solid var(--ink);background:#f7f3ea;font-size:15.5px;color:var(--mute);max-width:62em}
+  .warn b{color:var(--ink)}
+
+  footer{border-top:2px solid var(--ink);padding:26px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:80ch}
+
+  .r{animation:rise 480ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:140ms}.d3{animation-delay:220ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .ticket{grid-template-columns:minmax(0,1fr)}
+    .say{border-right:0;border-bottom:2px solid var(--ink)}
+    .lead,.start{grid-template-columns:minmax(0,1fr);gap:16px}
+    .parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .parts li:nth-child(odd){border-left:0}
+    .parts li:nth-child(n+3){border-top:2px solid var(--ink)}
+    .guides{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:16px;font-size:14px}
+    .top nav .opt,.mark span{display:none}
+    .hero{padding:22px 0 52px}
+    .say q{font-size:18px}
+    .story,.guides{grid-template-columns:minmax(0,1fr)}
+    .story div{padding-bottom:10px}
+    .parts{grid-template-columns:minmax(0,1fr)}
+    .parts li,.parts li + li{border-left:0}
+    .parts li + li{border-top:2px solid var(--ink)}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="DeerFlow home">DeerFlow<span>bytedance</span></a>
+    <nav aria-label="Sections">
+      <a href="#harness">The harness</a>
+      <a class="opt" href="#guides">Guides</a>
+      <a href="#start">Start</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <p class="kick r">DeerFlow 2.0 &middot; an open-source super agent harness &middot; MIT</p>
+      <h1 class="r d1">Hand your agent one sentence.</h1>
+      <div class="ticket r d2">
+        <div class="say">
+          <p class="lab">FOR CLAUDE CODE, CODEX, CURSOR, WINDSURF OR ANOTHER CODING AGENT</p>
+          <q>Help me clone DeerFlow if needed, then bootstrap it for local development by following <code>https://raw.githubusercontent.com/bytedance/deer-flow/main/Install.md</code></q>
+        </div>
+        <ol class="does" aria-label="What the prompt tells the agent">
+          <li><span><span class="h">THE AGENT</span>Clones the repo if it needs to</span></li>
+          <li><span>Chooses Docker when it's available</span></li>
+          <li><span>Stops with the exact next command, plus any config you still need to give it</span></li>
+        </ol>
+      </div>
+      <div class="row r d3">
+        <p>Install.md is setup written for coding agents. DeerFlow itself orchestrates sub-agents, memory and sandboxes, powered by extensible skills.</p>
+        <div class="cta">
+          <a class="btn primary" href="#start">Start it yourself</a>
+          <a class="btn ghost" href="#harness">What's in the harness</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="harness" aria-labelledby="harness-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="harness-h">From deep research to a harness.</h2>
+        <p class="lede">DeerFlow started as a Deep Research framework. 2.0 is a ground-up rewrite that shares no code with v1, built on LangGraph and LangChain.</p>
+      </div>
+      <div class="story">
+        <div><b>THEN</b><p>The community pushed it past research: data pipelines, slide decks, dashboards, content workflows.</p></div>
+        <div><b>WHAT THAT MEANT</b><p>It wasn't just a research tool. It was a runtime that gives agents the infrastructure to get work done.</p></div>
+        <div><b>NOW</b><p>Batteries included and fully extensible, with everything an agent needs out of the box.</p></div>
+      </div>
+      <p class="pull">Use it as-is. Or tear it apart and make it yours.</p>
+      <ul class="parts" style="margin-top:34px">
+        <li>Filesystem<small>Workspace file tools, uploads and outputs</small></li>
+        <li>Memory<small>Long-term memory, with an OpenViking backend option</small></li>
+        <li>Skills<small>Built-in tools and script workflows</small></li>
+        <li>Sandboxes<small>Isolated shell providers for execution</small></li>
+        <li>Sub-agents<small>Plan, delegate and spawn for multi-step work</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="guides" aria-labelledby="guides-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="guides-h">One guide per part.</h2>
+        <p class="lede">Each guide is the full reference for its topic. A few of them:</p>
+      </div>
+      <ul class="guides">
+        <li><b>Context and goals</b>, evidence-based decisions</li>
+        <li><b>Sub-agents</b> and task delegation</li>
+        <li><b>Long-term memory</b></li>
+        <li><b>Skills and tools</b>, Claude Code integration</li>
+        <li><b>Scheduled tasks</b></li>
+        <li><b>Private knowledge</b> with RAGFlow</li>
+        <li><b>Agentic browser</b> control</li>
+        <li><b>Tracing</b> with LangSmith or Langfuse</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="start-h">Or start it yourself.</h2>
+        <p class="lede">Model-agnostic: any LLM with an OpenAI-compatible API. It does best with long context, reasoning, multimodal input and strong tool use.</p>
+      </div>
+      <div class="start">
+<pre aria-label="Quick start"><span class="c"># interactive wizard, about 2 minutes</span>
+git clone https://github.com/bytedance/deer-flow.git
+cd deer-flow
+make setup
+
+<span class="c"># Docker, recommended</span>
+make docker-init
+make docker-start</pre>
+        <ul>
+          <li><b>Open</b> http://localhost:2026</li>
+          <li><b>make doctor</b> flags placeholder API keys as incomplete configuration.</li>
+          <li><b>Locally</b>, make check verifies Node.js 22+, pnpm, uv and nginx.</li>
+        </ul>
+      </div>
+      <p class="warn"><b>It runs commands and writes files.</b> DeerFlow is designed for a local, trusted environment, and a Gateway admin account is equivalent to code execution on the host. Runtime tool approval is off by default, and the Gateway warns at startup when it is.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. The setup sentence, what it asks of the agent, the story, the harness parts, guides and commands come from the DeerFlow README, read December 31, 2026.</p>
+    <p>MIT. <a href="https://github.com/bytedance/deer-flow">github.com/bytedance/deer-flow</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,9 +1,10 @@
 ﻿# Style — glass
 
-19 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+20 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-31](../days/2026-12-31/) | [OpenBMB/MiniCPM-o](https://github.com/OpenBMB/MiniCPM-o) | duplex-coral | Spend the page's one frosted panel on OmniAgent-Flow's single timeline, a strip of time-division slots where video, audio, reasoning, speech and tool calls take turns, with a barge-in note for the moment you cut in | One strip of interleaved slots explains "full duplex" faster than the phrase, and the glass makes it feel live without a video | [png](../days/2026-12-31/03-minicpm-o.png) |
 | [2026-12-23](../days/2026-12-23/) | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | settle-mint | Let one frosted modal open on its own tokens, 250ms, a 0.96 scale and cubic-bezier(0.22, 1, 0.36, 1), with dashed outlines at its earlier scales and a timeline showing it 76% open after 62.5ms | Drawing a four percent move as three hairline outlines makes "small numbers, on purpose" visible instead of claimed | [png](../days/2026-12-23/02-transitions-dev.png) |
 | [2026-12-15](../days/2026-12-15/) | [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) | send-amber | Spend the page's one frosted panel on the agent boundary, an MCP settings card that says what agents may read and propose and that only you send | Drawing the line between propose and send says more about trust than any "AI-powered" label | [png](../days/2026-12-15/01-rusty-teams.png) |
 | [2026-10-12](../days/2026-10-12/) | [CopilotKit/OpenIntelligentUI](https://github.com/CopilotKit/OpenIntelligentUI) | router-violet | Show one conversation answered in three shapes inside a single frosted panel, then print the order a generated answer streams in | Three shapes in one thread explain "the agent picks the interface" faster than any diagram, and the streaming order gives builders something they can check | [png](../days/2026-10-12/03-open-intelligent-ui.png) |

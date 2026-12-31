@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniCPM-o 5.5: listen, watch and speak while it thinks and acts (concept)</title>
+<meta name="description" content="Concept landing page for MiniCPM-o 5.5, a native full-duplex omni-modal agent model.">
+<style>
+  :root{
+    --bg:#0b0d12;--ink:#eceef3;--mute:#b2b7c4;--faint:#9198a8;
+    --rule:rgba(236,238,243,.12);--rule2:rgba(236,238,243,.22);
+    --coral:#ff8a6b;--coral-ink:#2a0d05;
+    --head:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:600 19px/1 var(--head);white-space:nowrap}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{position:relative;padding:40px 0 76px;overflow:hidden}
+  .stage{position:absolute;inset:0;pointer-events:none;background:
+    radial-gradient(420px 300px at 74% 46%,rgba(255,138,107,.22),transparent 70%),
+    linear-gradient(rgba(236,238,243,.035) 1px,transparent 1px) 0 0/32px 32px,
+    linear-gradient(90deg,rgba(236,238,243,.035) 1px,transparent 1px) 0 0/32px 32px}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,580px);gap:48px;align-items:center}
+  .kick{margin:0 0 16px;font:400 13.5px/1.4 var(--mono);color:var(--faint)}
+  h1{margin:0;font:600 clamp(40px,4.4vw,58px)/1.04 var(--head);letter-spacing:-.03em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:30em;font-size:18px;line-height:1.6;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--rule2);font:600 15.5px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--coral);color:var(--coral-ink);border-color:var(--coral)}
+  .btn.primary:hover{background:#ff9e84}
+  .btn.ghost:hover{border-color:var(--mute)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint);max-width:34em}
+
+  .glass{margin:0;border:1px solid rgba(236,238,243,.18);border-radius:18px;background:rgba(22,26,36,.55);-webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.6);padding:18px 20px 16px}
+  .gh{display:flex;justify-content:space-between;gap:12px;font:400 12.5px/1.3 var(--mono);color:var(--faint)}
+  .gh b{color:var(--ink);font-weight:400}
+  .live{display:inline-flex;align-items:center;gap:6px}
+  .live i{width:7px;height:7px;border-radius:50%;background:var(--coral);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .tdm{margin:16px 0 0}
+  .strip{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;height:34px}
+  .strip i{border-radius:3px;animation:slot 260ms var(--ease) both}
+  .v{background:#5f6b85}.a{background:#9aa6bf}.s{background:var(--ink)}.t{background:#4a5266}.c{background:transparent;box-shadow:inset 0 0 0 1.5px var(--coral)}
+  @keyframes slot{from{opacity:0;transform:scaleY(.4)}to{opacity:1;transform:none}}
+  .axis{display:flex;justify-content:space-between;margin-top:6px;font:400 11.5px/1 var(--mono);color:var(--faint)}
+  .barge{position:relative;margin-top:14px;padding:10px 12px;border:1px dashed rgba(255,138,107,.55);border-radius:10px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+  .barge b{color:var(--coral);font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 0;padding:0;list-style:none;font:400 12px/1.3 var(--mono);color:var(--mute)}
+  .legend li{display:flex;align-items:center;gap:6px}
+  .legend i{width:12px;height:12px;border-radius:3px}
+  .glass figcaption{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:13px;line-height:1.5;color:var(--faint)}
+
+  section{padding:84px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:36px}
+  h2{margin:0;font:600 clamp(30px,3.2vw,42px)/1.1 var(--head);letter-spacing:-.025em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+  .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule2)}
+  .nums div{padding:18px 20px 6px 0}
+  .nums div + div{padding-left:20px;border-left:1px solid var(--rule)}
+  .nums b{display:block;font:600 44px/1 var(--head);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .nums span{display:block;margin-top:8px;font-size:15px;color:var(--mute)}
+  .note{margin:20px 0 0;font-size:14.5px;color:var(--faint);max-width:60em}
+  .dev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .dev .m{padding:20px 22px;border:1px solid var(--rule);border-radius:14px}
+  .dev .m b{display:block;font:400 13px/1.3 var(--mono);color:var(--faint);margin-bottom:10px}
+  .dev .m p{margin:0;font:600 34px/1.1 var(--head);letter-spacing:-.02em}
+  .dev .m p small{font:400 16px/1.4 var(--sans);color:var(--mute);letter-spacing:0}
+  .dev .m p em{font-style:normal;color:var(--coral)}
+  .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+  .feat div{border-top:1px solid var(--rule2);padding-top:12px}
+  .feat h3{margin:0 0 6px;font:600 18px/1.3 var(--head)}
+  .feat p{margin:0;font-size:15px;color:var(--mute)}
+  .runs{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .runs li{padding:7px 12px;border:1px solid var(--rule2);border-radius:999px;font:400 13.5px/1.2 var(--mono);color:var(--ink)}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:80ch}
+
+  .r{animation:rise 520ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .glass{max-width:640px}
+    .lead{grid-template-columns:minmax(0,1fr);gap:16px}
+    .feat{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt,.mark span{display:none}
+    .hero{padding:30px 0 56px}
+    .strip{gap:2px;height:28px}
+    .nums,.dev{grid-template-columns:minmax(0,1fr)}
+    .nums div,.nums div + div{padding:14px 0 4px;border-left:0;border-top:1px solid var(--rule)}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="MiniCPM-o home"><b>MiniCPM-o 5.5</b><span>OpenBMB</span></a>
+    <nav aria-label="Sections">
+      <a href="#duplex">Full duplex</a>
+      <a class="opt" href="#device">On device</a>
+      <a href="#run">Run it</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div class="stage" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <p class="kick r">Native full-duplex omni-modal agent model &middot; open weights</p>
+        <h1 class="r d1">Listen, watch and speak while it thinks and acts.</h1>
+        <p class="sub r d2">A 35B-A3B mixture-of-experts model that keeps processing live video and audio while it speaks, reasons and calls tools, and adapts the moment you cut in.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#run">Run the weights</a>
+          <a class="btn ghost" href="#duplex">How full duplex works</a>
+        </div>
+        <p class="fine r d4">Open-sourced on December 29, 2026, with the API out since December 23.</p>
+      </div>
+
+      <figure class="glass r d2" aria-labelledby="g-cap">
+        <div class="gh"><span><b>OmniAgent-Flow</b> &middot; one timeline</span><span class="live"><i aria-hidden="true"></i>live, illustrative</span></div>
+        <div class="tdm" aria-hidden="true">
+          <div class="strip">
+            <i class="v" style="animation-delay:300ms"></i><i class="a" style="animation-delay:320ms"></i><i class="t" style="animation-delay:340ms"></i><i class="s" style="animation-delay:360ms"></i>
+            <i class="v" style="animation-delay:380ms"></i><i class="a" style="animation-delay:400ms"></i><i class="c" style="animation-delay:420ms"></i><i class="s" style="animation-delay:440ms"></i>
+            <i class="v" style="animation-delay:460ms"></i><i class="a" style="animation-delay:480ms"></i><i class="c" style="animation-delay:500ms"></i><i class="s" style="animation-delay:520ms"></i>
+            <i class="v" style="animation-delay:540ms"></i><i class="a" style="animation-delay:560ms"></i><i class="t" style="animation-delay:580ms"></i><i class="a" style="animation-delay:600ms"></i>
+            <i class="v" style="animation-delay:620ms"></i><i class="a" style="animation-delay:640ms"></i><i class="t" style="animation-delay:660ms"></i><i class="s" style="animation-delay:680ms"></i>
+            <i class="v" style="animation-delay:700ms"></i><i class="a" style="animation-delay:720ms"></i><i class="c" style="animation-delay:740ms"></i><i class="s" style="animation-delay:760ms"></i>
+          </div>
+          <div class="axis"><span>t</span><span>time-division multiplexing</span><span>t + n</span></div>
+        </div>
+        <p class="barge"><b>Barge-in.</b> A tool call is still running when you interrupt; the model keeps watching and listening, and adjusts to what you just said.</p>
+        <ul class="legend" aria-label="Legend">
+          <li><i class="v" aria-hidden="true"></i>video in</li>
+          <li><i class="a" aria-hidden="true"></i>audio in</li>
+          <li><i class="t" aria-hidden="true"></i>reasoning</li>
+          <li><i class="s" aria-hidden="true"></i>speech out</li>
+          <li><i class="c" aria-hidden="true"></i>tool call</li>
+        </ul>
+        <figcaption id="g-cap">OmniAgent-Flow interleaves live video, audio, speech, reasoning and tool calls on one timeline. The slot pattern here is illustrative, not a trace.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="duplex" aria-labelledby="duplex-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="duplex-h">Full duplex, from conversation to action.</h2>
+        <p class="lede">The README reports state of the art among sub-100B omni-modal models on full-duplex interaction, with general vision-language and reasoning kept intact.</p>
+      </div>
+      <div class="nums">
+        <div><b>76.6</b><span>Omni-StreamingEval</span></div>
+        <div><b>86.4</b><span>FDB v1.5</span></div>
+        <div><b>60.0</b><span>FDB v3</span></div>
+      </div>
+      <div class="feat">
+        <div><h3>DuFlex</h3><p>Adjust the harness, not the weights: multimodal context, prompts and tools decide what it monitors, when it speaks or acts silently, and whether it answers in speech or structured UI.</p></div>
+        <div><h3>Foreground and background</h3><p>It stays the real-time front end while CPM-o Desktop and AgentBus hand long tasks to background models and agents like Codex or Claude Code, over shared memory.</p></div>
+        <div><h3>Not alone on computer use</h3><p>It doesn't yet do end-to-end computer use on its own. The README pairs it with a background model or agent for that.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="device" aria-labelledby="device-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="device-h">Real time on an M4 iPad.</h2>
+        <p class="lede">Lookahead Expert Scheduling 2.0 speeds up prefill and decoding, and on-device memory and quantization work does the rest.</p>
+      </div>
+      <div class="dev">
+        <div class="m"><b>MEMORY</b><p>42.4 <small>to</small> <em>7.58 GiB</em> <small>82% less</small></p></div>
+        <div class="m"><b>P95 DECISION LATENCY</b><p>2.28 s <small>to</small> <em>0.88 s</em></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="run" aria-labelledby="run-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="run-h">Run it where you serve models.</h2>
+        <p class="lede">BF16 weights plus GGUF, AWQ and GPTQ quantizations, with day-zero support on Huawei Ascend, Intel, AMD, MetaX, Houmo AI and Calculet.</p>
+      </div>
+      <ul class="runs" aria-label="Serving frameworks">
+        <li>Transformers</li><li>vLLM</li><li>vLLM-Omni</li><li>SGLang-Omni</li><li>llama.cpp</li><li>llama.cpp-omni</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Claims, scores, on-device figures and serving options come from the MiniCPM-o README, read December 31, 2026; the timeline in the hero is illustrative. Repository licence: Apache-2.0.</p>
+    <p><a href="https://github.com/OpenBMB/MiniCPM-o">github.com/OpenBMB/MiniCPM-o</a></p>
+  </div>
+</footer>
+</body>
+</html>

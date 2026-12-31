@@ -1,9 +1,10 @@
 ﻿# Style — mono-zine
 
-22 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+23 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-31](../days/2026-12-31/) | [hatchet-dev/hatchet](https://github.com/hatchet-dev/hatchet) | history-lime | Print one durable task's execution history as a receipt, from queued through a failure, a backoff retry, a durable sleep and an event wait to completed, and set it beside the README's own trade-off line | Printing the trade-off next to the receipt makes "durable" read as a choice with a price, not a slogan | [png](../days/2026-12-31/01-hatchet.png) |
 | [2026-12-23](../days/2026-12-23/) | [MengTo/Skills](https://github.com/MengTo/Skills) | shipped-green | Print the README as a zine's contents page, ten projects with dot leaders and skill counts, and spend the green only on "try" beside the projects whose finished page the README links | Filing every skill under the work it came from turns a long link list into proof | [png](../days/2026-12-23/03-mengto-skills.png) |
 | [2026-12-15](../days/2026-12-15/) | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | loop-green | Draw the learning loop as an ASCII cycle of the five mechanisms the README names, so "grows with you" becomes something you can inspect | Naming each mechanism turns a self-improvement claim into a checklist a builder can verify | [png](../days/2026-12-15/03-hermes-agent.png) |
 | [2026-10-10](../days/2026-10-10/) | [morluto/rea](https://github.com/morluto/rea) | trace-amber | Replace the illustrative finding with the project's three real showcases, each drawn as a hop-by-hop trace from the feature you see to the code that runs | Real traces carry more weight than an illustrative finding, because each one ends at a result someone can check | [png](../days/2026-10-10/01-rea.png) |

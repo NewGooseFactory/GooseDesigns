@@ -1,9 +1,10 @@
 ﻿# Style — poster
 
-23 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+24 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2026-12-31](../days/2026-12-31/) | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | one-line-cobalt | Make the README's one-line agent setup the poster: a headline that says hand your agent one sentence, the sentence itself on a ticket, and the three things it tells the agent to do in cobalt | Treating Install.md as the hero shows a harness built for agents before any feature list does | [png](../days/2026-12-31/02-deer-flow.png) |
 | [2026-12-26](../days/2026-12-26/) | [thesysdev/openui](https://github.com/thesysdev/openui) | half-green | Let "Half the tokens." fill the hero, then prove it right underneath with all seven of the README's benchmark scenarios on one scale, not just the 67% row | Printing the 45% row beside the 67% row makes "up to" read as honesty rather than marketing | [png](../days/2026-12-26/02-openui.png) |
 | [2026-12-18](../days/2026-12-18/) | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | swap-coral | Print the whole poster in cobalt and let one headline word turn coral on load, the README's own one-word edit, with the frame and the line of code that changed it beside the billing block | Letting the page perform the README's one-word edit sells editable source before anyone reads a command | [png](../days/2026-12-18/01-cinetic.png) |
 | [2026-12-13](../days/2026-12-13/) | [abhinavxd/libredesk](https://github.com/abhinavxd/libredesk) | binary-orange | Make the distribution model the headline by setting ./libredesk at poster scale, because one binary is the product's main argument | A command as the headline says "self-hosted, one binary" faster than a sentence, provided the dependencies sit right beside it | [png](../days/2026-12-13/03-libredesk.png) |
