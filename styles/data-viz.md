@@ -1,9 +1,10 @@
 ﻿# Style — data-viz
 
-28 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+29 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2027-01-01](../days/2027-01-01/) | [unslothai/unsloth](https://github.com/unslothai/unsloth) | headroom-green | Chart every notebook row in the README's free-notebooks table against the README's own headline, drawn as a dashed line at 70% less VRAM, so the page shows where the claim holds, where it's beaten and where it isn't reached | Drawing the headline as a reference line lets the README's own table check its claim, which reads more credible than the number alone | [png](../days/2027-01-01/03-unsloth.png) |
 | [2026-12-25](../days/2026-12-25/) | [mlflow/mlflow](https://github.com/mlflow/mlflow) | judge-coral | Pin an LLM judge's failing verdict under an illustrative trace waterfall, so the failure and the span that produced the answer share one screen | Putting the judge's "fail" one row below the span that earned it makes evaluation feel like debugging, which is the point | [png](../days/2026-12-25/03-mlflow.png) |
 | [2026-12-21](../days/2026-12-21/) | [deepseek-ai/3FS](https://github.com/deepseek-ai/3FS) | checkpoint-orange | Chart the README's one-day write trace as its rhythm, a low baseline and a checkpoint burst to about 3 TiB/s every 20 minutes, 72 orange lines in a day | The comb of checkpoint bursts says what the file system is for before any spec line does | [png](../days/2026-12-21/03-3fs.png) |
 | [2026-12-16](../days/2026-12-16/) | [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) | loop-coral | Align the twelve workflows the README lists on their first sub-loop, so its claim that every workflow converges on one pattern becomes something you can see | Aligning on the loop proves the convergence claim and shows the two exceptions in the same glance | [png](../days/2026-12-16/01-claude-code-best-practice.png) |

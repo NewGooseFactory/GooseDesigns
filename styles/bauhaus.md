@@ -1,9 +1,10 @@
 ﻿# Style — bauhaus
 
-20 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+21 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2027-01-01](../days/2027-01-01/) | [t8y2/motty](https://github.com/t8y2/motty) | one-window-red | Build the hero as one window divided Bauhaus-style into its five surfaces, terminal and assistant on top, then files, tunnels and screens as a yellow triangle, a blue circle and a red square, with a red margin mark beside the command the assistant ran | Dividing one window into primary blocks makes "no second app" literal, and putting the approval card in the hero says the agent works behind a gate before any copy does | [png](../days/2027-01-01/02-motty.png) |
 | [2026-12-24](../days/2026-12-24/) | [google-gemini/demolab](https://github.com/google-gemini/demolab) | companion-blue | Give each of the four skills one Bauhaus primitive and its own published result, tie the two research skills together with a companion line, and let the one skill without a win rate list what it was tested for | Printing "no preference figure" beside three strong numbers makes the other three easier to believe | [png](../days/2026-12-24/01-demolab.png) |
 | [2026-12-13](../days/2026-12-13/) | [MervinPraison/PraisonAI](https://github.com/MervinPraison/PraisonAI) | nest-red | Draw the five-layer agent stack as nested squares labelled with each layer's question, so the hero diagram doubles as the debugging map | When the diagram is also the debugging procedure, the hero stops being decoration | [png](../days/2026-12-13/01-praisonai.png) |
 | [2026-10-11](../days/2026-10-11/) | [pytorch/pytorch](https://github.com/pytorch/pytorch) | tape-red | Draw autograd as the README's own tape recorder, a red reel recording four operations forward and a blue reel replaying their gradient functions backward | A literal tape makes define-by-run legible at a glance, and a second run with a different tape explains dynamic graphs without the jargon | [png](../days/2026-10-11/01-pytorch.png) |

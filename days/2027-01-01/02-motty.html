@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motty: one window for the whole session (concept)</title>
+<meta name="description" content="Concept landing page for Motty, a desktop SSH client with SFTP, port forwards, remote desktops, an AI assistant and MCP in one window.">
+<style>
+  :root{
+    --paper:#f3efe7;--ink:#141414;--mute:#4a4744;--faint:#5f5b56;
+    --rule:rgba(20,20,20,.14);--rule2:#141414;
+    --red:#d1231d;--red-ink:#b3201b;--blue:#1f4fa5;--yellow:#f2c230;
+    --geo:"Century Gothic","Futura","Avenir Next","Segoe UI",sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:3px solid var(--ink)}
+  .top .wrap{height:62px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px/1 var(--geo);letter-spacing:.02em;white-space:nowrap}
+  .mark i{display:inline-block;width:14px;height:14px;background:var(--red)}
+  .mark i + i{background:var(--yellow);border-radius:50%}
+  .mark i + i + i{background:var(--blue);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint);margin-left:4px}
+  .top nav{display:flex;gap:28px;font:400 15px/1 var(--geo)}
+  .top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:40px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,610px);gap:48px;align-items:center}
+  .kick{margin:0 0 16px;font:400 13.5px/1.4 var(--mono);color:var(--faint)}
+  h1{margin:0;font:700 clamp(42px,4.6vw,60px)/1.02 var(--geo);letter-spacing:-.03em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:31em;font-size:17.5px;line-height:1.6;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:3px solid var(--ink);font:700 15.5px/1 var(--geo);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:#333}
+  .btn.ghost:hover{background:var(--yellow)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint);max-width:36em}
+
+  .win{margin:0}
+  .frame{border:3px solid var(--ink);background:var(--ink)}
+  .tb{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--paper);border-bottom:3px solid var(--ink);font:400 12.5px/1 var(--mono);color:var(--mute)}
+  .tb i{width:10px;height:10px;border:2px solid var(--ink);border-radius:50%}
+  .tb span{margin-left:6px}
+  .tb b{margin-left:auto;font-weight:400;color:var(--faint)}
+  .grid{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto auto;gap:3px}
+  .blk{position:relative;padding:12px 14px 14px;animation:drop 420ms var(--ease) both}
+  .blk .lab{display:block;font:700 11.5px/1.2 var(--geo);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+  @keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .term{background:#1b1b1b;color:#e9e6df;animation-delay:240ms}
+  .term .lab{color:#bdb8ae}
+  .term pre{margin:0;font-size:12.5px;line-height:1.75;color:#d9d5cc;white-space:pre-wrap}
+  .term .ag{display:block;margin-left:-14px;padding-left:11px;border-left:3px solid var(--red);color:#fff}
+  .ast{background:var(--paper);animation-delay:340ms}
+  .seg{display:inline-flex;border:2px solid var(--ink);margin-bottom:10px;font:700 12px/1 var(--geo);letter-spacing:.06em}
+  .seg span{padding:6px 10px}
+  .seg span.on{background:var(--ink);color:var(--paper)}
+  .ast p{margin:0 0 8px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+  .ask{padding:8px 10px;border:2px solid var(--ink);background:#fff}
+  .ask code{display:block;font-size:12.5px;color:var(--ink);margin-bottom:6px}
+  .ask small{display:block;font:400 12px/1.3 var(--mono);color:var(--mute);margin-bottom:8px}
+  .ask .btns{display:flex;gap:6px}
+  .ask .btns span{padding:5px 10px;border:2px solid var(--ink);font:700 12px/1 var(--geo)}
+  .ask .btns span.go{background:var(--red);border-color:var(--red);color:#fff}
+  .row3{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}
+  .sh{display:flex;gap:12px;align-items:flex-start;min-height:118px}
+  .sh svg{flex:none;width:46px;height:46px}
+  .sh p{margin:0;font-size:13px;line-height:1.4}
+  .files{background:var(--yellow);animation-delay:440ms}
+  .files p{color:#2a2416}
+  .tun{background:var(--blue);color:#fff;animation-delay:520ms}
+  .tun .lab,.tun p{color:#fff}
+  .scr{background:var(--red);color:#fff;animation-delay:600ms}
+  .scr .lab,.scr p{color:#fff}
+  .win figcaption{margin-top:12px;font-size:14px;line-height:1.55;color:var(--faint);max-width:62ch}
+
+  section{padding:84px 0;border-top:3px solid var(--ink)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:36px}
+  h2{margin:0;font:700 clamp(30px,3.3vw,44px)/1.05 var(--geo);letter-spacing:-.02em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .modes{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--ink)}
+  .modes div{padding:20px 22px}
+  .modes div + div{border-left:3px solid var(--ink);background:#fff}
+  .modes h3{margin:0 0 6px;font:700 24px/1.2 var(--geo)}
+  .modes p{margin:0;font-size:15.5px;color:var(--mute)}
+  .guards{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .guards li{border-top:3px solid var(--ink);padding-top:10px;font-size:15px;color:var(--mute)}
+  .guards b{display:block;color:var(--ink);font:700 16px/1.3 var(--geo);margin-bottom:2px}
+
+  .mcp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+  .facts{margin:0;padding:0;list-style:none;border-top:3px solid var(--ink)}
+  .facts li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--rule);font:700 17px/1.3 var(--geo)}
+  .facts li::before{content:"";width:12px;height:12px;flex:none;background:var(--ink)}
+  .facts li:nth-child(2)::before{border-radius:50%}
+  .facts li:nth-child(3)::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .mcpd p{margin:0 0 12px;font-size:15.5px;color:var(--mute)}
+  .mcpd pre{margin:0;padding:12px 14px;border:3px solid var(--ink);background:#fff;font-size:13px;line-height:1.7;overflow-x:auto}
+
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:3px solid var(--ink)}
+  .why div{padding:18px 18px 20px}
+  .why div + div{border-left:3px solid var(--ink)}
+  .why h3{margin:0 0 6px;font:700 18px/1.25 var(--geo)}
+  .why p{margin:0;font-size:14.5px;color:var(--mute)}
+
+  .inst{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:28px;align-items:start}
+  .plat{width:100%;border-collapse:collapse;font-size:15px}
+  .plat th,.plat td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+  .plat thead th{font:700 12px/1.2 var(--geo);letter-spacing:.12em;text-transform:uppercase;border-bottom:3px solid var(--ink)}
+  .plat td{color:var(--mute);font-family:var(--mono);font-size:13px}
+  .inst pre{margin:0 0 12px;padding:12px 14px;border:3px solid var(--ink);background:#fff;font-size:13px;line-height:1.7;overflow-x:auto}
+  .inst p{margin:0;font-size:14.5px;color:var(--mute)}
+
+  footer{border-top:3px solid var(--ink);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:80ch}
+
+  .r{animation:rise 520ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .win{max-width:640px}
+    .lead,.mcp,.inst{grid-template-columns:minmax(0,1fr);gap:16px}
+    .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .why div:nth-child(3){border-left:0}
+    .why div:nth-child(n+3){border-top:3px solid var(--ink)}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:16px;font-size:14px}
+    .top nav .opt,.mark span{display:none}
+    .hero{padding:30px 0 56px}
+    .tb b{display:none}
+    .grid{grid-template-columns:minmax(0,1fr)}
+    .row3{grid-template-columns:minmax(0,1fr)}
+    .sh{min-height:0}
+    .modes,.guards,.why{grid-template-columns:minmax(0,1fr)}
+    .modes div + div{border-left:0;border-top:3px solid var(--ink)}
+    .why div + div{border-left:0;border-top:3px solid var(--ink)}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Motty home"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>Motty<span>t8y2</span></a>
+    <nav aria-label="Sections">
+      <a href="#assistant">Assistant</a>
+      <a class="opt" href="#mcp">MCP</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">A desktop SSH client &middot; Apache-2.0</p>
+        <h1 class="r d1">One window for the whole session.</h1>
+        <p class="sub r d2">The terminal, the SFTP panel, port forwards, remote desktops and an AI assistant share one window, so a session doesn't need a second app for files or a browser tab for a screen.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#install">Download Motty</a>
+          <a class="btn ghost" href="#assistant">Meet the assistant</a>
+        </div>
+        <p class="fine r d4">No analytics. The desktop app checks for updates by default, and Settings &gt; About turns that off.</p>
+      </div>
+
+      <figure class="win r d2" aria-labelledby="win-cap">
+        <div class="frame">
+          <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>motty &middot; web-01</span><b>illustrative session</b></div>
+          <div class="grid">
+            <div class="blk term">
+              <span class="lab">Terminal</span>
+<pre>$ tail -f deploy.log
+deploy: build finished
+deploy: migrations applied
+deploy: restarting web
+deploy: waiting for web
+<span class="ag">systemctl status web</span></pre>
+            </div>
+            <div class="blk ast">
+              <div class="seg" aria-label="Assistant mode: Agent"><span>ASK</span><span class="on">AGENT</span></div>
+              <p>The restart looks stuck. Check the service?</p>
+              <div class="ask">
+                <code>systemctl status web</code>
+                <small>risk: low &middot; needs approval</small>
+                <div class="btns"><span class="go">Approve</span><span>Deny</span></div>
+              </div>
+            </div>
+            <div class="row3">
+              <div class="blk files sh">
+                <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3 L44 42 H2 Z" fill="#141414"/></svg>
+                <div><span class="lab">Files</span><p>SFTP beside the shell, with resume and atomic replace.</p></div>
+              </div>
+              <div class="blk tun sh">
+                <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" fill="#f3efe7"/></svg>
+                <div><span class="lab">Tunnels</span><p>Forwards that stop with the tab that owns them.</p></div>
+              </div>
+              <div class="blk scr sh">
+                <svg viewBox="0 0 46 46" aria-hidden="true"><rect x="4" y="4" width="38" height="38" fill="#141414"/></svg>
+                <div><span class="lab">Screens</span><p>VNC and RDP, through an SSH host if needed.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption id="win-cap">Five surfaces in one window. The red margin mark is how Motty shows a command the assistant ran; the host, log lines, command and risk level are illustrative.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="assistant" aria-labelledby="assistant-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="assistant-h">An assistant that reads the same terminal.</h2>
+        <p class="lede">It takes the visible terminal as context. What it can do depends on the mode you give it.</p>
+      </div>
+      <div class="modes">
+        <div><h3>Ask</h3><p>Answers questions about what is on screen. When a request needs a tool, it can ask to switch to Agent; approving retries the request, and the choice is remembered.</p></div>
+        <div><h3>Agent</h3><p>Can also run commands in that terminal, each with a risk classification and an approval gate. A run command shows as the command itself, with an accent mark in the left margin.</p></div>
+      </div>
+      <ul class="guards">
+        <li><b>Secrets stay out</b>Key files, assignments, URL credentials and well-known token formats are redacted before terminal text reaches a model.</li>
+        <li><b>Keys stay in the vault</b>Provider keys live in the AES-256-GCM vault, whose key sits in the system secret store.</li>
+        <li><b>Context stays bounded</b>Long conversations send their newest rounds within a fixed budget, so a session can't outgrow the model.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="mcp" aria-labelledby="mcp-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="mcp-h">MCP, off until you open it.</h2>
+        <p class="lede">An optional MCP server gives external agents the same tools, but only on the hosts you have opened to agents.</p>
+      </div>
+      <div class="mcp">
+        <ul class="facts">
+          <li>Off by default</li>
+          <li>Loopback only</li>
+          <li>Bearer-token protected</li>
+          <li>Observe, Ask or Allow All</li>
+        </ul>
+        <div class="mcpd">
+          <p>Both servers run long commands as background jobs, so a long command doesn't hold up the conversation. <code>list_hosts</code> returns only hosts explicitly opened to agents, without connecting.</p>
+<pre>motty mcp-serve      # stdio: no port, no token
+terminal_start       # returns a job id at once
+terminal_poll        # reads output by offset
+terminal_stop        # ends the command</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="why-h">Why one window.</h2>
+        <p class="lede">The README's four reasons. Tabs, splits, SFTP, forwarding and the assistant are also commands in the palette.</p>
+      </div>
+      <div class="why">
+        <div><h3>Hosts stay organised</h3><p>Groups, tags, colours and icons, importable from OpenSSH config, PuTTY, MobaXterm and twelve more.</p></div>
+        <div><h3>A session you can watch</h3><p>Split the pane and read the host's CPU, memory, disk and network beside the shell using them.</p></div>
+        <div><h3>Screens too</h3><p>VNC and RDP connect, and both can ride an SSH host when the server listens only on its own loopback.</p></div>
+        <div><h3>Tunnels you can see</h3><p>Local, remote, SOCKS5 and HTTP CONNECT rules bind to loopback by default and start when you say so.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="install-h">Desktop, or a browser tab on your NAS.</h2>
+        <p class="lede">Packages for macOS, Windows and Linux, and a browser build in Docker for a headless server.</p>
+      </div>
+      <div class="inst">
+        <table class="plat">
+          <thead><tr><th scope="col">Platform</th><th scope="col">Packages</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">macOS</th><td>.dmg, .zip</td></tr>
+            <tr><th scope="row">Windows</th><td>.exe installer, portable .zip</td></tr>
+            <tr><th scope="row">Linux</th><td>.deb, .rpm, .tar.gz, .AppImage</td></tr>
+            <tr><th scope="row">Docker</th><td>t8y2/motty-web, ghcr.io/t8y2/motty</td></tr>
+          </tbody>
+        </table>
+        <div>
+<pre>brew install --cask motty
+
+docker run -d --name motty \
+  -p 8090:8090 \
+  -e 'MOTTY_PASSWORD=change-me' \
+  -v motty-data:/data \
+  t8y2/motty-web:latest</pre>
+          <p>Put TLS in front of the browser build and set MOTTY_SECURE_COOKIES=1 before exposing it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. The surfaces, assistant modes, safeguards, MCP tools and install steps come from the Motty README, read January 1, 2027; the session in the hero is illustrative.</p>
+    <p>Apache-2.0; the Motty name and logo are not covered by it. <a href="https://github.com/t8y2/motty">github.com/t8y2/motty</a></p>
+  </div>
+</footer>
+</body>
+</html>

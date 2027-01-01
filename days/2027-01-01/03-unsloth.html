@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsloth: run and train models on your own machine (concept)</title>
+<meta name="description" content="Concept landing page for Unsloth, a desktop app that runs and trains models and connects coding agents to local models.">
+<style>
+  :root{
+    --bg:#f6f7f5;--card:#ffffff;--ink:#121714;--mute:#48504c;--faint:#5b635f;
+    --rule:rgba(18,23,20,.12);--rule2:rgba(18,23,20,.26);
+    --bar:#3a4440;--track:#e4e8e5;
+    --green:#1c7a4b;--green-soft:#dcefe4;
+    --head:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+    --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Cascadia Mono",Consolas,ui-monospace,"SF Mono",monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1184px;margin:0 auto;padding:0 48px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:600 20px/1 var(--head);white-space:nowrap}
+  .mark span{font:400 13px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:40px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:48px;align-items:center}
+  .kick{margin:0 0 16px;font:400 13.5px/1.4 var(--mono);color:var(--faint)}
+  h1{margin:0;font:600 clamp(40px,4.3vw,56px)/1.05 var(--head);letter-spacing:-.03em;text-wrap:balance}
+  .sub{margin:22px 0 0;max-width:31em;font-size:17.5px;line-height:1.6;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--rule2);font:600 15.5px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .btn.primary:hover{background:#2a322e}
+  .btn.ghost:hover{border-color:var(--mute)}
+  .fine{margin:18px 0 0;font-size:14px;color:var(--faint);max-width:36em}
+
+  .chart{margin:0;padding:18px 20px 14px;border:1px solid var(--rule2);border-radius:12px;background:var(--card)}
+  .ch{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .ch h2{margin:0;font:600 17px/1.3 var(--head);letter-spacing:-.005em}
+  .ch span{font:400 12px/1.3 var(--mono);color:var(--faint);white-space:nowrap}
+  .bars{position:relative;margin:16px 0 0;padding:22px 0 0;list-style:none}
+  .bars li{display:grid;grid-template-columns:196px minmax(0,1fr) 44px 40px;gap:10px;align-items:center;height:27px}
+  .nm{font-size:13.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tr{position:relative;height:12px;background:var(--track);border-radius:2px}
+  .tr i{position:absolute;left:0;top:0;bottom:0;width:var(--v);background:var(--bar);border-radius:2px;transform-origin:left;animation:grow 620ms var(--ease) both;animation-delay:var(--d)}
+  @keyframes grow{from{transform:scaleX(0)}}
+  .pc{font:600 13.5px/1 var(--sans);font-variant-numeric:tabular-nums;text-align:right}
+  .sp{font:400 12px/1 var(--mono);color:var(--mute);text-align:right}
+  .bars li.hi .nm,.bars li.hi .pc{color:var(--green)}
+  .bars li.hi .tr i{background:var(--green)}
+  .bars li.ref{display:block;height:auto}
+  .ref{position:absolute;top:0;bottom:0;left:calc(196px + 10px + (100% - 196px - 44px - 40px - 30px) * .7);border-left:1.5px dashed var(--ink);pointer-events:none}
+  .ref span{position:absolute;top:0;right:6px;font:400 11.5px/1.2 var(--mono);color:var(--ink);white-space:nowrap;background:var(--card);padding-left:4px}
+  .axis{display:grid;grid-template-columns:196px minmax(0,1fr) 44px 40px;gap:10px;margin-top:4px;font:400 11px/1 var(--mono);color:var(--faint)}
+  .axis .ticks{position:relative;height:11px}
+  .axis .ticks span{position:absolute;top:0;transform:translateX(-50%)}
+  .axis .ticks span:first-child{transform:none}
+  .axis .ticks span:last-child{transform:translateX(-100%)}
+  .axis .h{text-align:right}
+  .chart figcaption{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:13px;line-height:1.5;color:var(--faint)}
+
+  section{padding:84px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:36px}
+  .lead h2{margin:0;font:600 clamp(30px,3.2vw,42px)/1.1 var(--head);letter-spacing:-.025em;text-wrap:balance}
+  .lede{margin:0;max-width:42em;color:var(--mute)}
+
+  .start{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}
+  .start pre{margin:0 0 14px;padding:14px 16px;border-radius:10px;background:var(--ink);color:#e7ece9;font-size:13.5px;line-height:1.7;overflow-x:auto}
+  .start p{margin:0;font-size:15px;color:var(--mute)}
+  .agents{width:100%;border-collapse:collapse;font-size:14.5px}
+  .agents th,.agents td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
+  .agents thead th{font:400 12px/1.2 var(--mono);color:var(--faint);border-bottom:1px solid var(--rule2)}
+  .agents tbody th{font-weight:600}
+  .agents td{font-family:var(--mono);font-size:13px;color:var(--ink)}
+
+  .grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .grid6 div{padding:16px 18px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+  .grid6 h3{margin:0 0 6px;font:600 17px/1.3 var(--head)}
+  .grid6 p{margin:0;font-size:14.5px;color:var(--mute)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none}
+  .chips li{padding:5px 11px;border-radius:999px;background:var(--green-soft);font:400 13px/1.2 var(--mono);color:#123d27}
+  .care{margin:28px 0 0;padding:16px 20px;border-left:3px solid var(--ink);background:var(--card);max-width:62em;font-size:15.5px;color:var(--mute)}
+  .care b{color:var(--ink)}
+
+  .inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+  .inst h3{margin:0 0 8px;font:600 15px/1.3 var(--sans)}
+  .inst pre{margin:0;padding:12px 14px;border:1px solid var(--rule2);border-radius:8px;background:var(--card);font-size:13px;line-height:1.7;overflow-x:auto}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 8px;max-width:80ch}
+
+  .r{animation:rise 520ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .chart{max-width:640px}
+    .lead,.start{grid-template-columns:minmax(0,1fr);gap:16px}
+    .grid6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt,.mark span{display:none}
+    .hero{padding:30px 0 56px}
+    .ch{flex-direction:column;gap:4px}
+    .bars li,.axis{grid-template-columns:118px minmax(0,1fr) 38px 32px;gap:8px}
+    .nm{font-size:12px}
+    .ref{left:calc(118px + 8px + (100% - 118px - 38px - 32px - 24px) * .7)}
+    .axis .ticks span:nth-child(2),.axis .ticks span:nth-child(4){display:none}
+    .grid6,.inst{grid-template-columns:minmax(0,1fr)}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Unsloth home"><b>Unsloth</b><span>unslothai</span></a>
+    <nav aria-label="Sections">
+      <a href="#agents">For your agent</a>
+      <a class="opt" href="#train">Train</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">Run and train models &middot; Windows, Linux, WSL, macOS</p>
+        <h1 class="r d1">Run and train models on your own machine.</h1>
+        <p class="sub r d2">A desktop app that runs and trains LLMs, GGUF, diffusion, embedding, audio and video models on NVIDIA, AMD and Intel GPUs or CPUs, and hands a local model to Claude Code or Codex with one command.</p>
+        <div class="cta r d3">
+          <a class="btn primary" href="#install">Download the desktop app</a>
+          <a class="btn ghost" href="#agents">Connect your agent</a>
+        </div>
+        <p class="fine r d4">The core package is Apache-2.0; Unsloth Desktop and the Studio UI are AGPL-3.0.</p>
+      </div>
+
+      <figure class="chart r d2" aria-labelledby="chart-cap">
+        <div class="ch"><h2>Memory use per free notebook</h2><span>% less, from the README</span></div>
+        <ol class="bars" aria-label="Memory saved per notebook, sorted">
+            <li class="hi" style="--v:80%;--d:320ms"><span class="nm">gpt-oss (20B): GRPO</span><span class="tr"><i></i></span><span class="pc">80%</span><span class="sp">2x</span></li>
+            <li style="--v:70%;--d:380ms"><span class="nm">gpt-oss (20B)</span><span class="tr"><i></i></span><span class="pc">70%</span><span class="sp">2x</span></li>
+            <li style="--v:70%;--d:440ms"><span class="nm">Qwen3.5 GSPO</span><span class="tr"><i></i></span><span class="pc">70%</span><span class="sp">2x</span></li>
+            <li style="--v:70%;--d:500ms"><span class="nm">Qwen3: Advanced GRPO</span><span class="tr"><i></i></span><span class="pc">70%</span><span class="sp">2x</span></li>
+            <li style="--v:70%;--d:560ms"><span class="nm">Llama 3.1 (8B) Alpaca</span><span class="tr"><i></i></span><span class="pc">70%</span><span class="sp">2x</span></li>
+            <li style="--v:70%;--d:620ms"><span class="nm">Llama 3.2 Conversational</span><span class="tr"><i></i></span><span class="pc">70%</span><span class="sp">2x</span></li>
+            <li style="--v:60%;--d:680ms"><span class="nm">Decision model (Qwen3.5-4B)</span><span class="tr"><i></i></span><span class="pc">60%</span><span class="sp">1.5x</span></li>
+            <li style="--v:60%;--d:740ms"><span class="nm">Qwen3.5 (4B)</span><span class="tr"><i></i></span><span class="pc">60%</span><span class="sp">1.5x</span></li>
+            <li style="--v:50%;--d:800ms"><span class="nm">Gemma 4 (E2B)</span><span class="tr"><i></i></span><span class="pc">50%</span><span class="sp">1.5x</span></li>
+            <li style="--v:50%;--d:860ms"><span class="nm">Orpheus-TTS (3B)</span><span class="tr"><i></i></span><span class="pc">50%</span><span class="sp">1.5x</span></li>
+            <li style="--v:20%;--d:920ms"><span class="nm">embeddinggemma (300M)</span><span class="tr"><i></i></span><span class="pc">20%</span><span class="sp">2x</span></li>
+          <li class="ref" aria-hidden="true"><span>headline: 70% less VRAM</span></li>
+        </ol>
+        <div class="axis" aria-hidden="true"><span></span><span class="ticks"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span></span><span class="h">less</span><span class="h">speed</span></div>
+        <figcaption id="chart-cap">Every notebook row in the README's table that lists figures, sorted by memory saved, with its speed-up beside it. The Studio row lists none. Figures are the README's, not measured here.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="agents" aria-labelledby="agents-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="agents-h">Point your coding agent at a local model.</h2>
+        <p class="lede">Unsloth Start connects Claude Code, Codex and other agents to a local model with one command.</p>
+      </div>
+      <div class="start">
+        <div>
+<pre>unsloth start claude --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS</pre>
+          <p>For routine edits on a model with a smaller context window, add <code>--lean</code>: Claude Code starts with Bash, Read, Edit and Write, and Codex skips optional web search, image viewing and delegation tools.</p>
+        </div>
+        <table class="agents">
+          <thead><tr><th scope="col">Agent</th><th scope="col">Command</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Code</th><td>unsloth start claude</td></tr>
+            <tr><th scope="row">OpenAI Codex</th><td>unsloth start codex</td></tr>
+            <tr><th scope="row">VS Code</th><td>unsloth start vscode</td></tr>
+            <tr><th scope="row">DeepSeek Harness</th><td>unsloth start dsh</td></tr>
+            <tr><th scope="row">OpenCode</th><td>unsloth start opencode</td></tr>
+            <tr><th scope="row">Hermes Agent</th><td>unsloth start hermes</td></tr>
+            <tr><th scope="row">Pi</th><td>unsloth start pi</td></tr>
+            <tr><th scope="row">OpenClaw</th><td>unsloth start openclaw</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="train" aria-labelledby="train-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="train-h">Train, then take the model with you.</h2>
+        <p class="lede">The README's headline: train 2x faster with 70% less VRAM and no accuracy loss. The chart above shows where each notebook lands against it.</p>
+      </div>
+      <ul class="chips" aria-label="Training methods">
+        <li>LoRA</li><li>QLoRA</li><li>full fine-tuning</li><li>pretraining</li><li>RL</li><li>GRPO</li><li>DPO</li><li>FP8</li>
+      </ul>
+      <div class="grid6">
+        <div><h3>Export anywhere</h3><p>Export or deploy to GGUF, NVFP4, FP8 and more formats.</p></div>
+        <div><h3>Datasets from documents</h3><p>Data Recipes build datasets from PDFs, CSVs, DOCX files and more.</p></div>
+        <div><h3>Fast inference</h3><p>Custom kernels and automatic MoE offloading; the README cites 400 tok/s for Qwen4 on an RTX 5090.</p></div>
+        <div><h3>Agents and tools</h3><p>Local models in Claude Code, Codex and MCP, with tool calling and code execution.</p></div>
+        <div><h3>Sandboxing</h3><p>Limit file access for the commands your model runs.</p></div>
+        <div><h3>An OpenAI-compatible API</h3><p>Serve models locally, over your LAN, or remotely through Cloudflare HTTPS.</p></div>
+      </div>
+      <p class="care"><b>Careful when you expose it.</b> Server-side tools are on by default. Keep your password safe, or use <code>--disable-tools</code> when exposing Unsloth; exposing it asks once at the terminal for a new admin password.</p>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="install-h">Install it your way.</h2>
+        <p class="lede">The desktop app is recommended. Studio is the web UI, and Core is the code-based package.</p>
+      </div>
+      <div class="inst">
+        <div><h3>macOS, Linux, WSL</h3>
+<pre>curl -fsSL https://unsloth.ai/install.sh | sh
+unsloth studio</pre></div>
+        <div><h3>Windows</h3>
+<pre>irm https://unsloth.ai/install.ps1 | iex
+winget install --id UnslothAI.Unsloth -e</pre></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. The chart is drawn from the README's free-notebooks table; features, commands and the exposure warning come from the Unsloth README, read January 1, 2027.</p>
+    <p>Apache-2.0 core, AGPL-3.0 Desktop and Studio UI. <a href="https://github.com/unslothai/unsloth">github.com/unslothai/unsloth</a></p>
+  </div>
+</footer>
+</body>
+</html>

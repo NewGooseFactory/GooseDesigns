@@ -1,9 +1,10 @@
 ﻿# Style — strata
 
-9 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+10 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2027-01-01](../days/2027-01-01/) | [NVIDIA/SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) | lift-green | Draw the README's three tiers as a geological cross-section under one skill folder, each bed holding its question, what it needs and the flag that runs it, so "each one down needs more setup" is something you can see | Drawing the tiers as beds makes the cost of digging deeper visible at a glance, and the harness table shows why you'd dig: a skill can read fine and still never load | [png](../days/2027-01-01/01-skillevaluator.png) |
 | [2026-12-24](../days/2026-12-24/) | [anthropics/sandbox-runtime](https://github.com/anthropics/sandbox-runtime) | stop-ochre | Draw the README's four basic usage commands as cores drilled through a cross-section, so each one stops at the layer that refuses it: the OS sandbox for the SSH key, the host proxy for the unlisted domain | Showing where each request is refused explains the architecture faster than a diagram of the architecture | [png](../days/2026-12-24/02-sandbox-runtime.png) |
 | [2026-12-16](../days/2026-12-16/) | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | pin-indigo | Stack the README's prerequisites as geological beds, each carrying its exact version pin, with the plugin as the one highlighted layer | A cross-section with pins answers "will it run on my stack?" before the reader opens the docs | [png](../days/2026-12-16/03-vllm-ascend.png) |
 | [2026-10-12](../days/2026-10-12/) | [bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view) | floor-amber | Draw the README's cost section as strata, each band as thick as the number of sources it holds, so the free floor is visibly the thickest layer | Sizing each band by its source count proves "mostly free" at a glance, and stating the ceiling beside it keeps the claim honest | [png](../days/2026-10-12/02-gods-eye-view.png) |
