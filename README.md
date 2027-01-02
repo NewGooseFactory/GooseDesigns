@@ -2,11 +2,11 @@
 
 ![GooseDesigns — a daily montage of hero and landing-page UI design mockups for trending GitHub repositories](assets/banner.png)
 
-![Updated daily](https://img.shields.io/badge/updated-daily-5eead4?style=flat-square) ![435 mocks](https://img.shields.io/badge/mocks-435-1f6feb?style=flat-square) ![145 days](https://img.shields.io/badge/days-145-30363d?style=flat-square) [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-2ea043?style=flat-square)](https://newgoosefactory.github.io/GooseDesigns/) ![License MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
+![Updated daily](https://img.shields.io/badge/updated-daily-5eead4?style=flat-square) ![438 mocks](https://img.shields.io/badge/mocks-438-1f6feb?style=flat-square) ![146 days](https://img.shields.io/badge/days-146-30363d?style=flat-square) [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-2ea043?style=flat-square)](https://newgoosefactory.github.io/GooseDesigns/) ![License MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
 
 **A fresh set of landing-page and hero-section design mockups every morning.** GooseDesigns is an automated design-practice gallery: each day it reads [GitHub Trending](https://github.com/trending), picks the most interesting repositories — AI, autonomous agents, developer tools, local LLMs, and PKM — and reimagines each project's **hero / landing-page UI** in a rotating visual style. Real product copy, accessible contrast, intentional motion, and no generic AI-gradient slop.
 
-Use it for **UI inspiration, web-design examples, landing-page ideas, and front-end reference** — 435 mockups across 145 days and 22 style families, updated daily. See the **[full design catalog](CATALOG.md)** or the **[live gallery](https://newgoosefactory.github.io/GooseDesigns/)**.
+Use it for **UI inspiration, web-design examples, landing-page ideas, and front-end reference** — 438 mockups across 146 days and 22 style families, updated daily. See the **[full design catalog](CATALOG.md)** or the **[live gallery](https://newgoosefactory.github.io/GooseDesigns/)**.
 
 ## Browse
 
@@ -15,20 +15,21 @@ Use it for **UI inspiration, web-design examples, landing-page ideas, and front-
 - **[Design Taste Ledger](ledger.md)** · **[Concept: Design Taste](concept.md)**
 - **[Design system & discoverability spec](DESIGN.md)** — palette, type scale, the four style families, and how this repo is built for reach
 
-## Latest — Friday, January 1
+## Latest — Saturday, January 2
 
 <table><tr>
-<td align="center" width="33%"><a href="days/2027-01-01/"><img src="days/2027-01-01/01-skillevaluator.png" width="320" alt="NVIDIA/SkillEvaluator"></a><br><sub><b>NVIDIA/SkillEvaluator</b><br>strata</sub></td>
-<td align="center" width="33%"><a href="days/2027-01-01/"><img src="days/2027-01-01/02-motty.png" width="320" alt="t8y2/motty"></a><br><sub><b>t8y2/motty</b><br>bauhaus</sub></td>
-<td align="center" width="33%"><a href="days/2027-01-01/"><img src="days/2027-01-01/03-unsloth.png" width="320" alt="unslothai/unsloth"></a><br><sub><b>unslothai/unsloth</b><br>data-viz</sub></td>
+<td align="center" width="33%"><a href="days/2027-01-02/"><img src="days/2027-01-02/01-craft-anything.png" width="320" alt="storytold/craft-anything"></a><br><sub><b>storytold/craft-anything</b><br>cell-grid</sub></td>
+<td align="center" width="33%"><a href="days/2027-01-02/"><img src="days/2027-01-02/02-dspy.png" width="320" alt="stanfordnlp/dspy"></a><br><sub><b>stanfordnlp/dspy</b><br>blueprint</sub></td>
+<td align="center" width="33%"><a href="days/2027-01-02/"><img src="days/2027-01-02/03-monica.png" width="320" alt="monicahq/monica"></a><br><sub><b>monicahq/monica</b><br>warm-minimal</sub></td>
 </tr></table>
 
-[See the full day →](days/2027-01-01/)
+[See the full day →](days/2027-01-02/)
 
 ## All reps
 
 | Date | Day | Mocks | Styles | Page |
 |------|-----|-------|--------|------|
+| 2027-01-02 | Saturday | 3 | cell-grid, blueprint, warm-minimal | [open](days/2027-01-02/) |
 | 2027-01-01 | Friday | 3 | strata, bauhaus, data-viz | [open](days/2027-01-01/) |
 | 2026-12-31 | Thursday | 3 | mono-zine, poster, glass | [open](days/2026-12-31/) |
 | 2026-12-30 | Wednesday | 3 | terminal-dark, editorial, swiss | [open](days/2026-12-30/) |

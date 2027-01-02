@@ -1,9 +1,10 @@
 ﻿# Style — warm-minimal
 
-24 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+25 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2027-01-02](../days/2027-01-02/) | [monicahq/monica](https://github.com/monicahq/monica) | once-marigold | Show one life event in the two places the README says it appears, the vault's timeline and the participant's page, joined by a single marigold thread | One thread between two cards explains "personal database" faster than the phrase, and the agent section earns trust by promising the same rules as your scripts, not more power | [png](../days/2027-01-02/03-monica.png) |
 | [2026-12-26](../days/2026-12-26/) | [meta/astryx](https://github.com/meta/astryx) | guide-rose | Give the agent its own column next to the person's, each listing where that reader picks up the same reference, from the docs site to the guide init saves and the MCP server for tools that can't run commands | Pointing at AGENTS.md and an MCP command makes "agent ready" something you can check | [png](../days/2026-12-26/03-astryx.png) |
 | [2026-12-18](../days/2026-12-18/) | [fastrepl/anarlog](https://github.com/fastrepl/anarlog) | local-ochre | Tag each part of an illustrative meeting note with where it ran, so the README's "what runs where" table becomes the margin of the note itself | Provenance in the margin answers the privacy question while the reader is looking at the note | [png](../days/2026-12-18/03-anarlog.png) |
 | [2026-10-16](../days/2026-10-16/) | [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search) | upstream-coral | Replace the fork button with the README's two doors, a private repository for your own search and a fork only to contribute, then show the author's own results | Putting the privacy advice where the fork button usually sits turns a footnote into the first decision | [png](../days/2026-10-16/03-ai-job-search.png) |

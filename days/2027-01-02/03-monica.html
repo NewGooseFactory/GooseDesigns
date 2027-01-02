@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monica: a personal database for your life, and a backend for your agents</title>
+<meta name="description" content="Concept landing page for Monica, the open-source personal database for the people you care about, with a JSON API and an MCP server for your own assistants.">
+<style>
+  :root{
+    --paper:#faf6ee;--card:#fffdf9;--ink:#2a2521;--mute:#5d544c;--faint:#736960;--rule:#e8dfd0;--rule2:#dacdb8;
+    --mari:#e6a03a;--mari-ink:#875200;--mari-soft:#fcebcb;
+    --sans:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+    --serif:"Sitka Display","Sitka Heading","Sitka Text",Georgia,serif;
+    --mono:"Cascadia Mono","Cascadia Code",Consolas,monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --shadow:0 1px 2px rgba(60,40,20,.06),0 10px 30px -12px rgba(60,40,20,.18);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--mari-ink);outline-offset:3px}
+  code{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+
+  .top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:600 24px/1 var(--serif);letter-spacing:-.01em}
+  .mark span{font:400 12px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:34px 0 80px}
+  .intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:end}
+  .kick{margin:0 0 16px;font:400 13px/1.4 var(--mono);color:var(--faint)}
+  h1{margin:0;font:500 clamp(46px,5.4vw,70px)/1.02 var(--serif);letter-spacing:-.02em}
+  h1 em{font-style:italic;color:var(--mari-ink)}
+  .sub{margin:0;font-size:18px;line-height:1.6;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--rule2);font:600 15.5px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.pri{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .btn.ghost{background:var(--card)}
+  .btn.ghost:hover{border-color:var(--faint)}
+
+  .scene{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);margin-top:42px}
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;animation:rise 560ms var(--ease) both}
+  .card.b{animation-delay:160ms}
+  .ch{height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border-bottom:1px solid var(--rule)}
+  .ch .nm{display:flex;align-items:center;gap:10px;font:600 15.5px/1 var(--sans)}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--mari)}
+  .av{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--mari-soft);color:var(--mari-ink);font:600 13px/1 var(--sans)}
+  .ch .lbl{font:400 12px/1 var(--mono);color:var(--faint)}
+  .card ol{list-style:none;margin:0;padding:6px 8px 10px}
+  .card li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:12px;height:60px;padding:0 10px;border-radius:10px}
+  .card li + li{margin-top:2px}
+  .card time{font:400 12.5px/1 var(--mono);color:var(--faint)}
+  .card li b{font:500 15.5px/1.3 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card li span{font-size:13px;color:var(--faint);white-space:nowrap}
+  .card li.hit{background:var(--mari-soft);animation:glow 700ms ease both;animation-delay:900ms}
+  .card li.hit b{color:var(--ink)}
+  .card li.hit span{color:var(--mute)}
+  @keyframes glow{from{background:transparent}to{background:var(--mari-soft)}}
+  .thread{position:relative;z-index:1}
+  .thread .ln{position:absolute;left:-10px;right:-10px;top:90px;height:2px;background:var(--mari);transform-origin:left;animation:draw 520ms var(--ease) both;animation-delay:620ms}
+  .thread .ln::before,.thread .ln::after{content:"";position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--mari)}
+  .thread .ln::before{left:-4px}
+  .thread .ln::after{right:-4px}
+  .thread .tag{position:absolute;left:0;right:0;top:62px;text-align:center;font:400 11.5px/1 var(--mono);color:var(--mari-ink);animation:rise 400ms var(--ease) both;animation-delay:980ms}
+  @keyframes draw{from{transform:scaleX(0)}to{transform:none}}
+  .scap{margin:16px 0 0;font-size:14px;line-height:1.55;color:var(--faint);max-width:52em}
+
+  section{padding:88px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;margin-bottom:36px}
+  h2{margin:0;font:500 clamp(34px,3.6vw,48px)/1.06 var(--serif);letter-spacing:-.015em}
+  .lede{margin:0;font-size:17px;line-height:1.6;color:var(--mute);max-width:36em}
+  .feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .feats li{padding:18px 18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:14px}
+  .feats h3{margin:0 0 6px;font:600 16.5px/1.3 var(--sans)}
+  .feats p{margin:0;font-size:14.5px;line-height:1.55;color:var(--mute)}
+  .feats li.agent{background:var(--mari-soft);border-color:#f1d6a4}
+  .agents{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+  .agents p{margin:0;font-size:16.5px;line-height:1.65;color:var(--mute)}
+  .agents p + p{margin-top:14px}
+  .agents strong{color:var(--ink);font-weight:600}
+  table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;font-size:15px}
+  caption{text-align:left;font:400 12px/1.3 var(--mono);color:var(--faint);padding-bottom:10px}
+  th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--rule)}
+  tr:last-child th,tr:last-child td{border-bottom:0}
+  thead th{font:400 12px/1.2 var(--mono);color:var(--faint);background:#fbf7ef}
+  tbody th{font:400 14px/1.4 var(--mono);color:var(--mari-ink);white-space:nowrap}
+  td{color:var(--mute)}
+  .keep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+  .keep h3{margin:0 0 8px;font:500 22px/1.2 var(--serif)}
+  .keep p{margin:0;font-size:15.5px;line-height:1.6;color:var(--mute)}
+  .honest{margin:36px 0 0;padding:14px 18px;border-left:3px solid var(--mari);background:var(--card);border-radius:0 10px 10px 0;font-size:15px;line-height:1.55;color:var(--mute);max-width:52em}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:46em}
+
+  .r{animation:rise 520ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .intro,.lead,.agents{grid-template-columns:minmax(0,1fr);gap:20px}
+    .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .keep{grid-template-columns:minmax(0,1fr);gap:26px}
+  }
+  @media (max-width:860px){
+    .scene{grid-template-columns:minmax(0,1fr)}
+    .thread{height:56px}
+    .thread .ln{left:calc(50% - 1px);right:auto;top:0;bottom:0;height:auto;width:2px;transform-origin:top;animation-name:drop}
+    .thread .ln::before{left:-4px;top:-4px}
+    .thread .ln::after{right:auto;left:-4px;top:auto;bottom:-4px}
+    .thread .tag{left:calc(50% + 14px);right:auto;top:21px;text-align:left}
+    @keyframes drop{from{transform:scaleY(0)}to{transform:none}}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt,.mark span{display:none}
+    .hero{padding:20px 0 56px}
+    .card li{grid-template-columns:52px minmax(0,1fr);height:auto;min-height:60px;padding:10px}
+    .card li span{grid-column:2}
+    .feats{grid-template-columns:minmax(0,1fr)}
+    section{padding:56px 0}
+    tbody th{white-space:normal}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Monica home"><b>Monica</b><span>monicahq</span></a>
+    <nav aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#agents">For your agents</a>
+      <a class="opt" href="#keep">Yours to keep</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h" style="border-top:0">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <p class="kick r">Open source &middot; AGPL &middot; hosted or on your own server</p>
+          <h1 id="hero-h" class="r d1">Write it down once. <em>Find it twice.</em></h1>
+        </div>
+        <div>
+          <p class="sub r d2">Monica is your open-source personal database for life: the people you care about, the things you own, the experiences you live and the knowledge you accumulate, with you in control of your information.</p>
+          <div class="cta r d3">
+            <a class="btn pri" href="#features">Start on the hosted service</a>
+            <a class="btn ghost" href="#keep">Run your own copy</a>
+          </div>
+        </div>
+      </div>
+
+      <figure style="margin:0" aria-labelledby="scene-cap">
+        <div class="scene">
+          <div class="card">
+            <div class="ch"><span class="nm"><i class="dot" aria-hidden="true"></i>Friends</span><span class="lbl">vault timeline</span></div>
+            <ol>
+              <li class="hit"><time>Jan 2</time><b>Dinner at Ana's</b><span>with Ana and Sam</span></li>
+              <li><time>Dec 28</time><b>Lent Sam a book</b><span>possessions</span></li>
+              <li><time>Dec 20</time><b>New chain on the bike</b><span>repair history</span></li>
+            </ol>
+          </div>
+          <div class="thread" aria-hidden="true"><span class="tag">same entry</span><span class="ln"></span></div>
+          <div class="card b">
+            <div class="ch"><span class="nm"><i class="av" aria-hidden="true">A</i>Ana</span><span class="lbl">contact page</span></div>
+            <ol>
+              <li class="hit"><time>Jan 2</time><b>Dinner at Ana's</b><span>life event</span></li>
+              <li><time>Jan 9</time><b>Birthday</b><span>reminder, by email</span></li>
+              <li><time>note</time><b>Her lentil soup recipe</b><span>in Knowledge</span></li>
+            </ol>
+          </div>
+        </div>
+        <figcaption id="scene-cap" class="scap">An illustrative vault. A life event appears on the vault's timeline and on the timeline of each participant, and the recipe stays in a note, so you can make it again next year.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="features-h">Start with the one thing you keep forgetting.</h2>
+        <p class="lede">One birthday, a list of books you lend to friends or the repair history of your bike. You don't need to design a database or connect an AI assistant.</p>
+      </div>
+      <ul class="feats">
+        <li><h3>Vaults</h3><p>Keep separate parts of your life apart, such as family, friends and work.</p></li>
+        <li><h3>Contacts</h3><p>Hold what you know about each person, laid out by templates you design.</p></li>
+        <li><h3>Life events</h3><p>Appear on the vault's timeline and on the timeline of each participant.</p></li>
+        <li><h3>Relationships and groups</h3><p>Describe how the people you know are connected.</p></li>
+        <li><h3>Reminders</h3><p>Bring back the dates that matter, by email or another notification channel.</p></li>
+        <li><h3>Possessions and locations</h3><p>Track the things you own and the places in your life.</p></li>
+        <li><h3>Knowledge</h3><p>Keeps your notes and lists in folders.</p></li>
+        <li class="agent"><h3>A JSON API and an MCP server</h3><p>Let your own scripts and AI assistants work with your data.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="agents" aria-labelledby="agents-h">
+    <div class="wrap">
+      <div class="agents">
+        <div>
+          <h2 id="agents-h" style="margin-bottom:22px">A backend for your agents, with the same rules as your scripts.</h2>
+          <p>Each MCP tool <strong>mirrors one API endpoint and answers exactly as it does</strong>. Your assistant gets the same validation and paging as your scripts, and a refusal reaches it word for word.</p>
+          <p>The account log records when an assistant made the call.</p>
+        </div>
+        <table>
+          <caption>A running instance serves its own documentation</caption>
+          <thead><tr><th scope="col">Address</th><th scope="col">What it holds</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">/docs</th><td>The product guide, for people using Monica</td></tr>
+            <tr><th scope="row">/docs/api</th><td>The reference of the JSON API</td></tr>
+            <tr><th scope="row">/docs/mcp</th><td>The tools the MCP server offers to AI assistants</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="keep" aria-labelledby="keep-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="keep-h">Yours to keep.</h2>
+        <p class="lede">What you record today should remain useful decades from now, even if you change tools. Use the hosted service or run Monica on your own server for free.</p>
+      </div>
+      <div class="keep">
+        <div><h3>One account, one person</h3><p>Each account belongs to one person. Adding a friend doesn't notify them.</p></div>
+        <div><h3>Share what you choose</h3><p>Share a contact by link and choose what the recipient can read. They can't edit the record.</p></div>
+        <div><h3>Check the code</h3><p>You can inspect how Monica handles your information, or ask someone you trust to review it, and run your own copy independently of the hosted service.</p></div>
+      </div>
+      <p class="honest">Shared editing for couples, families and households is a goal for the people Monica is built for, not a feature available today.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Features, privacy notes, documentation addresses and the MCP design come from the Monica README and its contributor rules, read January 2, 2027; the vault in the hero is illustrative.</p>
+    <p>AGPL-3.0. <a href="https://github.com/monicahq/monica">github.com/monicahq/monica</a></p>
+  </div>
+</footer>
+</body>
+</html>

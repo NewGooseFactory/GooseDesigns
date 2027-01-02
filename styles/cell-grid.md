@@ -1,9 +1,10 @@
 ﻿# Style — cell-grid
 
-9 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
+10 mocks in this family. [Back to home](../README.md) · [Catalog](../CATALOG.md)
 
 | Date | Repository | Accent | Idea tested | Verdict | Preview |
 |------|------------|--------|-------------|---------|---------|
+| [2027-01-02](../days/2027-01-02/) | [storytold/craft-anything](https://github.com/storytold/craft-anything) | visitor-mint | Make Clean room a rule you can inspect: twelve cells for everything the engine could look at, seven lit in mint for what a visitor sees and five hatched and refused, with a live switch to Deep | Hatching the refused cells turns "clean room" from a claim into a boundary you can count, and the live switch shows exactly what Deep adds | [png](../days/2027-01-02/01-craft-anything.png) |
 | [2026-12-25](../days/2026-12-25/) | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | room-cyan | Draw the README's Agent Hive as a honeycomb of four machines, and link the three agents in one Split work room as a triangle with no centre, so "no fixed boss" is visible | A triangle with no centre says "no fixed boss" without a sentence | [png](../days/2026-12-25/02-dsh-go.png) |
 | [2026-12-19](../days/2026-12-19/) | [HiveForensics-AI/knolo-core](https://github.com/HiveForensics-AI/knolo-core) | catch-vermilion | Lay the guide's quote check out as a grid, with every location field matching and only the quoted text tinted, so "the image verifies but the edit is caught" becomes something you can see | One tinted cell among matching fields separates verified from true at a glance | [png](../days/2026-12-19/01-knolo-core.png) |
 | [2026-10-15](../days/2026-10-15/) | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | clay-orange | Draw all 315 directory entries as equal cells grouped by where their code lives, with the README's trust warning beside the install command | Counting where the code lives turns "trust each plugin" from boilerplate into something you can see | [png](../days/2026-10-15/01-claude-plugins.png) |

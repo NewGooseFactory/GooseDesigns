@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft Anything: see how anything works, then build your own</title>
+<meta name="description" content="Concept landing page for Craft Anything, an open-source, clean-room engine in pure Rust that studies a website, app or game and has a coding agent build your own version.">
+<style>
+  :root{
+    --bg:#131517;--panel:#191c1f;--cell:#202327;--rule:#2b3035;--rule2:#3b4147;
+    --ink:#eef0ec;--mute:#b6bcb6;--faint:#9ca39d;--mint:#86e3b5;--mint-ink:#0c2519;
+    --sans:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+    --head:"Neue Haas Grotesk Text Pro","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+    --mono:"Cascadia Mono","Cascadia Code",Consolas,monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible,.mode button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:400 18px/1 var(--head);letter-spacing:-.01em}
+  .mark span{font:400 12px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font-size:15px}
+  .top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:54px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+  .kick{margin:0 0 20px;font:400 13px/1.4 var(--mono);color:var(--faint)}
+  h1{margin:0;font:400 clamp(44px,5.1vw,66px)/1.03 var(--head);letter-spacing:-.025em}
+  h1 span{color:var(--mint)}
+  .sub{margin:24px 0 0;max-width:33em;font-size:18px;line-height:1.6;color:var(--mute)}
+  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:6px;border:1px solid var(--rule2);font:600 15.5px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,border-color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.pri{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
+  .btn.ghost:hover{border-color:var(--mute)}
+  .fine{margin:18px 0 0;font-size:14px;line-height:1.55;color:var(--faint);max-width:33em}
+
+  .rule{margin:0;padding:18px 18px 16px;background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .fh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+  .ft{font:400 12.5px/1.3 var(--mono);color:var(--mute)}
+  .mode{display:inline-flex;border:1px solid var(--rule2);border-radius:6px;padding:2px}
+  .mode button{appearance:none;border:0;background:transparent;color:var(--mute);font:600 13px/1 var(--sans);padding:8px 12px;border-radius:4px;cursor:pointer;transition:background-color .16s ease,color .16s ease}
+  .mode button[aria-pressed="true"]{background:var(--mint);color:var(--mint-ink)}
+  .cells{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .c{position:relative;min-height:100px;padding:10px 12px 12px;border-radius:6px;display:flex;flex-direction:column;gap:6px;animation:cell 460ms var(--ease) both;animation-delay:calc(var(--i) * 45ms + 260ms)}
+  @keyframes cell{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .c i{font:400 11px/1 var(--mono);font-style:normal;color:var(--faint)}
+  .c b{font:500 15px/1.3 var(--sans)}
+  .c em{margin-top:auto;font:400 11.5px/1.2 var(--mono);font-style:normal}
+  .c.in{background:var(--cell);box-shadow:inset 0 2px 0 var(--mint)}
+  .c.in em{color:var(--mint)}
+  .c.out{background:repeating-linear-gradient(135deg,#1d2023 0 7px,#23272b 7px 8px);border:1px dashed var(--rule2)}
+  .c.out b{color:var(--mute)}
+  .c.out em{color:var(--faint)}
+  .c .dp{display:none}
+  .cells.deep .c.out{background:var(--cell);border:1px solid transparent;box-shadow:inset 0 2px 0 var(--mint)}
+  .cells.deep .c.out b{color:var(--ink)}
+  .cells.deep .c.out .cr{display:none}
+  .cells.deep .c.out .dp{display:block;color:var(--mint)}
+  .rule figcaption{margin-top:14px;font-size:13.5px;line-height:1.55;color:var(--faint)}
+  .rule figcaption b{font-weight:600;color:var(--mute)}
+
+  section{padding:84px 0;border-top:1px solid var(--rule)}
+  .lead{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:end;margin-bottom:36px}
+  h2{margin:0;font:400 clamp(32px,3.4vw,44px)/1.08 var(--head);letter-spacing:-.02em}
+  .lede{margin:0;font-size:17px;line-height:1.6;color:var(--mute);max-width:36em}
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .steps li{padding:18px 18px 20px;background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+  .steps .n{display:block;font:400 40px/1 var(--head);color:var(--mint);letter-spacing:-.02em}
+  .steps h3{margin:14px 0 6px;font:600 17px/1.3 var(--sans)}
+  .steps p{margin:0;font-size:15px;line-height:1.55;color:var(--mute)}
+  .loopnote{margin:14px 0 0;font:400 13px/1.5 var(--mono);color:var(--faint)}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:44px}
+  .two h3{margin:0 0 8px;font:600 18px/1.3 var(--sans)}
+  .two p{margin:0;font-size:15.5px;line-height:1.6;color:var(--mute)}
+  .two p + p{margin-top:10px}
+  .two code{font-size:.92em;color:var(--ink)}
+
+  .agent{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:start}
+  pre{margin:0;padding:16px 18px;background:#0d0f10;border:1px solid var(--rule);border-radius:8px;font-size:13.5px;line-height:1.7;color:#dfe3de;overflow-x:auto}
+  pre .cm{color:var(--faint)}
+  .agent .after{margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--mute)}
+  .agent .after code{color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  caption{text-align:left;font:400 12px/1.3 var(--mono);color:var(--faint);padding-bottom:10px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+  thead th{font:400 12px/1.2 var(--mono);color:var(--faint);border-bottom:1px solid var(--rule2)}
+  tbody th{font-weight:600;white-space:nowrap}
+  td{color:var(--mute)}
+
+  .folder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .folder li{padding:16px 16px 18px;background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+  .folder code{font-size:14px;color:var(--mint)}
+  .folder p{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--mute)}
+
+  .care{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+  .care h3{margin:0 0 8px;font:600 18px/1.3 var(--sans)}
+  .care p{margin:0;font-size:15.5px;line-height:1.6;color:var(--mute)}
+  .care code{color:var(--ink)}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;color:var(--faint)}
+  footer p{margin:0 0 6px;max-width:46em}
+
+  .r{animation:rise 520ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap,.lead,.agent{grid-template-columns:minmax(0,1fr)}
+    .rule{max-width:700px}
+    .lead{gap:16px}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:18px;font-size:14px}
+    .top nav .opt,.mark span{display:none}
+    .hero{padding:30px 0 56px}
+    .fh{flex-wrap:wrap}
+    .cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .c{min-height:84px}
+    .steps,.two,.folder,.care{grid-template-columns:minmax(0,1fr)}
+    .two,.care{gap:24px}
+    section{padding:56px 0}
+    tbody th{white-space:normal}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Craft Anything home"><b>Craft Anything</b><span>storytold</span></a>
+    <nav aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a class="opt" href="#agents">For agents</a>
+      <a href="#project">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">Open source &middot; pure Rust &middot; early alpha</p>
+        <h1 id="hero-h" class="r d1">See how anything works. <span>Then build your own.</span></h1>
+        <p class="sub r d2">Point it at a website, app or game and say what you want. It studies the original with real inspection tools, has a coding agent build a new project, checks the result against the original and refines it.</p>
+        <div class="cta r d3">
+          <a class="btn pri" href="#how">Download Craft Anything</a>
+          <a class="btn ghost" href="#agents">Drive it from an agent</a>
+        </div>
+        <p class="fine r d4">MIT or Apache-2.0. Installers for Windows, macOS, Linux and FreeBSD are published, and still alpha.</p>
+      </div>
+
+      <figure class="rule r d2" aria-labelledby="rule-cap">
+        <div class="fh">
+          <span class="ft">What it may look at</span>
+          <div class="mode" role="group" aria-label="Mode">
+            <button type="button" data-mode="clean" aria-pressed="true">Clean room</button>
+            <button type="button" data-mode="deep" aria-pressed="false">Deep</button>
+          </div>
+        </div>
+        <ol class="cells">
+          <li class="c in" style="--i:0"><i>01</i><b>Pictures you add</b><em>read</em></li>
+          <li class="c in" style="--i:1"><i>02</i><b>Screenshots</b><em>read</em></li>
+          <li class="c in" style="--i:2"><i>03</i><b>Visible text</b><em>read</em></li>
+          <li class="c in" style="--i:3"><i>04</i><b>Measured layout</b><em>read</em></li>
+          <li class="c in" style="--i:4"><i>05</i><b>Colours, fonts and spacing</b><em>read</em></li>
+          <li class="c in" style="--i:5"><i>06</i><b>Menus, opened</b><em>read</em></li>
+          <li class="c in" style="--i:6"><i>07</i><b>The app's window</b><em>if you allow it</em></li>
+          <li class="c out" style="--i:7"><i>08</i><b>Page source</b><em class="cr">refused</em><em class="dp">read in Deep</em></li>
+          <li class="c out" style="--i:8"><i>09</i><b>Its JavaScript</b><em class="cr">refused</em><em class="dp">read in Deep</em></li>
+          <li class="c out" style="--i:9"><i>10</i><b>Program code</b><em class="cr">refused</em><em class="dp">read in Deep</em></li>
+          <li class="c out" style="--i:10"><i>11</i><b>Its files</b><em class="cr">refused</em><em class="dp">read in Deep</em></li>
+          <li class="c out" style="--i:11"><i>12</i><b>Disassembly and pseudo-C</b><em class="cr">refused</em><em class="dp">read in Deep</em></li>
+        </ol>
+        <figcaption id="rule-cap"><b>Clean room is the default.</b> It works from what a visitor sees, and tools that would look inside are refused and say how to turn on Deep mode. It is a rule about what Craft Anything offers and refuses, not an operating-system sandbox.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="how-h">Four steps, and it asks when a decision is yours.</h2>
+        <p class="lede">Say what you want, "Recreate this website" or "Recreate this game's gameplay in Rust", and press Start.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1</span><h3>Study</h3><p>Inspect the original: its pages at every width, its code, its files, how it runs.</p></li>
+        <li><span class="n">2</span><h3>Build</h3><p>A coding agent builds a new project in the language, framework or engine your request names.</p></li>
+        <li><span class="n">3</span><h3>Check</h3><p>Compare the build with the original and list what doesn't match yet.</p></li>
+        <li><span class="n">4</span><h3>Ready</h3><p>Open, play or preview the result, or ask for changes and it refines it.</p></li>
+      </ol>
+      <p class="loopnote">Simple mode shows these four steps; Advanced opens the full workbench. Both drive the same engine.</p>
+      <div class="two">
+        <div>
+          <h3>Checked, not guessed</h3>
+          <p>Every build is compared with the original, pages at three screen widths, a game's own self-test, an app's runs, and refined until it's close.</p>
+        </div>
+        <div>
+          <h3>It asks before it runs</h3>
+          <p>Installing dependencies runs code, so it asks before a command of a kind it hasn't seen in this project, like <code>npm</code> or <code>cargo</code>. Choosing "always allow" for <code>npm</code> lets every later npm command run without asking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agents" aria-labelledby="agents-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="agents-h">Every tool is a command and an MCP tool.</h2>
+        <p class="lede">320 tools, so any agent can drive the same engine the app uses. No AI is needed to inspect.</p>
+      </div>
+      <div class="agent">
+        <div>
+<pre><code><span class="cm"># every tool, by toolset</span>
+craft-anything-cli commands
+
+<span class="cm"># serve them to any MCP client</span>
+craft-anything-cli mcp --automation-read-root ~/Projects \
+  --automation-write-root ~/Projects
+
+<span class="cm"># study, build, check and refine from the terminal</span>
+craft-anything-cli rebuild https://example.com "Recreate this website"</code></pre>
+          <p class="after">Results are evidence records with their confidence, coverage and limitations. Big ones come back as a summary first and are paged with <code>core_evidence_browse</code>.</p>
+        </div>
+        <table>
+          <caption>Builders, as the README reports them</caption>
+          <thead><tr><th scope="col">Agent</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Code</th><td>Supported first; runs your own, unmodified <code>claude</code></td></tr>
+            <tr><th scope="row">GitHub Copilot CLI</th><td>Through ACP, after <code>copilot login</code></td></tr>
+            <tr><th scope="row">Grok Build</th><td>Through ACP, after <code>grok login</code></td></tr>
+            <tr><th scope="row">Kimi Code CLI</th><td>Through ACP; not run live yet</td></tr>
+            <tr><th scope="row">Codex</th><td>An adapter exists; not yet verified on a real install</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="project" aria-labelledby="project-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="project-h">Every project is a folder you can read.</h2>
+        <p class="lede">New projects go in Documents/Craft Anything, or a folder you pick. What it recorded, built and checked sits beside the request.</p>
+      </div>
+      <ul class="folder">
+        <li><code>craft.json</code><p>The request, target, status and history.</p></li>
+        <li><code>capture/</code><p>What was recorded from the target.</p></li>
+        <li><code>app/</code><p>The generated project.</p></li>
+        <li><code>checks/</code><p>Each comparison against the original.</p></li>
+        <li><code>investigation.cany/</code><p>The evidence.</p></li>
+        <li><code>inbox/</code><p>Open questions, waiting for you.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="care-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="care-h">Use it on what you're allowed to examine.</h2>
+        <p class="lede">Craft Anything never bypasses DRM, logins or anti-cheat.</p>
+      </div>
+      <div class="care">
+        <div>
+          <h3>Layout, style and behaviour, from evidence</h3>
+          <p>Rebuilds recreate how something looks and works. The agent is told not to copy logos, photos or text unless you confirm you own them or have permission.</p>
+        </div>
+        <div>
+          <h3>A coding agent still acts as you</h3>
+          <p>What it can read, write or run depends on its own permissions. Switch modes in the title bar, in Settings, or for one CLI run with <code>--deep</code> or <code>--clean-room</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Steps, modes, tools, commands, builder status and project folders come from the Craft Anything README, read January 2, 2027.</p>
+    <p>MIT or Apache-2.0. <a href="https://github.com/storytold/craft-anything">github.com/storytold/craft-anything</a></p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var buttons=document.querySelectorAll('.mode button');
+    var cells=document.querySelector('.cells');
+    buttons.forEach(function(b){
+      b.addEventListener('click',function(){
+        buttons.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+        cells.classList.toggle('deep',b.getAttribute('data-mode')==='deep');
+      });
+    });
+  })();
+</script>
+</body>
+</html>

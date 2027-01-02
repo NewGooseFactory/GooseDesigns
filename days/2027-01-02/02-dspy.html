@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSPy: program, don't prompt, your LLMs</title>
+<meta name="description" content="Concept landing page for DSPy, the Python framework for programming language models with signatures, modules and optimizers instead of prompts.">
+<style>
+  :root{
+    --ground:#0f3157;--sheet:#0c2949;--line:rgba(255,255,255,.055);--line2:rgba(255,255,255,.1);
+    --wire:rgba(233,240,248,.42);--ink:#f3f6fa;--mute:#c6d2df;--faint:#aabbce;--ora:#ffad69;
+    --sans:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+    --tech:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+    --mono:"Cascadia Mono","Cascadia Code",Consolas,monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;background-color:var(--ground);
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);
+    background-size:24px 24px,24px 24px,120px 120px,120px 120px}
+  a{color:inherit}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--ora);outline-offset:3px}
+  code,pre{font-family:var(--mono);font-variant-ligatures:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+
+  .top{border-bottom:1px solid var(--wire);background:var(--ground)}
+  .top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .mark b{font:700 20px/1 var(--tech);letter-spacing:.01em}
+  .mark span{font:400 12px/1 var(--mono);color:var(--faint)}
+  .top nav{display:flex;gap:28px;font:500 14px/1 var(--tech);letter-spacing:.08em;text-transform:uppercase}
+  .top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .15s ease}
+  .top nav a:hover{color:var(--ink)}
+
+  .hero{padding:52px 0 76px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:52px;align-items:start}
+  .kick{margin:0 0 20px;font:500 13px/1.4 var(--tech);letter-spacing:.12em;text-transform:uppercase;color:var(--ora)}
+  h1{margin:0;font:700 clamp(46px,5.4vw,70px)/.98 var(--tech);letter-spacing:-.015em}
+  .sub{margin:24px 0 0;max-width:30em;font-size:18px;line-height:1.6;color:var(--mute)}
+  .pip{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:10px 14px;border:1px dashed var(--wire);font:400 15px/1 var(--mono);color:var(--ink)}
+  .pip span{color:var(--faint)}
+  .cta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border:1.5px solid var(--ink);font:600 15px/1 var(--tech);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s ease,color .16s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.pri{background:var(--ink);color:var(--ground)}
+  .btn.ghost:hover{background:rgba(255,255,255,.08)}
+  .fine{margin:18px 0 0;font-size:14px;line-height:1.55;color:var(--faint);max-width:30em}
+
+  .sheet{position:relative;margin:0;padding:16px 18px 14px;background:var(--sheet);border:1px solid var(--wire);outline:1px solid var(--line2);outline-offset:5px}
+  .sh-top{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--wire);font:500 12px/1.2 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .code{font-size:13.5px;line-height:1.9;tab-size:4;overflow-x:auto}
+  .ln{display:grid;grid-template-columns:max-content minmax(18px,1fr) 24px;align-items:center;column-gap:8px;min-height:1.9em}
+  .ln code{white-space:pre;color:#e8eef6}
+  .ln code .k{color:var(--faint)}
+  .ln .ld{height:1px;background:repeating-linear-gradient(90deg,var(--ora) 0 5px,transparent 5px 9px);transform-origin:left;animation:lead 420ms var(--ease) both;animation-delay:calc(var(--i) * 140ms + 520ms)}
+  .ln .tg{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--ora);border-radius:50%;font:700 11.5px/1 var(--tech);color:var(--ora);animation:pop 300ms var(--ease) both;animation-delay:calc(var(--i) * 140ms + 760ms)}
+  @keyframes lead{from{transform:scaleX(0)}to{transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+  .notes{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--wire);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px}
+  .notes li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:baseline;font-size:14px;line-height:1.45;color:var(--mute)}
+  .notes b{font:700 12px/1 var(--tech);color:var(--ora);text-align:center}
+  .outln{margin:14px 0 0;padding:10px 12px;border:1px dashed var(--wire);font:400 12.5px/1.6 var(--mono);color:var(--mute);overflow-x:auto;white-space:pre}
+  .cap{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--faint)}
+  .tblock{display:grid;grid-template-columns:1.2fr 1fr .7fr;margin-top:14px;border:1px solid var(--wire);font:500 11px/1.2 var(--tech);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .tblock div{padding:7px 9px;border-left:1px solid var(--wire)}
+  .tblock div:first-child{border-left:0}
+  .tblock b{display:block;margin-top:3px;font:400 12.5px/1.2 var(--mono);letter-spacing:0;text-transform:none;color:var(--ink)}
+
+  section{padding:84px 0;border-top:1px solid var(--wire)}
+  .lead{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:52px;align-items:end;margin-bottom:34px}
+  .no{display:block;margin-bottom:12px;font:500 12px/1 var(--tech);letter-spacing:.16em;text-transform:uppercase;color:var(--ora)}
+  h2{margin:0;font:700 clamp(32px,3.5vw,46px)/1.02 var(--tech);letter-spacing:-.01em}
+  .lede{margin:0;font-size:17px;line-height:1.6;color:var(--mute);max-width:36em}
+  .panel{padding:18px;background:var(--sheet);border:1px solid var(--wire)}
+  pre{margin:0;font-size:13.5px;line-height:1.75;color:#e8eef6;overflow-x:auto}
+  pre .cm{color:var(--faint)}
+  .views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:14px;border:1px solid var(--wire)}
+  .views div{padding:16px 16px 18px;border-left:1px solid var(--wire);background:var(--sheet)}
+  .views div:first-child{border-left:0}
+  .views .vn{font:500 11.5px/1 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--ora)}
+  .views code{display:block;margin:12px 0 8px;font-size:13px;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+  .views p{margin:0;font-size:14.5px;line-height:1.5;color:var(--mute)}
+  .flow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);align-items:stretch;margin-top:14px}
+  .box{padding:14px 14px 16px;border:1px solid var(--ink);background:var(--sheet)}
+  .box .vn{display:block;font:500 11.5px/1 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .box code{display:block;margin-top:8px;font-size:13.5px;color:var(--ink)}
+  .box.hot{border-color:var(--ora)}
+  .box.hot .vn{color:var(--ora)}
+  .arrow{align-self:center;height:1.5px;background:var(--ink);position:relative;margin:0 6px}
+  .arrow::after{content:"";position:absolute;right:-1px;top:-4.25px;border:5px solid transparent;border-left:8px solid var(--ink);border-right:0}
+  .say{margin:16px 0 0;font-size:15px;line-height:1.6;color:var(--mute);max-width:46em}
+
+  table{width:100%;border-collapse:collapse;font-size:15px;background:var(--sheet);border:1px solid var(--wire)}
+  caption{text-align:left;font:500 12px/1.3 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding-bottom:10px}
+  th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--wire)}
+  thead th{font:500 11.5px/1.2 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  tbody th{font:700 14px/1.3 var(--tech);color:var(--ora);width:64px}
+  td.dt{font:400 13.5px/1.5 var(--mono);color:var(--mute);white-space:nowrap;width:120px}
+  td{color:var(--ink)}
+
+  .inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .inst .panel p{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:var(--mute)}
+
+  footer{border-top:1px solid var(--wire);padding:28px 0 40px;font-size:14px;color:var(--faint);background:var(--ground)}
+  footer p{margin:0 0 6px;max-width:46em}
+
+  .r{animation:rise 520ms var(--ease) both}
+  .d1{animation-delay:60ms}.d2{animation-delay:120ms}.d3{animation-delay:180ms}.d4{animation-delay:240ms}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media (max-width:1100px){
+    .hero .wrap,.lead{grid-template-columns:minmax(0,1fr)}
+    .sheet{max-width:720px}
+    .lead{gap:16px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .top nav{gap:16px;font-size:13px}
+    .top nav .opt,.mark span{display:none}
+    .hero{padding:30px 0 56px}
+    .sheet{padding:14px 12px 12px;outline-offset:3px}
+    .code{font-size:11px;tab-size:2}
+    .ln{grid-template-columns:20px max-content;column-gap:6px}
+    .ln .ld{display:none}
+    .ln .tg{order:-1;width:18px;height:18px;font-size:10px}
+    .ln.pl{grid-template-columns:20px max-content}
+    .ln.pl::before{content:""}
+    .notes{grid-template-columns:minmax(0,1fr)}
+    .outln{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .tblock{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .tblock div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--wire)}
+    .views{grid-template-columns:minmax(0,1fr)}
+    .views div{border-left:0;border-top:1px solid var(--wire)}
+    .views div:first-child{border-top:0}
+    .flow{grid-template-columns:minmax(0,1fr);row-gap:0}
+    .arrow{width:1.5px;height:28px;margin:0 auto}
+    .arrow::after{right:auto;left:-4.25px;top:auto;bottom:-1px;border:5px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+    .inst{grid-template-columns:minmax(0,1fr)}
+    pre{font-size:12px}
+    section{padding:56px 0}
+    th,td{padding:10px 10px}
+    td.dt{width:auto}
+    tbody th{width:auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="DSPy home"><b>DSPy</b><span>stanfordnlp</span></a>
+    <nav aria-label="Primary">
+      <a href="#modules">Modules</a>
+      <a href="#optimizers">Optimizers</a>
+      <a class="opt" href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="kick r">Declarative Self-improving Python</p>
+        <h1 id="hero-h" class="r d1">Program, don't prompt, your LLMs.</h1>
+        <p class="sub r d2">DSPy is a Python framework for building AI systems. Express your tasks as structured signatures, not prompts, to produce maintainable, modular, and optimizable programs.</p>
+        <div class="pip r d3"><span>$</span>pip install -U dspy</div>
+        <div class="cta r d3">
+          <a class="btn pri" href="#install">Install DSPy</a>
+          <a class="btn ghost" href="#optimizers">See it compile</a>
+        </div>
+        <p class="fine r d4">Python 3.10 or newer, MIT license. From Stanford NLP, built in the open since December 2022.</p>
+      </div>
+
+      <figure class="sheet r d2" aria-labelledby="s1-cap">
+        <div class="sh-top"><span>Sheet 1 of 3 &middot; Signature</span><span>extract_events.py</span></div>
+        <div class="code scroll">
+          <div class="ln" style="--i:0"><code>lm = dspy.LM("openai/gpt-5.4-nano")</code><span class="ld"></span><span class="tg">A</span></div>
+          <div class="ln pl"><code> </code></div>
+          <div class="ln pl"><code>class ExtractEvent(dspy.Signature):</code></div>
+          <div class="ln" style="--i:1"><code>&#9;"""Extract event details from an email."""</code><span class="ld"></span><span class="tg">B</span></div>
+          <div class="ln" style="--i:2"><code>&#9;email: str = dspy.InputField()</code><span class="ld"></span><span class="tg">C</span></div>
+          <div class="ln" style="--i:3"><code>&#9;event_name: str = dspy.OutputField()</code><span class="ld"></span><span class="tg">D</span></div>
+          <div class="ln pl"><code>&#9;date: str = dspy.OutputField()</code></div>
+          <div class="ln pl"><code> </code></div>
+          <div class="ln" style="--i:4"><code>extract = dspy.Predict(ExtractEvent)</code><span class="ld"></span><span class="tg">E</span></div>
+          <div class="ln pl"><code>extract(email=inbox_message)</code></div>
+        </div>
+        <ol class="notes">
+          <li><b>A</b>The model is one line; change it without touching the task.</li>
+          <li><b>B</b>The docstring is the instruction.</li>
+          <li><b>C</b>Inputs are typed fields.</li>
+          <li><b>D</b>Outputs are typed too, and the types are enforced.</li>
+          <li><b>E</b>A module decides how the signature runs.</li>
+        </ol>
+        <div class="outln"># the docs' example output
+Prediction(event_name="Team Offsite", date="Thursday, June 5")</div>
+        <div class="tblock"><div>Title<b>ExtractEvent</b></div><div>Drawn from<b>dspy.ai</b></div><div>Sheet<b>1 / 3</b></div></div>
+        <figcaption id="s1-cap" class="cap">There is no prompt string on this sheet. The task is a typed declaration, and DSPy writes the prompt.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="modules" aria-labelledby="modules-h">
+    <div class="wrap">
+      <div class="lead">
+        <div><span class="no">Sheet 2 of 3</span><h2 id="modules-h">Same interface, different strategy.</h2></div>
+        <p class="lede">Modules control how your signature executes. Reason, run ensembles, use tools, add a REPL, and more without rewriting your task.</p>
+      </div>
+      <div class="panel">
+<pre><code>class Triage(dspy.Signature):
+    """Route a support ticket."""
+    ticket: str = dspy.InputField()
+    urgency: Literal["low", "high"] = dspy.OutputField()
+    team: str = dspy.OutputField()</code></pre>
+      </div>
+      <div class="views">
+        <div><span class="vn">View A</span><code>dspy.Predict(Triage)</code><p>Direct completion.</p></div>
+        <div><span class="vn">View B</span><code>dspy.ChainOfThought(Triage)</code><p>Adds step-by-step reasoning.</p></div>
+        <div><span class="vn">View C</span><code>dspy.ReAct(Triage, tools=[search])</code><p>Adds tools and a reasoning loop.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="optimizers" aria-labelledby="opt-h">
+    <div class="wrap">
+      <div class="lead">
+        <div><span class="no">Sheet 3 of 3</span><h2 id="opt-h">Compile your program against a metric.</h2></div>
+        <p class="lede">Give DSPy examples and a scoring function. It tunes your prompts automatically until quality converges.</p>
+      </div>
+      <div class="flow">
+        <div class="box"><span class="vn">Examples and a metric</span><code>trainset=labeled_emails</code><code>metric=accuracy</code></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="box hot"><span class="vn">Optimizer</span><code>dspy.GEPA(auto="medium")</code><code>.compile(extract, &hellip;)</code></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="box"><span class="vn">A saved program</span><code>extract_v2.json</code></div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+<pre><code>optimizer = dspy.GEPA(metric=accuracy, auto="medium")
+optimized = optimizer.compile(extract, trainset=labeled_emails)
+optimized.save("extract_v2.json")</code></pre>
+      </div>
+      <p class="say">The same loop works whether you're building simple classifiers, sophisticated RAG pipelines, or agent loops, and DSPy's algorithms can optimize weights as well as prompts.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="rev-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="rev-h">Revision history.</h2>
+        <p class="lede">New optimizers and module types land in DSPy first, from a research community that started at Stanford NLP.</p>
+      </div>
+      <table>
+        <caption>Papers, as the docs home page lists them</caption>
+        <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Paper</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A</th><td class="dt">Dec 2022</td><td>Demonstrate-Search-Predict</td></tr>
+          <tr><th scope="row">B</th><td class="dt">Oct 2023</td><td>DSPy: Compiling Declarative LM Calls</td></tr>
+          <tr><th scope="row">C</th><td class="dt">Feb 2024</td><td>STORM: Writing Wikipedia-like Articles</td></tr>
+          <tr><th scope="row">D</th><td class="dt">Jun 2024</td><td>MIPROv2: Optimizing Instructions and Demos</td></tr>
+          <tr><th scope="row">E</th><td class="dt">Jul 2024</td><td>BetterTogether: Fine-Tuning and Prompt Optimization</td></tr>
+          <tr><th scope="row">F</th><td class="dt">Jul 2025</td><td>GEPA: Reflective Prompt Evolution</td></tr>
+          <tr><th scope="row">G</th><td class="dt">Dec 2025</td><td>Recursive Language Models</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="install-h">Install.</h2>
+        <p class="lede">The full guide lives in the docs at dspy.ai.</p>
+      </div>
+      <div class="inst">
+        <div class="panel">
+<pre><code>pip install -U dspy
+
+<span class="cm"># the very latest, from main</span>
+pip install git+https://github.com/stanfordnlp/dspy.git</code></pre>
+        </div>
+        <div class="panel">
+          <span class="no" style="margin:0">Note</span>
+          <p>The current LM integration uses bundled native lm15 engines, without a LiteLLM runtime dependency or fallback. The LM migration guide covers the breaking changes to provider options, custom LMs, text completions and embeddings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept redesign, not affiliated. Code, copy and the paper list come from the DSPy README and the docs home page, read January 2, 2027; the example output is the docs' own.</p>
+    <p>MIT. <a href="https://github.com/stanfordnlp/dspy">github.com/stanfordnlp/dspy</a></p>
+  </div>
+</footer>
+</body>
+</html>
